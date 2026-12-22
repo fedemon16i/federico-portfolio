@@ -11,7 +11,9 @@
   });
 
   // Prototype dialog: the iframe loads only when asked for, and unloads on close.
-  const dlg = document.getElementById('player'), frame = dlg.querySelector('iframe');
+  const dlg = document.getElementById('player');
+  if (dlg) {
+  const frame = dlg.querySelector('iframe');
   document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => {
     document.getElementById('playerName').textContent = b.dataset.name;
     frame.title = b.dataset.name + ' interactive prototype';
@@ -20,6 +22,7 @@
   document.getElementById('close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+  }
 
   const mq = matchMedia('(prefers-color-scheme:dark)');
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
@@ -29,5 +32,7 @@
     try { localStorage.setItem('v2-theme', root.dataset.theme); } catch (e) {}
     paint();
   });
-  mq.addEventListener('change', paint); paint();
+  mq.addEventListener('change', paint);
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  paint();
 })();
