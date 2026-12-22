@@ -4,7 +4,7 @@ Uso: python3 v2/artefacto.py <carpeta de salida>"""
 import re, sys, shutil, pathlib
 V = pathlib.Path(__file__).resolve().parent; O = pathlib.Path(sys.argv[1]); O.mkdir(parents=True, exist_ok=True)
 LIVE = 'https://fedemon16i.github.io/federico-portfolio/'
-SEARCH = '<meta name="claude:search" content="Portfolio of Federico Monroy, product designer. One fixed screen without scrolling: a list of five projects on the left and a large preview on the right. Each project opens in place, with short steps, arrows and a project bar. White, quiet and image led.">'
+SEARCH = '<meta name="claude:search" content="Portfolio of Federico Monroy, product designer. One fixed screen without scrolling: five projects on the left and a playable stage on the right. Each project is told in short steps with the signal, the why, the decision and the result, next to a small interactive demo. White and quiet.">'
 s = (V/'index.html').read_text()
 fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]+>', s)[0]
 body = re.search(r'(?s)<body>(.*?)</body>', s)[1].replace('href="../', f'href="{LIVE}')
@@ -12,4 +12,5 @@ body = re.search(r'(?s)<body>(.*?)</body>', s)[1].replace('href="../', f'href="{
 shutil.copy(V/'v2.css', O/'v2.css')
 js = (V/'v2.js').read_text(); assert "const SITE = '../';" in js
 (O/'v2.js').write_text(js.replace("const SITE = '../';", f"const SITE = '{LIVE}';"))
-shutil.rmtree(O/'img', ignore_errors=True); shutil.copytree(V/'img', O/'img')
+shutil.copy(V/'scenes.js', O/'scenes.js')
+shutil.rmtree(O/'img', ignore_errors=True)
