@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chek, pay the card (motion)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../ds/tokens.css">
+<link rel="stylesheet" href="../../ds/ds.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--t-body);line-height:1.55}
+.wrap{display:grid;gap:var(--s5);max-width:70rem;margin:0 auto;padding:var(--s5) max(var(--s4),env(safe-area-inset-right,0px)) var(--s5) max(var(--s4),env(safe-area-inset-left,0px))}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,21rem);align-items:center;gap:var(--s6);padding-block:var(--s6)}.phone{order:0}}
+.skip-link{position:absolute;left:var(--s2);top:var(--s2);transform:translateY(-200%);padding:var(--s2) var(--s3);background:var(--action);color:var(--on-action);border-radius:var(--r-s);z-index:10}
+.skip-link:focus{transform:none}
+.cap{margin:0;color:var(--ink-2);font-size:var(--t-sm)}
+.copy h1{margin:var(--s1) 0 var(--s4);font-size:clamp(2rem,4vw,3rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.tag{margin:0;color:var(--accent-ink);font-size:var(--t-sm);font-weight:600}
+.ttl{margin:var(--s1) 0 var(--s2);font-size:var(--t-value);line-height:1.15;font-weight:700}
+.lead{margin:0 0 var(--s5);max-width:38ch;color:var(--ink-2)}
+.rail{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s5)}
+.rail button{min-height:2.75rem;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--t-sm);cursor:pointer}
+.rail button[aria-current=step]{background:var(--action);color:var(--on-action);border-color:var(--action)}
+.ctrl{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.ctrl .ds-btn{text-decoration:none}
+.phone{order:-1;position:relative;width:100%;max-width:21rem;margin-inline:auto;aspect-ratio:9/15;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:1.75rem;box-shadow:0 12px 32px rgba(76,16,128,.08)}
+.phone .ds-bar{gap:var(--s3)}
+.view{flex:1;position:relative;display:grid;align-content:start;gap:var(--s3);padding:var(--s4)}
+.view>*{opacity:0;transform:translateY(8px);transition:opacity var(--grow),transform var(--grow) var(--spring)}
+.view.in>*{opacity:1;transform:none}
+.view.in>:nth-child(2){transition-delay:.08s}
+.view.in>:nth-child(3){transition-delay:.16s}
+.view.in>:nth-child(4){transition-delay:.24s}
+.view fieldset{margin:0;padding:0;border:0}
+.view input[type=radio]{accent-color:var(--accent)}
+.view legend{padding:0 0 var(--s2);color:var(--ink-2);font-size:var(--t-sm)}
+.view label small{display:block;color:var(--ink-2);font-size:var(--t-sm)}
+.view label small.warn{color:var(--warn)}
+.lazy{opacity:0;transition:opacity .3s}
+.lazy.on{opacity:1}
+.num{margin:0;font-size:var(--t-value);font-weight:700;line-height:1.1}
+.rows{margin:0}
+.rows div{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--ink-2)}
+.rows dd{margin:0;font-weight:600;text-align:end}
+.rows dd.warn{color:var(--warn)}
+.okwrap{display:grid;place-items:center;padding:var(--s3) 0}
+.ok{width:3.5rem;height:3.5rem;border-radius:50%;display:grid;place-items:center;background:var(--ok-bg);color:var(--ok);transform:scale(0);transition:transform .5s var(--spring)}
+.ok.on{transform:scale(1)}
+.ok svg{width:1.75rem;height:1.75rem}
+.view .ds-btn.wide{width:100%}
+#cur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;transform:translate(-60px,-60px);transition:transform .8s var(--spring)}
+#cur svg{display:block;transform-origin:3px 2px;transition:transform .16s var(--spring)}
+#cur svg.press{transform:scale(.82)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}#cur{display:none}}
+</style>
+</head>
+<body data-ds="chek">
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="copy">
+    <p class="cap">Chek · Product design · Motion study</p>
+    <h1>Pay the card</h1>
+    <p class="tag" id="tag"></p>
+    <h2 class="ttl" id="ttl"></h2>
+    <p class="lead" id="dsc"></p>
+    <nav class="rail" id="rail" aria-label="Steps"></nav>
+    <div class="ctrl">
+      <button class="ds-btn second" id="prev" type="button">Previous</button>
+      <button class="ds-btn second" id="pp" type="button">Pause</button>
+      <button class="ds-btn second" id="next" type="button">Next</button>
+    </div>
+    <div class="ctrl">
+      <a class="ds-btn" href="../../ds/index.html#screen-chek">Try the screen</a>
+      <a class="ds-btn second" href="../../projects/chek-player.html">Open the prototype</a>
+    </div>
+  </section>
+
+  <div class="phone" id="stage">
+    <div class="ds-bar"><span aria-hidden="true">‹</span><b id="navT"></b></div>
+    <div class="view" id="view"></div>
+    <div id="cur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 7-5 1.5L7.5 18z" fill="#222" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  </div>
+</main>
+<script>
+(function(){
+  var V=document.getElementById('view'),C=document.getElementById('cur'),ST=document.getElementById('stage'),
+      NAV=document.getElementById('navT'),TAG=document.getElementById('tag'),TTL=document.getElementById('ttl'),
+      DSC=document.getElementById('dsc'),RAIL=document.getElementById('rail'),PP=document.getElementById('pp');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i=0,playing=!reduce,timers=[];
+
+  function q(sel){return sel==='.view'?V:V.querySelector(sel)}
+  function later(t,fn){timers.push(setTimeout(fn,t))}
+  function on(sel){var el=q(sel);if(el)el.classList.add(sel==='.view'?'in':'on')}
+  function check(sel){var el=q(sel);if(el)el.checked=true}
+  function move(sel){
+    if(reduce)return;
+    var el=q(sel);if(!el)return;
+    var a=ST.getBoundingClientRect(),b=el.getBoundingClientRect();
+    C.style.transform='translate('+(b.left-a.left+b.width*.7)+'px,'+(b.top-a.top+b.height*.5)+'px)';
+  }
+  function press(sel,cb){
+    if(reduce){if(cb)cb();return}
+    var s=C.querySelector('svg');s.classList.add('press');
+    later(170,function(){s.classList.remove('press');if(cb)cb()});
+  }
+  function clear(){
+    timers.forEach(clearTimeout);timers=[];
+    C.style.transition='none';C.style.transform='translate(-60px,-60px)';
+    void C.offsetWidth;C.style.transition='';
+  }
+
+  var S=[
+    {nav:'View and pay',tag:'Step 1 · Select',title:'Payment selection',
+     desc:'Four options. The minimum payment shows the interest before you confirm.',dur:4300,
+     html:'<p class="cap">Due September 25</p>'+
+       '<fieldset class="ds-choice" id="opts"><legend>How much do you want to pay?</legend>'+
+       '<label><input type="radio" name="p"> <b>Full balance, $1,000,000</b><small>Covers 100%, no interest</small></label>'+
+       '<label id="o-min"><input type="radio" name="p"> <b>Minimum, $50,000</b><small class="warn lazy" id="int">Interest applies on $950,000</small></label>'+
+       '</fieldset>'+
+       '<button class="ds-btn wide" type="button" id="go0">Continue</button>',
+     tl:[
+       [300,function(){on('.view')}],
+       [1100,function(){move('#o-min')}],
+       [2000,function(){press('#o-min',function(){check('#o-min input');on('#int')})}],
+       [2900,function(){move('#go0')}],
+       [3500,function(){press('#go0')}]
+     ]},
+    {nav:'Confirm payment',tag:'Step 2 · Confirm',title:'Payment summary',
+     desc:'Final summary before committing. The remaining balance stays visible.',dur:3600,
+     html:'<p class="cap">You pay</p>'+
+       '<p class="num">$50,000</p>'+
+       '<dl class="rows"><div><dt>Remaining balance</dt><dd>$950,000</dd></div>'+
+       '<div><dt>Interest</dt><dd class="warn">Applies on $950,000</dd></div></dl>'+
+       '<button class="ds-btn wide" type="button" id="go1">Confirm payment</button>',
+     tl:[
+       [300,function(){on('.view')}],
+       [1200,function(){move('#go1')}],
+       [2100,function(){press('#go1')}]
+     ]},
+    {nav:'Payment done',tag:'Step 3 · Success',title:'Payment confirmed',
+     desc:'Immediate feedback and a clear success state, with a way back to the card.',dur:3600,
+     html:'<div class="okwrap"><div class="ok" id="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>'+
+       '<p class="num">$50,000 paid</p>'+
+       '<p class="cap">Remaining balance: $950,000.</p>'+
+       '<button class="ds-btn second wide" type="button" id="go2">Back to the card</button>',
+     tl:[
+       [300,function(){on('.view')}],
+       [700,function(){on('#ok')}],
+       [1500,function(){move('#go2')}],
+       [2300,function(){press('#go2')}]
+     ]}
+  ];
+
+  S.forEach(function(s,k){
+    var b=document.createElement('button');b.type='button';b.textContent=(k+1)+' · '+s.title;
+    b.addEventListener('click',function(){playing=false;PP.textContent='Play';render(k)});
+    RAIL.appendChild(b);
+  });
+
+  function render(n){
+    clear();
+    i=n;
+    var s=S[n];
+    V.classList.remove('in');
+    V.innerHTML=s.html;
+    NAV.textContent=s.nav;TAG.textContent=s.tag;TTL.textContent=s.title;DSC.textContent=s.desc;
+    Array.prototype.forEach.call(RAIL.children,function(b,k){
+      if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    });
+    if(reduce){s.tl.forEach(function(e){e[1]()});return}
+    s.tl.forEach(function(e){later(e[0],e[1])});
+    if(playing)later(s.dur,function(){render((n+1)%S.length)});
+  }
+
+  document.getElementById('prev').addEventListener('click',function(){playing=false;PP.textContent='Play';render((i-1+S.length)%S.length)});
+  document.getElementById('next').addEventListener('click',function(){playing=false;PP.textContent='Play';render((i+1)%S.length)});
+  PP.addEventListener('click',function(){
+    playing=!playing;PP.textContent=playing?'Pause':'Play';
+    if(playing)render(i);else clear();
+  });
+  if(reduce){PP.disabled=true;PP.textContent='Play'}
+  PP.textContent=playing?'Pause':'Play';
+  render(0);
+})();
+</script>
+</body>
+</html>
