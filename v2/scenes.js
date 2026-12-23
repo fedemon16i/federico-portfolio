@@ -71,27 +71,6 @@ const SCENES = {};
     return {};
   };
 
-  SCENES.publisher = el => {
-    const L = ['Low', 'Fair', 'Good', 'High'];
-    el.innerHTML = `<div class="s publisher"><div class="card listing"><p class="muted">What the buyer sees</p>
-        <h2></h2><p class="d"></p><p class="g"></p>
-        <div class="meter"><div class="bar"></div><span aria-live="polite"></span></div></div>
-      <div class="chips"><button type="button" aria-pressed="false">Title format</button><button type="button" aria-pressed="false">AI draft</button><button type="button" aria-pressed="false">Guide steps</button></div>
-      <p class="say">Help the publisher, then read it as a buyer.</p></div>`;
-    const $ = s => el.querySelector(s), bs = [...el.querySelectorAll('.chips button')], on = [0, 0, 0];
-    const paint = () => {
-      const n = on[0] + on[1] + on[2];
-      $('h2').textContent = on[0] ? 'Azure Storage, EY Fabric' : 'Azure Storage';
-      $('.d').textContent = on[1] ? 'Scalable blob storage for workspaces. Typical use: data staging, backup.' : 'Fast cloud storage.';
-      $('.g').textContent = on[2] ? '1. Choose tier  2. Set replication  3. Assign workspace' : 'No setup guide';
-      $('.g').classList.toggle('muted', !on[2]);
-      $('.bar').style.setProperty('--w', 16 + n * 26 + '%'); $('.meter span').textContent = 'Quality: ' + L[n];
-      if (n) $('.say').textContent = n === 3 ? 'Now a buyer can decide without opening it twice.' : 'The publisher edits. Nobody starts from a blank page.';
-    };
-    bs.forEach((b, i) => b.addEventListener('click', () => { on[i] ^= 1; b.setAttribute('aria-pressed', !!on[i]); paint(); }));
-    paint(); return {};
-  };
-
   SCENES.agents = el => {
     const R = [['Categorize a new item', 'Right category, first try', 'Met', 1], ['Fill the request form', 'No human edits needed', 'One field missing', 0], ['Flag a risky request', 'Ask a person if risk is high', 'Escalated', 1], ['Suggest similar items', 'Fewer duplicates', 'Ignored 3 times', 0]];
     el.innerHTML = `<div class="s agents">${seg(['Status', 'Against its goal'])}<ul class="rows"></ul><p class="say" aria-live="polite"></p></div>`;
@@ -156,7 +135,7 @@ const SCENES = {};
     el.querySelector('input').addEventListener('input', e => set('--r', e.target.value + 'px')); return {};
   };
 
-  SCENES.events = el => {
+  SCENES.events = (el, { sleep }) => {
     const hit = new Set(['page']);
     const b = (id, t) => `<button type="button" data-e="${id}">${t}</button>`;
     el.innerHTML = `<div class="s events"><div class="two"><div class="card hub"><div class="t">${b('back', '←')}<span>Credit card</span></div><div class="cc">cheK</div>
@@ -170,7 +149,8 @@ const SCENES = {};
       const t = e.target.closest('[data-e]'); if (!t) return; hit.add(t.dataset.e); t.classList.add('hit');
       el.querySelector('.n').textContent = hit.size; ol.insertAdjacentHTML('afterbegin', `<li><span>btn_click</span>${t.dataset.e}</li>`); while (ol.children.length > 5) ol.lastChild.remove();
       if (hit.size === 11) el.querySelector('.say').textContent = 'That is the whole list. Nothing on this screen is a mystery after launch.';
-    }); return {};
+    });
+    return { demo: async () => { for (const n of ['due date', 'pay card', 'all movements', 'back']) { await sleep(1500); el.querySelector(`[data-e="${n}"]`).click(); } } };
   };
 
   /* ---------- DollarCity ---------- */
@@ -216,14 +196,6 @@ const SCENES = {};
         else { k = 0; st.textContent = 'Not requested'; bar.style.setProperty('--w', '0%'); nb.textContent = 'Request video'; }
       } catch (e) {}
     }); return {};
-  };
-
-  SCENES.roles = el => {
-    const V = ['My requests', 'Transactions', 'Team queue', 'Reports'];
-    const R = [['Reviewer', 'My next video, fast', 0, [0, 1], '3 to 4 tabs and filters wiped every session'], ['Auditor', 'Who closed what', 2, [0, 1, 2, 3], 'Had to ask in chat for the status of a case'], ['Senior', 'Unblock the team', 2, [0, 1, 2, 3], 'Escalations lived in email and chat'], ['Directive', 'The trend, not the footage', 3, [3], 'Had to ask a senior for the numbers']];
-    el.innerHTML = `<div class="s roles">${seg(R.map(r => r[0]))}<div class="card"><p class="muted">Done means</p><h2 aria-live="polite"></h2><ul>${V.map(v => `<li>${v}<em></em></li>`).join('')}</ul></div><p class="say"></p></div>`;
-    const paint = i => { const r = R[i]; el.querySelector('h2').textContent = r[1]; el.querySelectorAll('li').forEach((l, k) => { l.className = k === r[2] ? 'home-v' : r[3].includes(k) ? '' : 'off'; l.lastChild.textContent = k === r[2] ? 'Opens here' : r[3].includes(k) ? '' : 'Hidden'; }); el.querySelector('.say').innerHTML = '<b>Before:</b> ' + r[4] + '.'; };
-    onSeg(el.querySelector('.seg'), paint); paint(0); return {};
   };
 
   /* ---------- Blockchains: a small city drawn on canvas ---------- */
@@ -303,14 +275,6 @@ const SCENES = {};
     return { stop: () => { clearTimeout(t); m.stop(); } };
   };
 
-  SCENES.sheet = (el, { reduced }) => {
-    el.innerHTML = `<div class="s sheet"><div class="dev city-d"><canvas class="city" role="img" aria-label="The 3D city inside the app"></canvas><nav class="tabbar" aria-hidden="true"><i></i><i></i><i></i><i></i></nav>
-      <div class="drawer"><b class="t"></b><div class="body"></div></div></div>${seg(['Owner edits', 'Visitor arrives'])}<p class="say" aria-live="polite"></p></div>`;
-    const m = city(el.querySelector('canvas'), { tilt: 1, reduced, zoom: 1.25, cy: .42 }), d = el.querySelector('.city-d'), say = el.querySelector('.say'); m.pins.push({ x: 100, y: 50, s: 1 }); drag(el.querySelector('canvas'), m);
-    const paint = k => { d.className = 'dev city-d ' + (k ? 'visit' : 'edit'); d.querySelector('.t').textContent = k ? 'Morning routine' : 'Your place'; d.querySelector('.body').innerHTML = k ? '<i class="ph"></i><i class="ph"></i><i class="ph"></i>' : '<span class="chip on">Icon</span><span class="chip">Image</span><span class="chip">3D object</span>'; say.textContent = k ? 'The story opens on the map. No other app, no lost context.' : 'The sheet covers the tab bar, so no button can steal the next tap.'; };
-    onSeg(el.querySelector('.seg'), paint); requestAnimationFrame(() => paint(0)); return { stop: m.stop };
-  };
-
   /* ---------- Customs ---------- */
   SCENES.circuit = (el, { sleep }) => {
     const A = [['Importer', 'Starts the request', 'Request sent'], ['Broker', 'Builds the file', 'File complete'], ['Driver', 'Shows the pass', 'Pass ready'], ['Officer', 'Scans and decides', 'Cleared']];
@@ -336,11 +300,72 @@ const SCENES = {};
     $('.btn').addEventListener('click', () => { i = (i + 1) % 3; paint(); }); paint(); return {};
   };
 
-  SCENES.states = el => {
-    const S = [['Approved', 'ok', 'The vehicle is cleared.', 'Identity and document match.', 'The driver goes through.'], ['Observed', 'mid', 'The file needs a correction.', 'A detail does not match the document.', 'The broker fixes it and sends it again.'], ['Rejected', 'no', 'The entry is blocked.', 'Open incident on the transport document.', 'The officer reviews it with the driver.']];
-    el.innerHTML = `<div class="s states">${seg(S.map(s => s[0]))}<div class="card"><h2 aria-live="polite"></h2><dl><div><dt>What happened</dt><dd></dd></div><div><dt>Why</dt><dd></dd></div><div><dt>Who moves next</dt><dd></dd></div></dl></div><p class="say">Cover any of the three lines, and someone has to call.</p></div>`;
-    const c = el.querySelector('.card'), d = el.querySelectorAll('dd');
-    const paint = i => { const s = S[i]; c.className = 'card ' + s[1]; el.querySelector('h2').textContent = s[0]; d.forEach((x, k) => x.textContent = s[k + 2]); };
-    onSeg(el.querySelector('.seg'), paint); paint(1); press(el.querySelector('.seg'), 1); return {};
+  /* ---------- Build: the same decisions, as something you can implement ---------- */
+  SCENES.tickets = (el, { sleep }) => {
+    const T = [
+      ['Checklist', 'P0', 'UX', 'No checklist before Configure', '66% leave at this step. They enter without knowing what it requires.', 'Show the required items before the form opens.', 'Exits at Configure'],
+      ['Publishers', 'P0', 'Product', 'No onboarding for publishers', '73% of items have thin or missing descriptions.', 'Guide the title and the description while they write.', 'Average item quality'],
+      ['Fields', 'P1', 'Accessibility', 'Required fields poorly announced', 'Errors arrive late. Focus and labels have gaps on billing.', 'Tie each label and error to its field.', 'Keyboard and screen reader pass']];
+    el.innerHTML = `<div class="s tickets">${seg(T.map(t => t[0]))}<div class="card"></div></div>`;
+    const c = el.querySelector('.card'), sg = el.querySelector('.seg');
+    const paint = i => { const t = T[i]; press(sg, i); again(c, 'pop'); c.innerHTML = `<p class="meta"><b class="pr ${t[1]}">${t[1]}</b><span>${t[2]}</span></p><h2>${t[3]}</h2><dl class="spec"><div><dt>We saw</dt><dd>${t[4]}</dd></div><div><dt>Change</dt><dd>${t[5]}</dd></div><div><dt>Watch</dt><dd>${t[6]}</dd></div></dl>`; };
+    onSeg(sg, paint); paint(0);
+    return { demo: async () => { for (let i = 0; i < 3; i++) { paint(i); await sleep(2600); } } };
+  };
+
+  SCENES.machine = (el, { sleep }) => {
+    const N = ['Not requested', 'Downloading', 'Downloaded', 'Playing'], E = ['Request', 'Download ends', 'Play', 'Stop'];
+    // state -> event -> next state, or the reason it is ignored
+    const M = [
+      [1, 'Nothing is downloading yet.', 'There is no clip to play yet.', 'Nothing is playing.'],
+      ['Already on its way. No second request.', 2, 'Wait for the download. The badge will tell you.', 'Nothing is playing.'],
+      ['Already on disk. No second request.', 'It already ended.', 3, 'Nothing is playing.'],
+      ['Already on disk. No second request.', 'It already ended.', 'It is already playing.', 2]];
+    el.innerHTML = `<div class="s machine"><ol class="nodes">${N.map(n => `<li>${n}</li>`).join('')}</ol>
+      <div class="card"><p class="muted">VID-4421, Store 42</p><b class="now-s"></b><p class="say" aria-live="polite"></p></div>
+      <div class="chips">${E.map((e, i) => `<button type="button" data-ev="${i}">${e}</button>`).join('')}</div></div>`;
+    const li = el.querySelectorAll('.nodes li'), say = el.querySelector('.say'), c = el.querySelector('.card'); let at = 0;
+    const paint = () => { li.forEach((l, i) => l.classList.toggle('on', i === at)); el.querySelector('.now-s').textContent = N[at]; };
+    const send = i => {
+      const r = M[at][i], from = N[at];
+      if (typeof r === 'number') { at = r; paint(); say.innerHTML = `${E[i]}: ${from.toLowerCase()} to <b>${N[at].toLowerCase()}</b>.`; again(c, 'pop'); }
+      else { say.innerHTML = `<b>${E[i]} ignored.</b> ${r}`; again(c, 'shake'); }
+    };
+    el.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('[data-ev]'); if (b) send(+b.dataset.ev); });
+    paint(); say.textContent = 'Send any event, even the wrong one.';
+    return { demo: async () => { at = 0; paint(); say.textContent = 'Send any event, even the wrong one.'; for (const i of [0, 0, 1, 0, 2]) { await sleep(1900); send(i); } } };
+  };
+
+  SCENES.press = (el, { sleep }) => {
+    const HOLD = 550, R = ['Tap', 'Look around', 'Ask for the address'];
+    el.innerHTML = `<div class="s press"><button type="button" class="card pad"><span>Press here</span><b class="n">0.00 s</b><i class="track"><i></i></i></button>
+      <ol class="nodes three">${R.map(r => `<li>${r}</li>`).join('')}</ol>
+      <pre class="card code" aria-label="Unity prototype, simplified"><span>if (LongPressOnGround(0.55f))</span>\n<span>  PromptConfirmAddress();</span></pre><p class="say" aria-live="polite">Tap, drag or hold the card.</p></div>`;
+    const pad = el.querySelector('.pad'), n = el.querySelector('.n'), bar = el.querySelector('.track i'), li = el.querySelectorAll('.nodes li'), code = el.querySelectorAll('.code span'), say = el.querySelector('.say');
+    let t0 = 0, raf = 0, x = 0, y = 0;
+    const show = ms => { n.textContent = (ms / 1000).toFixed(2) + ' s'; bar.style.transform = `scaleX(${Math.min(ms / HOLD, 1)})`; };
+    const end = (k, text) => { cancelAnimationFrame(raf); t0 = 0; li.forEach((l, i) => l.classList.toggle('on', i === k)); code.forEach(c => c.classList.toggle('on', k === 2)); pad.classList.remove('down'); if (text) say.textContent = text; };
+    const tick = () => { if (!t0) return; const ms = performance.now() - t0; show(Math.min(ms, HOLD)); if (ms >= HOLD) return end(2, 'Held long enough. It asks before it creates anything.'); raf = requestAnimationFrame(tick); };
+    const down = () => { end(-1); t0 = performance.now(); pad.classList.add('down'); tick(); };
+    const up = () => { if (t0) end(0, 'Too short to create. It only selects.'); };
+    const move = () => { if (t0) end(1, 'You moved, so the camera turns. Nothing is created.'); };
+    pad.addEventListener('pointerdown', e => { x = e.clientX; y = e.clientY; try { pad.setPointerCapture(e.pointerId); } catch (_) {} down(); });
+    pad.addEventListener('pointermove', e => { if (t0 && Math.hypot(e.clientX - x, e.clientY - y) > 7) move(); });
+    pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', () => t0 && end(-1));
+    pad.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat) down(); });
+    pad.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+    pad.addEventListener('blur', () => t0 && end(-1)); pad.addEventListener('contextmenu', e => e.preventDefault());
+    return { stop: () => cancelAnimationFrame(raf), demo: async () => { await sleep(1000); down(); await sleep(190); up(); await sleep(2300); down(); await sleep(260); move(); await sleep(2300); down(); await sleep(1200); } };
+  };
+
+  SCENES.mapping = (el, { sleep }) => {
+    const S = [['Approved', 'success', '#0B8A4A', 'The vehicle is cleared.', 'Identity and document match.', 'The driver goes through.'],
+      ['Observed', 'warning', '#A15C00', 'The file needs a correction.', 'A detail does not match the document.', 'The broker fixes it and sends it again.'],
+      ['Rejected', 'danger', '#D92727', 'The entry is blocked.', 'Open incident on the transport document.', 'The officer reviews it with the driver.']];
+    el.innerHTML = `<div class="s mapping">${seg(S.map(s => s[0]))}<div class="card"></div><dl class="spec flat"><div><dt>Component</dt><dd>Tag, Message, Toast</dd></div><div><dt>Token</dt><dd class="tk"></dd></div></dl></div>`;
+    const c = el.querySelector('.card'), sg = el.querySelector('.seg'), tk = el.querySelector('.tk');
+    const paint = i => { const s = S[i]; press(sg, i); el.firstChild.style.setProperty('--t', s[2]); again(c, 'pop'); c.innerHTML = `<b class="tag">${s[0]}</b><dl class="spec"><div><dt>What</dt><dd>${s[3]}</dd></div><div><dt>Why</dt><dd>${s[4]}</dd></div><div><dt>Next</dt><dd>${s[5]}</dd></div></dl>`; tk.innerHTML = `<i></i>${s[1]} <span class="muted">${s[2]}</span>`; };
+    onSeg(sg, paint); paint(1);
+    return { demo: async () => { for (const i of [0, 1, 2]) { paint(i); await sleep(2300); } } };
   };
 }

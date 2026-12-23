@@ -20,7 +20,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 
 .app{height:100%;min-height:540px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
   padding-left:max(var(--x),env(safe-area-inset-left,0px));padding-right:max(var(--x),env(safe-area-inset-right,0px))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:72px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(1.5rem,4vw,4.5rem);align-items:center;min-height:72px}
+.top .brand{grid-column:1;grid-row:1;justify-self:start}.top .lens,.top nav{grid-column:2;grid-row:1}.top .lens{justify-self:start}.top nav{justify-self:end}
+.lens{display:flex;gap:1.35rem;font-size:.9375rem}
+.lens button{min-height:44px;color:var(--soft);text-underline-offset:.45em}
+.lens button:hover{color:var(--ink)}
+.lens [aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px}
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .top nav{display:flex;gap:1.75rem;margin-left:auto;font-size:.9375rem;color:var(--soft)}
 .top nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
@@ -34,6 +39,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.
 .home{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
 h1{font-weight:600;font-size:clamp(2.25rem,1.1rem + 2.9vw,4rem);line-height:1.02;letter-spacing:-.04em}
 .role{margin-top:.75rem;color:var(--soft)}
+.pick{margin-top:clamp(.5rem,2vh,1.25rem)}
 .list{border-bottom:1px solid var(--line)}
 .list li{border-top:1px solid var(--line)}
 .list button{width:100%;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;align-items:baseline;padding:clamp(.6rem,1.75vh,1.15rem) 0;transition:color .2s}
@@ -183,8 +189,23 @@ input[type=range]{accent-color:var(--ac);height:2.4em;margin:0;cursor:pointer}
 .states .card{border-top:.35em solid #0a7a43}.states .mid{border-color:#c98a12}.states .no{border-color:#c4372b}
 .states dl{display:grid;gap:.7em;margin-top:.8em}.states dt{color:var(--soft)}.states dd{font-weight:500}
 
+/* Build */
+.nodes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}.nodes.three{grid-template-columns:repeat(3,1fr)}
+.nodes li{display:grid;place-items:center;text-align:center;line-height:1.2;min-height:3.2em;padding:.35em .4em;border-radius:.7em;background:rgba(255,255,255,.6);color:#4d4d4d;transition:background-color .25s,transform .35s var(--spring)}
+.nodes .on{background:var(--ac);color:#fff;font-weight:600;transform:scale(1.04)}
+.machine .card{text-align:center;min-height:9em}.now-s{display:block;font-size:1.6em;letter-spacing:-.02em;margin:.1em 0 .3em}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-.35em)}75%{transform:translateX(.35em)}}
+.spec{display:grid;gap:.55em}.spec div{display:grid;grid-template-columns:5.2em 1fr;gap:.6em}.spec dt{color:var(--soft)}.spec dd{margin:0}
+.spec.flat{padding:0 1.2em;gap:.3em}.spec.flat div{grid-template-columns:6.4em 1fr}.tickets .card{min-height:15.5em}.tickets h2{margin:.35em 0 .7em}
+.meta{display:flex;align-items:center;gap:.7em;color:var(--soft)}.pr{color:#fff;background:#4d4d4d;border-radius:.4em;padding:.05em .55em}.pr.P0{background:#b02a1f}
+.mapping .card{min-height:11.5em}.tag{display:inline-block;color:#fff;background:var(--t);border-radius:.45em;padding:.2em .7em;margin-bottom:.8em}.tk i{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--t);margin-right:.5em}
+.pad{position:relative;display:grid;gap:.1em;justify-items:center;text-align:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .3s var(--spring)}
+.pad.down{transform:scale(.98)}.pad span{color:var(--soft)}.pad .n{font-size:2.3em;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.track{display:block;width:100%;height:.5em;border-radius:1em;background:#e6e6e3;overflow:hidden;margin-top:.5em}.track i{display:block;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%}
+.code{margin:0;font:400 .92em/1.6 ui-monospace,Menlo,Consolas,monospace;color:#5f5f5f;white-space:pre-wrap}.code .on{color:var(--ac);font-weight:600}
+
 /* Short stage, phones */
-@container (max-height:330px){
+@container (max-height:380px){
   .scene{font-size:12.5px;padding:.6em .8em 1.5em}.s{gap:.55em}.say{min-height:1.4em;line-height:1.3}.stage figcaption{bottom:.25rem;left:.9rem;font-size:.7rem}
   .x3{font-size:0}.x0,.x2{padding-block:.25em}.fixes .chips button,.seg button{min-height:2.35em;padding-block:.3em}.fixes .input{padding-block:.35em}
   .tokens .ctl{gap:.3em .9em}.tokens .ctl input{width:4.6em}.tokens .seg button{padding-inline:.6em}.sw button{width:2.1em;height:2.1em}.kit .row>*{padding-block:.3em}.foot .btn{min-height:2.4em;padding-block:.3em}
@@ -198,10 +219,12 @@ input[type=range]{accent-color:var(--ac);height:2.4em;margin:0;cursor:pointer}
   .request .card,.gate .card{min-height:10.5em}.roles ul{margin-top:.2em;gap:.2em}.roles li{padding:.2em .9em}.roles .muted,.roles .say{line-height:1.25}
   .path{gap:.25em}.path li{height:2.9em;padding-block:.1em;line-height:1.2}.doc{top:calc(var(--at)*3.15em + .55em)}.rec .doc{height:11.2em;top:.55em}
   .lg{min-height:0;display:flex;justify-content:center;gap:0 1.2em;font-size:.92em}.lg li:nth-last-child(n+3){display:none}.gate .say{min-height:0}.states dl{gap:.3em;margin-top:.4em}
+  .hub .half button{white-space:nowrap;padding-inline:.5em}.nodes{gap:.3em}.nodes li{font-size:.92em;padding-inline:.1em}
+  .machine .card{min-height:7em}.nodes li{min-height:2.7em}.tickets .card{min-height:12.5em}.tickets h2{margin:.2em 0 .35em}.spec{gap:.3em}.mapping .card{min-height:9em}.tag{margin-bottom:.4em}.pad .n{font-size:1.7em}.code{padding-block:.4em}
   .kit{gap:calc(var(--g)*.7)}.mini{padding-block:.45em}.credit .card{gap:.2em}.ask{padding:.6em}
 }
 
-@container (max-height:272px){.city-d{height:12em}}
+@container (max-height:272px){.city-d{height:12em}.dev{height:11.4em}.identity{gap:.35em}}
 
 /* Project bar */
 .projects{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;padding-bottom:max(.75rem,env(safe-area-inset-bottom,0px))}
@@ -210,8 +233,20 @@ input[type=range]{accent-color:var(--ac);height:2.4em;margin:0;cursor:pointer}
 .projects [aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
 .is-home .projects{display:none}
 
+@media (min-width:900px){
+  .one .steps{height:0;align-items:flex-start;justify-content:flex-end;z-index:1}
+}
+@media (min-width:900px) and (max-width:1139px){
+  .top{display:flex;justify-content:space-between}.top nav{gap:1.1rem}.lens{gap:1rem}
+}
+@media (min-width:900px) and (max-height:760px){
+  .list button{padding-block:.38rem}.home{gap:.9rem}.role{margin-top:.4rem;font-size:1rem}.top{min-height:60px}
+  .why{margin-top:.8rem;font-size:1rem}.why div{padding-block:.4rem}.copy{padding-block:.5rem}
+}
 @media (max-width:899px){
-  .top{min-height:56px}
+  .top{min-height:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}
+  .top .lens{gap:1rem;font-size:.875rem}
+  .pick{margin-top:.15rem}.depth{font-size:.9375rem;line-height:1.35}
   .top nav{gap:0 1.1rem;font-size:.875rem}
   .is-home .top nav{margin:0;flex-wrap:wrap}
   .is-home .brand,.app:not(.is-home) .top nav{display:none}
@@ -220,7 +255,7 @@ input[type=range]{accent-color:var(--ac);height:2.4em;margin:0;cursor:pointer}
   .is-home main{grid-template-rows:auto minmax(0,1fr);padding-bottom:max(1rem,env(safe-area-inset-bottom,0px))}
   .is-home .stage{order:1}
   .home{gap:1rem}
-  .role{margin-top:.4rem;font-size:1rem}
+  .role{margin-top:.4rem;font-size:.9375rem;line-height:1.4}
   .list button{padding-block:.55rem}
   .copy{margin:0;padding-block:.35rem .25rem;min-height:12.6rem}
   .kicker{font-size:.9375rem}
@@ -239,7 +274,7 @@ input[type=range]{accent-color:var(--ac);height:2.4em;margin:0;cursor:pointer}
 }
 @media (max-width:899px) and (max-height:720px){
   .is-home .stage{display:none}
-  .list button{padding-block:1.05rem}
+  .list button{padding-block:clamp(.5rem,1.45vh,1.05rem)}
   .kicker{display:none}
   .app:not(.is-home) .top{min-height:46px}
   main{gap:.6rem}
