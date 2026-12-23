@@ -55,6 +55,7 @@ File Map
 /
 ├── index.html                    ← home (skill cards + project cards)
 ├── design-system.html            ← showcase en vivo del design system
+├── ds/                           ← design system de los 5 productos, sacado de los prototipos (leer ds/README.md)
 ├── about.html
 ├── resume.html                   ← PDF embed, asset: assets/Federico_Monroy_CV.pdf
 ├── contact.html

@@ -1,0 +1,68 @@
+/* Design system taken from the five product prototypes. One set of roles, five products.
+   Use: <div data-ds="chek">…</div>. Components read roles only, never a product colour. */
+[data-ds]{
+  /* scale, shared by every product */
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;
+  --t-cap:.75rem;--t-sm:.875rem;--t-body:1rem;--t-title:1.25rem;--t-value:1.75rem;
+  --spring:cubic-bezier(.34,1.32,.64,1);--fast:.15s;--grow:.4s;
+  --r-pill:999px;--h:2.75rem;--pad-x:1rem;--font-head:var(--font);
+  --action:var(--accent);--on-action:var(--on-accent);--accent-ink:var(--accent);
+  --bar:var(--surface);--on-bar:var(--ink);--bar-line:var(--line);
+  background:var(--bg);color:var(--ink);font:400 var(--t-body)/1.45 var(--font);
+}
+
+/* Chek. Credit card inside a phone app */
+[data-ds="chek"]{color-scheme:light;
+  --font:'DM Sans',system-ui,sans-serif;
+  --bg:#fff;--surface:#fff;--sunken:#f4f4f8;--line:#e8e0f0;--control:#8a8494;
+  --ink:#222;--ink-2:#6b6675;
+  --accent:#6b21a8;--accent-2:#4c1080;--on-accent:#fff;--tint:#f5f0fa;
+  --bar:var(--accent);--on-bar:#fff;--bar-line:transparent;
+  --ok:#256a2a;--ok-bg:#e8f5e9;--warn:#8a4b00;--warn-bg:#fff7e6;--bad:#991b1b;--bad-bg:#fce8e8;--info:#6b21a8;--info-bg:#f5f0fa;
+  --r-s:.5rem;--r-m:.8125rem;--r-l:1.125rem;--r-sheet:1.5rem;
+}
+
+/* EY Fabric. Internal platform, dark */
+[data-ds="ey"]{color-scheme:dark;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+  --bg:#0e0d0c;--surface:#171614;--sunken:#100f0e;--line:#33312d;--control:#7a776f;
+  --ink:#f2f0ec;--ink-2:#a5a29b;
+  --accent:#c9a227;--accent-2:#8d7014;--on-accent:#1a1508;--tint:#2a2413;
+  --ok:#8fd4a8;--ok-bg:#1b2b21;--warn:#e5b567;--warn-bg:#2f2615;--bad:#f0a29c;--bad-bg:#331f1d;--info:#9bbdf5;--info-bg:#1c2738;
+  --r-s:.375rem;--r-m:.5rem;--r-l:.625rem;--r-sheet:1rem;--h:2.5rem;
+}
+
+/* DollarCity. Video review for store auditors */
+[data-ds="dollarcity"]{color-scheme:light;
+  --font:'DM Sans',system-ui,sans-serif;
+  --bg:#f4f5f4;--surface:#fff;--sunken:#f7f8f7;--line:#e2e4e2;--control:#838783;
+  --ink:#1c1e22;--ink-2:#5f635f;
+  --accent:#0b7a43;--accent-2:#075c32;--on-accent:#fff;--tint:#eaf7ef;
+  --bar:var(--accent);--on-bar:#fff;--bar-line:transparent;
+  --ok:#0b7a43;--ok-bg:#eaf7ef;--warn:#8a4b00;--warn-bg:#fff4df;--bad:#b42318;--bad-bg:#fdecea;--info:#1d4fc4;--info-bg:#eaf0fe;
+  --r-s:.375rem;--r-m:.5rem;--r-l:.75rem;--r-sheet:1rem;--h:2.5rem;
+}
+
+/* Blockchains. Places on a 3D map. The owner builds, the visitor explores */
+[data-ds="blockchains"]{color-scheme:dark;
+  --font:'DM Sans',system-ui,sans-serif;--font-head:'Space Grotesk','DM Sans',system-ui,sans-serif;
+  --bg:#0a1220;--surface:#111827;--sunken:#0c1524;--line:#263043;--control:#6b7587;
+  --ink:#f2f5f9;--ink-2:#9aa3b2;
+  --accent:#22d4c8;--accent-2:#1a3a5c;--on-accent:#0a1220;--tint:#102f38;--action:#4aa3d4;--on-action:#0a1220;
+  --bar:var(--bg);--bar-line:transparent;
+  --ok:#34d399;--ok-bg:#0c2f28;--warn:#f2c26b;--warn-bg:#30281a;--bad:#ff9d92;--bad-bg:#3a1f24;--info:#7cc4ec;--info-bg:#12304a;
+  --r-s:.5rem;--r-m:.75rem;--r-l:.875rem;--r-sheet:1.375rem;
+}
+[data-ds="blockchains"][data-role="visitor"]{--accent:#c4a5ff;--on-accent:#1a1228;--tint:#2a2345;--action:#c4a5ff;--on-action:#1a1228}
+
+/* Customs, El Salvador. Back office, booth tablet and driver phone */
+[data-ds="customs"]{color-scheme:light;
+  --font:'Inter',system-ui,sans-serif;
+  --bg:#f6f8fb;--surface:#fff;--sunken:#f7f9fb;--line:#dce2ea;--control:#7d8899;
+  --ink:#303745;--ink-2:#5b6377;
+  --accent:#0b63cf;--accent-2:#084a9c;--on-accent:#fff;--tint:#edf5ff;
+  --ok:#08713c;--ok-bg:#e8f6ee;--warn:#8f5200;--warn-bg:#fff4df;--bad:#c21f1f;--bad-bg:#ffeded;--info:#0b63cf;--info-bg:#edf5ff;
+  --r-s:.3125rem;--r-m:.4375rem;--r-l:.625rem;--r-sheet:1rem;--h:2.5rem;
+}
+/* a finger needs 44px, whatever the product's density */
+@media (pointer:coarse){[data-ds]{--h:2.75rem}}
