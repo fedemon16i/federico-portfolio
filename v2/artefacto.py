@@ -14,3 +14,7 @@ js = (V/'v2.js').read_text(); assert "const SITE = '../';" in js
 (O/'v2.js').write_text(js.replace("const SITE = '../';", f"const SITE = '{LIVE}';"))
 shutil.copy(V/'scenes.js', O/'scenes.js')
 shutil.rmtree(O/'img', ignore_errors=True)
+# index.html: documento completo, como lo pide el servidor de artefactos
+BASE = '<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;background:#fff}img{max-width:100%}[hidden]{display:none!important}</style>'
+t = (O/'prueba.html').read_text(); i = t.index('<a class="skip-link"')
+(O/'index.html').write_text(f'<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n{BASE}\n{t[:i]}</head><body>\n{t[i:]}</body></html>\n')

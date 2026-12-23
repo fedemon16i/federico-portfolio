@@ -118,6 +118,11 @@
       $('more').innerHTML = (x.play ? link(x.play, 'Full prototype') : '') + link(x.page, 'Full case');
     }
     mark($('tabs'), j); mark($('projects'), i);
+    // Phones: one way forward. It names the next step, then the next project.
+    const all = steps(i), nx = all[j + 1];
+    $('prog').innerHTML = `<span class="sr">Step ${j + 1} of ${all.length}</span>` + all.map((_, k) => `<i${k <= j ? ' class="on"' : ''}></i>`).join('');
+    $('after-t').innerHTML = nx ? `<small>Next</small>${nx[0]}` : `<small>Next project</small>${P[(i + 1) % P.length].name}`;
+    $('before').disabled = !i && !j;
     paintStage(i, j); replay($('case'));
     if (focus) $('title').focus({ preventScroll: true });
   }
@@ -153,6 +158,8 @@
   $('stage').addEventListener('click', e => p < 0 && e.isTrusted && go(Math.max([...$('list').children].findIndex(l => l.classList.contains('on')), 0), 0, true));
   $('next').addEventListener('click', () => move(1));
   $('prev').addEventListener('click', () => move(-1));
+  $('after').addEventListener('click', () => move(1));
+  $('before').addEventListener('click', () => move(-1));
   addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input')) return;
     if (p < 0) {
