@@ -8,6 +8,23 @@ DS.play=function(el){
   const reset=()=>{clear();el.innerHTML=start;wire()};
   const done=(box,t,p,again)=>{box.innerHTML=`<div class="ds-result"><i>${I('check')}</i><h2 class="ds-title" tabindex="-1">${t}</h2><p>${p}</p><button type="button" class="ds-btn second" data-reset>${again}</button></div>`;$(box,'h2').focus({preventScroll:true})};
   function wire(){
+    for(const b of el.querySelectorAll('[data-block]')){
+      const card=$(b,'[data-card]'),hold=$(b,'[data-hold]'),st=$(b,'[role=status]'),rep=$(b,'[data-report]'),box=$(b,'[data-confirm-box]');
+      let blocked=false,t0=0,raf=0,timer=0,skip=false;
+      const paint=()=>{card.classList.toggle('off',blocked);hold.setAttribute('aria-pressed',blocked);hold.textContent=blocked?'Tap to unblock card':'Hold to block card';hold.style.setProperty('--p',0);st.textContent=blocked?'Card blocked. Tap the button to unblock it.':'Card active.'};
+      const grow=()=>{const p=Math.min(100,(performance.now()-t0)/10);hold.style.setProperty('--p',p);if(p<100)raf=requestAnimationFrame(grow)};
+      const begin=()=>{t0=performance.now();grow();timer=setTimeout(()=>{blocked=true;skip=true;paint()},1000)};
+      const stop=()=>{clearTimeout(timer);cancelAnimationFrame(raf);if(!blocked)hold.style.setProperty('--p',0)};
+      hold.addEventListener('pointerdown',e=>{if(blocked||e.button)return;skip=false;begin()});
+      ['pointerup','pointerleave','pointercancel'].forEach(t=>hold.addEventListener(t,stop));
+      hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!blocked){e.preventDefault();if(!e.repeat&&!timer)begin()}});
+      hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+      hold.addEventListener('click',()=>{if(skip){skip=false;return}if(blocked){blocked=false;paint()}});
+      rep.onclick=()=>{box.hidden=false;rep.hidden=true;st.textContent='Reporting is permanent. Confirm or cancel.';$(box,'[data-confirm]').focus()};
+      $(box,'[data-cancel]').onclick=()=>{box.hidden=true;rep.hidden=false;rep.focus()};
+      $(box,'[data-confirm]').onclick=()=>done(b,'Card reported','The card is closed for good. A new one is issued.','Back to controls');
+      paint();
+    }
     for(const b of el.querySelectorAll('[data-pay]')){
       const go=$(b,'.ds-btn'),other=$(b,'.ds-field'),amt=$(other,'input'),note=$(b,'[role=status]');
       const val=()=>{const v=+$(b,'[type=radio]:checked').value;return v||+amt.value.replace(/\D/g,'')||0};

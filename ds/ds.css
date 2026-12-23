@@ -232,3 +232,9 @@
 .ds-media label:has(:checked) span{opacity:1}
 
 @media (prefers-reduced-motion:reduce){[data-ds] *,[data-ds] *::before,[data-ds] *::after,.ds-dialog{animation:none!important;transition:none!important}}
+
+/* card controls: hold to block (screen "Card controls") */
+.ds-hold{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--tint) calc(var(--p,0)*1%),var(--surface) 0);color:var(--ink);border-color:var(--control)}
+.ds-hold[aria-pressed=true]{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.ds-paycard.off{filter:grayscale(1);opacity:.65}
+.ds-pair{display:flex;gap:var(--s2)}.ds-pair>*{flex:1}
