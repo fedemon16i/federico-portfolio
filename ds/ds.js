@@ -16,4 +16,19 @@ document.addEventListener('input',e=>{
   f.querySelector('.ds-list').hidden=!n;
   f.querySelector('[role=status]').textContent=q?(n?n+(n===1?' result':' results'):'Nothing with that name. Try the category.'):'';
 });
+
+/* Payment card: a light tilt that follows the mouse (touch and reduced motion skip it). */
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.ds-paycard');
+  if(!c||e.pointerType!=='mouse'||still.matches)return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg');
+  c.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');
+  c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');
+});
+document.addEventListener('pointerout',e=>{
+  const c=e.target.closest&&e.target.closest('.ds-paycard');
+  if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}
+});
 })();
