@@ -65,7 +65,32 @@ Compared with the public site, the Projects dropdown is gone (the list replaces 
 ## Facts to confirm before publishing
 
 1. DollarCity: the resume says telemarketer workflows, the case page says fraud reviewers. This prototype follows the case page.
-2. EY Fabric: 66% to 18% is on the case page but not in the resume. Confirm it is measured and can be public.
+2. EY Fabric: resolved. The exact figures stay private and the page uses "≈45 pts lower exit rate".
 3. Customs: the ~$500K expansion is in the resume but not on the case page.
 4. Darwoft and Globant: dates and wording come from the unpublished resume draft. The linked resume page may show older dates.
 5. Chek: 11 events before launch comes from v2.
+
+## Second pass
+
+Where this section and the text above disagree, this section is current.
+
+**What changed**
+
+- The home is one complete page: hero, work, resume, experience, the five cases in full, education and contact. The only links that leave it are email and LinkedIn.
+- One column of 960px, centered, at every width. Text stops at 64 characters.
+- One sticky bar with five anchors. On a phone it scrolls inside its own strip. The bottom dock is gone.
+- The arrow keys move along the five endings without changing the preview. Enter opens it and moves the focus to it. Escape, or the close button, closes it and returns to the list.
+- Under 1000px the preview still opens in a sheet.
+- The Chek preview continues from the identity check to the payment screen, with a real amount field.
+- Each case now reads as problem, what was done, what changed, and what is still open. The short texts for Result, Decisions and Build are kept in a `<template>` inside each case, so there are two texts per case to maintain.
+- Darwoft has its own entry, with a visible note that its results are not measured yet.
+
+**What is still open**
+
+1. Years of experience. The resume draft has `[X]`, so the page gives no number.
+2. Darwoft: measured results, and whether the client accepts the list of connected tools.
+3. Customs: the resume says 5 manual processes, the case page says 50+. This page follows the resume.
+4. DollarCity: the resume says 3 personas, the case page says 4 user types. This page follows the resume.
+5. The "still open" paragraphs say which measurements the records do not have. Federico should confirm that he does not have them either.
+6. EY Fabric Next: confirm it can be mentioned in public.
+7. The page is light only, and there is no file to download for the resume.

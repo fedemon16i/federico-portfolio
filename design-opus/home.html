@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Federico Monroy, Senior Product Designer</title>
-<meta name="description" content="Senior Product Designer in Córdoba, Argentina. Five places where people got stuck, and what changed.">
+<meta name="description" content="Senior Product Designer in Córdoba, Argentina. I find where people get stuck and design the way through. Work, resume and five full cases on one page.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=IBM+Plex+Sans:wght@400;600;700&family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="../ds/tokens.css">
@@ -20,199 +20,237 @@
   --accent:#17181a;--accent-2:#3a3c40;--on-accent:#fff;--tint:#f1f1ef;
   --r-s:.5rem;--r-m:.75rem;--r-l:1rem;--r-sheet:1.5rem;
 }
-:root{--home-font:'DM Sans',system-ui,sans-serif;--x:clamp(1.25rem,3.4vw,3.5rem);--top:4rem;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 1rem);-webkit-text-size-adjust:100%}
+/* one column for the whole page: 960px. Text never passes 64ch. */
+:root{--home-font:'DM Sans',system-ui,sans-serif;--col:60rem;--x:1.5rem;--top:3.5rem;--side:15rem;--gap:3rem;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 1.5rem);-webkit-text-size-adjust:100%}
 body{margin:0;-webkit-font-smoothing:antialiased}
 body *{min-width:0}
 h1{margin:0}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+.wrap{width:100%;max-width:calc(var(--col) + 2*var(--x));margin-inline:auto;padding-inline:max(var(--x),env(safe-area-inset-left,0px)) max(var(--x),env(safe-area-inset-right,0px))}
 .skip-link{position:absolute;left:1rem;top:0;z-index:20;padding:.75rem 1rem;background:var(--ink);color:var(--bg);border-radius:0 0 var(--r-s) var(--r-s);transform:translateY(-110%)}
 .skip-link:focus{transform:none}
 main:focus{outline:0}
 
-/* header and phone dock */
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--top);padding-inline:max(var(--x),env(safe-area-inset-left,0px)) max(var(--x),env(safe-area-inset-right,0px));background:var(--bg)}
-.top a,.dock a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
-.top>a{font-weight:700;letter-spacing:-.01em}
+/* one bar, five anchors */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--top)}
+.top a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;white-space:nowrap}
+.top .me{font-weight:700;letter-spacing:-.01em}
 .top nav{display:flex;gap:1.75rem;font-size:var(--t-sm);color:var(--ink-2)}
-.top nav a:hover{color:var(--ink);text-decoration:underline}
-.dock{display:none}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;inset:auto 0 .5rem;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform var(--grow) var(--spring)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.top nav a[aria-current]::after{transform:none}
 
-/* first screen: one sentence with five endings, and the product it talks about */
-.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.4fr);gap:clamp(1.75rem,3.6vw,4rem);min-height:min(calc(100dvh - var(--top)),60rem);padding:0 var(--x) var(--x)}
-.say{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
-h1{font-weight:700;font-size:clamp(1.75rem,.9rem + 2.9vw,3.5rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
-.role{margin-top:1rem;max-width:46ch;color:var(--ink-2)}
-.ends h2,.ends li b{font-weight:600;font-size:clamp(1.25rem,1rem + .75vw,1.6875rem);line-height:1.2;letter-spacing:-.02em}
-.ends h2{padding-bottom:.6rem}
+/* hero */
+.hero{padding-block:clamp(2.5rem,6vw,4.5rem) clamp(2.5rem,5vw,3.75rem)}
+.name{font-size:1.125rem;font-weight:700;letter-spacing:-.01em}
+.name span{font-weight:400;color:var(--ink-2)}
+h1{margin-top:.9rem;max-width:17em;font-weight:700;font-size:clamp(2rem,1.3rem + 2.9vw,3.25rem);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.role{margin-top:1.1rem;max-width:58ch;font-size:1.125rem;line-height:1.5;color:var(--ink-2);text-wrap:balance}
+
+/* work: one sentence with five endings, and the product it talks about */
+.part{padding-top:clamp(4rem,9vw,6.5rem)}
+.big{font-weight:700;font-size:clamp(1.75rem,1.4rem + 1.4vw,2.375rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.intro{margin-top:.75rem;max-width:58ch;color:var(--ink-2);text-wrap:pretty}
+.first{display:grid;gap:2rem;align-items:start}
+.ends h2{padding-bottom:.75rem;font-weight:700;font-size:1.5rem;line-height:1.2;letter-spacing:-.025em}
 .ends li{border-top:1px solid var(--line)}
-.ends li a{position:relative;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.05rem 1rem;padding:clamp(.45rem,1.35vh,.8rem) 0;color:var(--ink-2);text-decoration:none;transition:color var(--fast)}
+.ends li:last-child{border-bottom:1px solid var(--line)}
+.ends li a{position:relative;display:grid;grid-template-columns:1fr auto auto;gap:.05rem .75rem;align-items:baseline;padding:.75rem 0;text-decoration:none;color:var(--ink)}
 .ends li a::after{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform var(--grow) var(--spring)}
-.ends small{font-size:var(--t-sm)}
-.ends .out{font-size:var(--t-sm);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.ends .go{display:none}
-.ends li a:hover{color:var(--ink)}
-@media (min-width:960px){.ends [aria-current]{color:var(--ink)}.ends [aria-current]::after{transform:none}}
-.all{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;margin-top:.35rem;font-size:var(--t-sm);color:var(--ink-2)}
-.all:hover{color:var(--ink)}
-.all svg{width:1rem;height:1rem}
+.ends b{grid-column:1/3;font-weight:600;font-size:1.25rem;line-height:1.25;letter-spacing:-.02em}
+.ends small,.ends .out{font-size:var(--t-sm);color:var(--ink-2)}
+.ends small{grid-column:1}
+.ends .out{grid-column:2;grid-row:2;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.ends .go{grid-column:3;grid-row:1/span 2;align-self:center;color:var(--ink-2);transition:transform var(--grow) var(--spring)}
+.ends li a:hover .go,.ends li a:focus-visible .go{transform:translateX(.25rem)}
+.ends li a:hover::after,.ends [aria-expanded=true]::after{transform:none}
+.ends .tip{margin-top:.75rem;color:var(--ink-2);font-size:var(--t-sm)}
 
 /* stage: takes the tokens of the project on screen. EY is dark, so its quiet ground is the surface. */
 [data-ds]{--stage:var(--tint)}[data-ds="ey"]{--stage:var(--surface)}
-.stage{display:grid}
-.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20.5rem);grid-template-rows:auto auto 1fr auto;gap:1.25rem clamp(1.25rem,2.6vw,2.75rem);padding:clamp(1.25rem,2.6vw,2.75rem);border-radius:1.5rem;background:var(--stage);transition:background-color var(--grow)}
-.p-head{font-family:var(--home-font)}
-.p-head h2{font-weight:700;font-size:1.5rem;line-height:1.2;letter-spacing:-.02em}
-.p-head p{color:var(--ink-2);font-size:var(--t-sm)}
-.p-text{font-family:var(--home-font);align-self:start}
-.p-links{grid-column:1;grid-row:4;display:flex;flex-wrap:wrap;gap:0 1.25rem;font-family:var(--home-font);margin-bottom:-.75rem}
-.p-screen{grid-column:2;grid-row:1/-1;align-self:center;display:grid;gap:.75rem}
-.p-screen figcaption{color:var(--ink-2);font:400 var(--t-cap)/1.4 var(--home-font);text-align:center}
-.screen{display:flex;flex-direction:column;min-height:min(38rem,calc(100dvh - 14rem));background:var(--bg);border:1px solid var(--line);border-radius:1.625rem;overflow:hidden;box-shadow:0 1.5rem 3rem -1.75rem rgb(0 0 0/.35)}
+.stage{display:none}
+.panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 17.5rem;grid-template-rows:auto auto 1fr auto;gap:1rem 1.5rem;min-height:43rem;padding:1.25rem 1.5rem 1.5rem;border-radius:1.25rem;background:var(--stage);transition:background-color var(--grow)}
+.p-head{grid-column:1/-1;padding-right:3rem;font-family:var(--home-font)}
+.p-head h2{font-weight:700;font-size:1.375rem;line-height:1.2;letter-spacing:-.02em}
+.p-head h2:focus{outline:0}
+.p-head p{margin-top:.15rem;color:var(--ink-2);font-size:var(--t-sm)}
+.x{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:none;cursor:pointer}
+.x:hover{background:rgb(127 127 127/.18)}
+.panel>.x{position:absolute;top:.75rem;right:.75rem}
+.panel>.ds-seg{grid-column:1;align-self:start;font-family:var(--home-font)}
+.ds-seg input{cursor:pointer}
+.p-text{grid-column:1;align-self:start;font-family:var(--home-font)}
+.p-links{grid-column:1;grid-row:4;font:400 var(--t-sm)/1.4 var(--home-font)}
+.p-links a{display:inline-flex;align-items:center;min-height:2.75rem;margin-bottom:-.75rem}
+.p-screen{grid-column:2;grid-row:2/-1;align-self:start;display:grid;gap:.75rem}
+.p-screen figcaption{color:var(--ink-2);font:400 var(--t-cap)/1.4 var(--home-font);text-align:center;text-wrap:balance}
+.screen{display:flex;flex-direction:column;min-height:33rem;background:var(--bg);border:1px solid var(--line);border-radius:1.5rem;overflow:hidden;box-shadow:0 1.5rem 3rem -1.75rem rgb(0 0 0/.35)}
 .screen .pad{flex:1;display:flex;flex-direction:column;padding:var(--s4)}
 .screen .pad>.ds-btn.wide:last-child{margin-top:auto;flex:none}
 .screen .ds-result{margin-block:auto}
 .screen .ds-pass header{flex-wrap:wrap}
-.ds-seg input{cursor:pointer}
+.screen .ds-paycard{aspect-ratio:auto;padding:var(--s3) var(--s4) var(--s4);gap:var(--s2)}
+.screen .ds-pc-num{font-size:.875rem;letter-spacing:.08em;white-space:nowrap}
 /* what enters grows a little past its size and settles */
 .enter .p-screen{animation:grow .55s var(--spring) backwards}
 .enter .p-head,.enter .p-text,.turn .p-text{animation:rise .4s var(--spring) backwards}
 .enter .p-text{animation-delay:.06s}
 @keyframes grow{from{opacity:0;transform:translateY(2rem) scale(.93)}}
 @keyframes rise{from{opacity:0;transform:translateY(.75rem)}}
+@media (min-width:1000px){
+  .first.open{grid-template-columns:17.5rem minmax(0,1fr)}
+  .first.open .stage{display:block}
+  .first.open .ends{position:sticky;top:calc(var(--top) + 1.5rem)}
+  .first.open .ends .go{display:none}
+  .first.open .ends li a{color:var(--ink-2);grid-template-columns:1fr auto}
+  .first.open .ends li a:hover,.first.open .ends [aria-expanded=true]{color:var(--ink)}
+}
 
-/* the three depths, same markup in the panel and in the full read */
+/* depths */
 .fig{display:grid;gap:.25rem;margin-bottom:1.25rem}
-.fig b{font-weight:700;font-size:clamp(2.5rem,1.6rem + 2vw,3.75rem);line-height:1;letter-spacing:-.045em;color:var(--accent-ink)}
-.lead{font-size:1.0625rem;line-height:1.45;text-wrap:pretty}
+.fig b{font-weight:700;font-size:2.75rem;line-height:1;letter-spacing:-.045em;color:var(--accent-ink)}
+.lead{font-size:1.0625rem;line-height:1.5;text-wrap:pretty}
 .pairs{display:grid;gap:.75rem;margin-top:1.25rem}
 .pairs dt{color:var(--ink-2);font-size:var(--t-sm)}
-.pairs dd{text-wrap:pretty}
 .calls{display:grid;gap:1.25rem}
-.calls b{display:block;font-weight:600;font-size:1.125rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:.35rem;text-wrap:balance}
+.calls b{display:block;margin-bottom:.35rem;font-weight:600;font-size:1.125rem;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
 .calls p+p{margin-top:.35rem}
 .calls .saw{color:var(--ink-2)}
-.p-text h4,.p-text .fig-full{display:none}
 .kit{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
-.kit>p{color:var(--ink-2);font-size:var(--t-sm);margin-bottom:.5rem}
+.kit>p{margin-bottom:.5rem;color:var(--ink-2);font-size:var(--t-sm)}
 .kit ul{display:flex;flex-wrap:wrap;gap:.375rem}
 .kit button,.kit code{font:400 var(--t-cap)/1.2 var(--mono)}
 .kit button{min-height:2rem;padding:0 .625rem;border:1px solid var(--control);border-radius:var(--r-s);background:var(--surface);color:var(--ink);cursor:pointer}
 .kit button:hover,.kit button[aria-pressed=true]{background:var(--action);border-color:var(--action);color:var(--on-action)}
-.kit .vals{margin-top:.75rem;margin-bottom:0;overflow-wrap:anywhere}
+.kit .vals{margin:.75rem 0 0;overflow-wrap:anywhere}
 .lit{outline:2px dashed var(--accent-ink)!important;outline-offset:2px}
 @media (pointer:coarse){.kit button{min-height:2.75rem}}
 
-/* phone and small tablet: the panel lives in a sheet */
+/* under 1000px the panel lives in a sheet */
 .sheet{padding:0;background:var(--stage);width:100%;max-width:40rem;height:calc(100dvh - 2.5rem);max-height:none;overflow:hidden}
 .sheet.ds-sheet::before{display:none}
 .sheet.ds-dialog[open]{gap:0;grid-template-rows:auto minmax(0,1fr) auto}
 .sheet header{display:flex;align-items:center;justify-content:space-between;padding:.5rem .5rem 0 var(--x);font:700 1.25rem/1.2 var(--home-font);letter-spacing:-.02em}
 .sheet header button:focus-visible{outline-offset:-4px}
-.sheet header button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:none;cursor:pointer}
 .sheet .hold{overflow-y:auto;overscroll-behavior:contain}
-.sheet .panel{display:flex;flex-direction:column;gap:1rem;padding:0 var(--x) 1.5rem;border-radius:0}
-.sheet .p-head h2{display:none}
-.sheet .panel>.ds-seg{position:sticky;top:0;z-index:2}
+.sheet .hold:focus{outline:0}
+.sheet .panel{display:flex;flex-direction:column;gap:1rem;min-height:0;padding:0 var(--x) 1.5rem;border-radius:0}
+.sheet .p-head h2,.sheet .panel>.x{display:none}
+.sheet .p-head{padding:0}
+.sheet .panel>.ds-seg{position:sticky;top:0;z-index:2;align-self:stretch}
 .sheet .p-screen{align-self:stretch;width:100%;max-width:24rem;margin-inline:auto}
-.sheet .screen{min-height:27rem}
+.sheet .screen{min-height:28rem}
 .sheet footer{padding:.625rem var(--x) max(.625rem,env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
 .sheet footer .ds-btn{font-family:var(--home-font)}
 
-/* full read: the same content, open */
-.read,.method,.past{padding:clamp(4rem,9vw,8rem) var(--x) 0}
-.read>header{max-width:44rem;margin-bottom:clamp(2rem,5vw,4rem)}
-.big{font-weight:700;font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-.read>header p{margin-top:.75rem;color:var(--ink-2);max-width:52ch}
-.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.4fr);gap:1.5rem clamp(1.75rem,3.6vw,4rem);padding:clamp(1.75rem,4vw,3.5rem) 0 clamp(2.5rem,6vw,5rem);border-top:1px solid var(--ink)}
+/* resume, experience, full read and studies share one row: a label, and its text */
+.rows{margin-top:clamp(1.75rem,4vw,2.5rem)}
+.row{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:.75rem var(--gap);padding:1.75rem 0;border-top:1px solid var(--line)}
+.row>*>p,.row li,.row dd{max-width:64ch}
+.row h3{font-weight:600;font-size:1.125rem;line-height:1.3;letter-spacing:-.01em}
+.row .meta{margin-top:.25rem;color:var(--ink-2);font-size:var(--t-sm)}
+.row p{line-height:1.6;text-wrap:pretty}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem}
+.groups dt{font-weight:600}
+.groups dd{color:var(--ink-2);line-height:1.5}
+.short li{border-top:1px solid var(--line)}
+.short li:first-child{border-top:0}
+.short a{display:grid;grid-template-columns:1fr auto;gap:.1rem 1.5rem;padding:.75rem 0;text-decoration:none}
+.short li:first-child a{padding-top:0}
+.short b{font-weight:600}
+.short a:hover b{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.short span{color:var(--ink-2);font-size:var(--t-sm)}
+.short span:nth-of-type(1){text-align:right;font-variant-numeric:tabular-nums}
+.short span:nth-of-type(2){grid-column:1/-1}
+.job h4{font-weight:600;line-height:1.4}
+.client+.client{margin-top:1.75rem}
+.dots{display:grid;gap:.625rem;margin-top:.625rem}
+.dots li{position:relative;padding-left:1.125rem;line-height:1.55;text-wrap:pretty}
+.dots li::before{content:"";position:absolute;left:0;top:.65em;width:.3125rem;height:.3125rem;border-radius:50%;background:var(--control)}
+.note{margin-top:1rem;color:var(--ink-2);font-size:var(--t-sm)}
+
+/* full read */
+.case{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:1.5rem var(--gap);padding:clamp(2rem,5vw,3.25rem) 0 clamp(2.75rem,6vw,4.5rem);border-top:1px solid var(--ink)}
 .case>header{align-self:start;position:sticky;top:calc(var(--top) + 1.5rem)}
-.case h3{font-weight:700;font-size:clamp(1.5rem,1.1rem + 1.3vw,2.25rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-.case>header p{margin-top:.6rem;color:var(--ink-2)}
-.case>header .links{display:flex;flex-wrap:wrap;gap:0 1.25rem;color:var(--ink)}
-.links a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:var(--t-sm)}
-.body{display:grid;gap:clamp(2rem,4vw,3rem);max-width:44rem}
-.body h4{font-weight:600;font-size:var(--t-sm);color:var(--ink-2);margin-bottom:.75rem}
-.body .lead{font-size:1.1875rem}
-.fig-full{display:grid;gap:1rem;padding:clamp(1.25rem,3vw,2rem);border-radius:var(--r-l);background:var(--stage);margin-top:1.5rem}
+.case h3{font-weight:700;font-size:1.5rem;line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
+.case>header p{margin-top:.6rem;color:var(--ink-2);font-size:var(--t-sm);line-height:1.5}
+.body{display:grid;gap:2.25rem;max-width:40rem}
+.body h4{margin-bottom:.5rem;font-weight:600;font-size:var(--t-sm);color:var(--ink-2)}
+.body section>p{max-width:64ch;font-size:1.0625rem;line-height:1.65;text-wrap:pretty}
+.body section>p+p{margin-top:.75rem}
+.body .fig{margin-bottom:.75rem}
+.fig-full{display:grid;gap:1rem;margin-top:1.5rem!important;padding:clamp(1.25rem,3vw,1.75rem)!important;border-radius:var(--r-l);background:var(--stage)}
 .fig-full figcaption{color:var(--ink-2);font:400 var(--t-sm)/1.4 var(--home-font)}
-.fig-full .ds-paycard{justify-self:center}
+.fig-full .ds-paycard{justify-self:center;margin-bottom:1rem}
 .finger{display:grid;gap:.75rem;font-size:var(--t-sm)}
-.finger div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:center}
+.finger div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center}
 .finger i{display:block;height:.625rem;border-radius:var(--r-pill);background:var(--accent);width:var(--w)}
+.same{padding-top:2.5rem;border-top:1px solid var(--ink)}
+.same h3{font-weight:700;font-size:1.5rem;letter-spacing:-.025em}
+.same .groups{margin-top:1.25rem;gap:1.5rem 3rem}
 
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:2rem clamp(1.5rem,3vw,3rem);margin-top:2rem;counter-reset:n}
-.cols h3{font-weight:600;font-size:1.1875rem;letter-spacing:-.01em;margin-bottom:.4rem}
-.cols p{color:var(--ink-2);max-width:44ch}
-.jobs{margin-top:2rem;border-bottom:1px solid var(--line)}
-.jobs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.4fr);gap:.35rem clamp(1.75rem,3.6vw,4rem);padding:1.25rem 0;border-top:1px solid var(--line)}
-.jobs b{font-weight:600;font-size:1.125rem}
-.jobs small{display:block;font-size:var(--t-sm);color:var(--ink-2)}
-.jobs p{max-width:44rem}
-.end{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:2rem;padding:clamp(4rem,9vw,8rem) var(--x) var(--x)}
-.end div{display:flex;flex-wrap:wrap;gap:.75rem}
+.contact{padding-bottom:clamp(4rem,10vw,7rem)}
+.reach{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.reach .ds-btn{padding-inline:1.25rem;font-size:var(--t-body)}
 
-@media (max-width:1180px) and (min-width:960px){.panel{grid-template-columns:minmax(0,1fr) minmax(0,17.5rem);grid-template-rows:auto auto 1fr auto}.p-head,.panel>.ds-seg{grid-column:1/-1}.p-screen{grid-row:3/-1;align-self:start}.screen{min-height:27rem}}
-@media (max-width:959.98px){
-  .stage,.all{display:none}
-  .first{display:block;min-height:0;padding-bottom:0}
-  .say{min-height:calc(100dvh - var(--top) - 4.75rem - env(safe-area-inset-bottom,0px));gap:1rem}
-  .top nav a:not([href="#read"]){display:none}
-  .top nav a{color:var(--ink);text-decoration:underline}
-  .ends li a{grid-template-columns:1fr auto auto;color:var(--ink);min-height:2.75rem}
-  .ends li b{grid-column:1/3}
-  .ends small{color:var(--ink-2);grid-column:1;white-space:nowrap}
-  .ends .out{color:var(--ink-2);grid-column:2;grid-row:2}
-  .ends .go{display:block;grid-column:3;grid-row:1/span 2;align-self:center;color:var(--ink-2);transition:transform var(--grow) var(--spring)}
-  .ends li a:active .go{transform:translateX(.25rem)}
-  .dock{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:2fr 1fr 1fr;gap:.5rem;padding:.75rem var(--x) max(.75rem,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-  .dock .ds-btn{display:flex}
-  .case,.jobs li{grid-template-columns:minmax(0,1fr)}
+@media (max-width:767.98px){
+  :root{--x:1.25rem;--top:3.25rem}
+  .top .me{display:none}
+  .top .wrap{padding-inline:0}
+  .top nav{flex:1;justify-content:space-between;gap:0;padding-inline:calc(var(--x) - .375rem);overflow-x:auto;scrollbar-width:none}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{flex:none;padding-inline:.375rem}
+  .top nav a::after{inset-inline:.375rem}
+  .top nav a:focus-visible{outline-offset:-3px}
+  .role{font-size:1.0625rem}
+  .name span{display:block}
+  .row,.case,.groups{grid-template-columns:minmax(0,1fr)}
+  .row{padding:1.5rem 0}
   .case>header{position:static}
+  .case h3{font-size:1.625rem}
+  .short a{grid-template-columns:minmax(0,1fr)}
+  .short span:nth-of-type(1){text-align:left}
+  .reach .ds-btn{flex:1 1 100%}
 }
-@media (min-width:600px) and (max-width:959.98px){h1{font-size:3.25rem}.role{font-size:1.125rem}.ends h2,.ends li b{font-size:1.75rem}}
-@media (max-width:767px){:root{--top:3.25rem}.role{margin-top:.6rem;font-size:.9375rem}}
-@media (max-width:767px) and (max-height:760px){.role .late{display:none}.ends h2{padding-bottom:.35rem}.ends li a{padding-block:.4rem}}
-@media (max-width:359px){.ends small span{display:none}.ends h2,.ends li b{font-size:1.125rem}h1{font-size:1.5rem}.say{gap:.6rem}.ends li a{padding-block:.3rem}.finger div{grid-template-columns:7rem 1fr}}
+@media (max-width:359.98px){.ends small span{display:none}.finger div{grid-template-columns:6.5rem 1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body data-ds="home">
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="top">
-  <a href="#main">Federico Monroy</a>
-  <nav aria-label="Main">
-    <a href="#read">Full read</a>
-    <a href="#experience">Experience</a>
-    <a href="../resume.html">Resume</a>
-    <a href="https://www.linkedin.com/in/federico-monroy-1b6b2ba0/">LinkedIn</a>
-    <a href="mailto:fedemon16i@gmail.com">fedemon16i@gmail.com</a>
-  </nav>
-</header>
+<header class="top"><div class="wrap">
+  <a class="me" href="#main">Federico Monroy</a>
+  <nav aria-label="Sections" id="nav"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#experience">Experience</a><a href="#read">Read</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-<main id="main" tabindex="-1">
-<div class="first">
-  <div class="say">
-    <div>
-      <h1>I find where people get stuck and design the way through.</h1>
-      <p class="role">Senior Product Designer, remote from Córdoba, Argentina. <span class="late">Most recently, a UX audit of an internal AI assistant at a fintech company.</span></p>
-    </div>
-    <nav class="ends" aria-labelledby="ends-t">
-      <h2 id="ends-t">People got stuck</h2>
-      <ol id="list">
-        <li><a href="#chek"><b>at the identity check</b><span class="out">+15% onboarding</span><small>Chek<span>, digital wallet</span></small><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-        <li><a href="#ey"><b>on one form field</b><span class="out">66% to 18% exits</span><small>EY Fabric<span>, enterprise</span></small><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-        <li><a href="#dollarcity"><b>waiting for a video</b><span class="out">~50% less time</span><small>DollarCity<span>, retail fraud</span></small><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-        <li><a href="#blockchains"><b>outside a flat map</b><span class="out">Working prototype</span><small>Blockchains<span>, 3D city</span></small><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-        <li><a href="#customs"><b>at the customs gate</b><span class="out">~$500K expansion</span><small>Customs<span>, El Salvador</span></small><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-      </ol>
-      <a class="all" href="#read">Or read all five, top to bottom <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-    </nav>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero" aria-label="Introduction">
+  <p class="name">Federico Monroy <span>Senior Product Designer</span></p>
+  <h1>I find where people get stuck and design the way through.</h1>
+  <p class="role">I work remotely from Córdoba, Argentina, most recently at Darwoft for a fintech company, and I stay with a problem from the first interview to the measurement after release.</p>
+</section>
+
+<section id="work" aria-labelledby="ends-t">
+<div class="first" id="first">
+  <div class="ends">
+    <h2 id="ends-t">People got stuck</h2>
+    <ol id="list">
+        <li><a href="#chek" aria-expanded="false" aria-controls="panel"><b>at the identity check</b><small>Chek<span>, digital wallet</span></small><span class="out">+15% onboarding</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+        <li><a href="#ey" aria-expanded="false" aria-controls="panel"><b>on one form field</b><small>EY Fabric<span>, enterprise</span></small><span class="out">≈45 pts fewer exits</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+        <li><a href="#dollarcity" aria-expanded="false" aria-controls="panel"><b>waiting for a video</b><small>DollarCity<span>, retail</span></small><span class="out">~50% less time</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+        <li><a href="#blockchains" aria-expanded="false" aria-controls="panel"><b>outside a flat map</b><small>Blockchains<span>, 3D city</span></small><span class="out">Working prototype</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+        <li><a href="#customs" aria-expanded="false" aria-controls="panel"><b>at the customs gate</b><small>Customs<span>, El Salvador</span></small><span class="out">~$500K expansion</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+    </ol>
+    <p class="tip">Pick an ending to open its product. The screens work.</p>
   </div>
-
   <div class="stage" id="stage">
     <section class="panel" id="panel" data-ds="chek" aria-labelledby="p-name" hidden>
-      <div class="p-head"><h2 id="p-name"></h2><p id="p-role"></p></div>
+      <div class="p-head"><h2 id="p-name" tabindex="-1"></h2><p id="p-role"></p></div>
+      <button type="button" class="x" id="fold" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <fieldset class="ds-seg" id="depth"><legend class="ds-sr">How deep to read</legend>
         <label><input type="radio" name="depth" value="result" checked>Result</label>
         <label><input type="radio" name="depth" value="decisions">Decisions</label>
@@ -220,150 +258,155 @@ h1{font-weight:700;font-size:clamp(1.75rem,.9rem + 2.9vw,3.5rem);line-height:1.0
       </fieldset>
       <div class="p-text" id="p-text"></div>
       <figure class="p-screen"><div class="screen" id="screen" role="group" aria-label="Live screen"></div><figcaption>Try it. A recreated screen with mock data, built with the design system.</figcaption></figure>
-      <p class="p-links links" id="p-links"></p>
+      <p class="p-links"><a id="full" href="#read">Read the full case</a></p>
     </section>
   </div>
 </div>
-
-<section class="read" id="read" aria-labelledby="read-t">
-  <header><h2 class="big" id="read-t">All five, top to bottom</h2><p>Each project in the same order: what changed, what I decided and why, and what engineering needed to build it.</p></header>
-
-  <article class="case" id="chek" data-name="Chek">
-    <header><h3>People got stuck at the identity check</h3><p data-role>Lead UX with four designers, for a virtual credit card. Applaudo Studios, client Banco Ripley.</p><p class="links"><a href="../projects/chek.html">Case page</a><a href="../projects/chek-player.html">Prototype</a><a href="../motion/chek/index.html">Motion study</a></p></header>
-    <div class="body">
-      <section data-depth="result"><h4>Result</h4>
-        <p class="fig"><b>+15%</b> onboarding rate</p>
-        <p class="lead">The credit bureau check opened in another browser. It felt like leaving, so people left. We moved the same check inside the app.</p>
-        <figure class="fig-full" data-ds="chek"><div class="ds-paycard" role="img" aria-label="Chek virtual credit card, number hidden"><div class="ds-pc-top"><b>cheK</b></div><span class="ds-pc-chip"></span><span class="ds-pc-num">•••• •••• •••• 7355</span><div class="ds-pc-foot"><span><small>Card holder</small>Catalina</span><span><small>Expires</small>09/27</span><span><small>CVV</small>•••</span></div></div><figcaption>The card people were trying to activate. Mock data.</figcaption></figure>
-      </section>
-      <section data-depth="decisions"><h4>Decisions</h4>
-        <ol class="calls">
-          <li><b>Run the check silently, inside the app</b><p class="saw">Funnel and usability tests pointed at the same step.</p><p>One screen says what will be checked. Nobody changes browser.</p></li>
-          <li><b>Teach credit at the moment of paying</b><p class="saw">“I don’t know what I’m paying.”</p><p>Each option shows what it costs before it is chosen, so the minimum payment comes with its interest.</p></li>
-        </ol>
-      </section>
-      <section data-depth="build"><h4>Build</h4>
-        <p class="lead">Every tap had a name before launch: one page_view and ten btn_click events, each with the element it came from.</p>
-        <dl class="pairs"><div><dt>System</dt><dd>One set of tokens, used across 10+ features.</dd></div><div><dt>Handoff</dt><dd>Events sent to Pendo, to see adoption and drop-offs after launch.</dd></div></dl>
-      </section>
-    </div>
-  </article>
-
-  <article class="case" id="ey" data-name="EY Fabric">
-    <header><h3>People got stuck on one form field</h3><p data-role>UX and product strategist, and the only Pendo practitioner on the team. Globant, client Ernst &amp; Young.</p><p class="links"><a href="../projects/ey-fabric.html">Case page</a><a href="../projects/ey-pi-player.html">Prototype</a></p></header>
-    <div class="body">
-      <section data-depth="result"><h4>Result</h4>
-        <p class="fig"><b>66% to 18%</b> exits at the Configure step</p>
-        <p class="lead">The drop was not at billing. It was at one field, “Contact person”, where people stalled for 8.2 seconds on average.</p>
-        <figure class="fig-full" data-ds="ey"><div class="ds-prog"><span><b>Before</b><span>66% left</span></span><progress max="100" value="66" aria-label="Exits before"></progress></div><div class="ds-prog"><span><b>After</b><span>18% left</span></span><progress max="100" value="18" aria-label="Exits after"></progress></div><figcaption>Exit rate at Configure, measured in Pendo before and after the change.</figcaption></figure>
-      </section>
-      <section data-depth="decisions"><h4>Decisions</h4>
-        <ol class="calls">
-          <li><b>Tag the whole journey before talking about screens</b><p class="saw">After a migration, nobody could see where people dropped.</p><p>The funnel found the step. Session replay found the field.</p></li>
-          <li><b>Keep the form, answer each doubt where it appears</b><p class="saw">The form was not too long. It was not explaining itself.</p><p>A checklist before it, a clearer label, a hint in place, and progress in view.</p></li>
-        </ol>
-      </section>
-      <section data-depth="build"><h4>Build</h4>
-        <p class="lead">Each ticket brought its own evidence: what we saw, what to change, and what to watch after release.</p>
-        <dl class="pairs"><div><dt>Scope</dt><dd>A shared catalog of 300+ items, instrumented end to end.</dd></div><div><dt>Delivery</dt><dd>Interface shipped with Figma Make, Replit and Factory.ai, then measured again in Pendo.</dd></div></dl>
-      </section>
-    </div>
-  </article>
-
-  <article class="case" id="dollarcity" data-name="DollarCity">
-    <header><h3>People got stuck waiting for a video</h3><p data-role>Product designer, for the tool that reviews store video. Applaudo Studios, client DollarCity and Dollarama.</p><p class="links"><a href="../projects/dollarcity.html">Case page</a><a href="../projects/dollarcity-player.html">Prototype</a></p></header>
-    <div class="body">
-      <section data-depth="result"><h4>Result</h4>
-        <p class="fig"><b>50% less</b> time per task, approximately</p>
-        <p class="lead">Reviewers lost their time to tabs, resets and silent downloads. Now search, video and status share one screen.</p>
-      </section>
-      <section data-depth="decisions"><h4>Decisions</h4>
-        <ol class="calls">
-          <li><b>Take the waits out, add no features</b><p class="saw">On live shifts I logged 18 friction points. Four ate most of the clock.</p><p>None of the four was about judging fraud, so the work went into the waits.</p></li>
-          <li><b>Never leave a request in silence</b><p class="saw">People asked for videos they already had.</p><p>A finished download looked exactly like a pending one. Now every video says what state it is in.</p></li>
-        </ol>
-      </section>
-      <section data-depth="build"><h4>Build</h4>
-        <p class="lead">A video has four states and is never in two at once. Asking for a clip that is already there changes nothing, and says so.</p>
-        <dl class="pairs"><div><dt>Feedback</dt><dd>A badge and a message on every change, so nobody has to check.</dd></div><div><dt>Research</dt><dd>Contextual inquiry, usability testing, and three personas for non-technical users.</dd></div></dl>
-        <figure class="fig-full" data-ds="dollarcity"><div class="ds-card ds-line"><span class="ds-tag">Not requested</span><span class="ds-tag warn">Downloading</span><span class="ds-tag ok">Downloaded</span><span class="ds-tag info">Playing</span></div><figcaption>The four states, in the order a reviewer sees them.</figcaption></figure>
-      </section>
-    </div>
-  </article>
-
-  <article class="case" id="blockchains" data-name="Blockchains">
-    <header><h3>People got stuck outside a flat map</h3><p data-role>Product designer, for an immersive 3D map. Globant, client Blockchains Inc.</p><p class="links"><a href="../projects/blockchain.html">Case page</a><a href="../projects/blockchain-player.html">Prototype</a></p></header>
-    <div class="body">
-      <section data-depth="result"><h4>Result</h4>
-        <p class="fig"><b>Prototype</b> tested with the client, not released</p>
-        <p class="lead">A pin on a flat map never feels like something you made. Here you enter a live 3D city, place a point of interest and publish to it.</p>
-      </section>
-      <section data-depth="decisions"><h4>Decisions</h4>
-        <ol class="calls">
-          <li><b>Make the map a space you enter</b><p class="saw">From above you read a map. From inside you can own a corner.</p><p>One loop, from placing a pin to a visitor finding it.</p></li>
-          <li><b>Hold to create, then confirm</b><p class="saw">In 3D, one finger already moves, turns and selects.</p><p>If a tap also created things, exploring would leave a mess.</p></li>
-        </ol>
-      </section>
-      <section data-depth="build"><h4>Build</h4>
-        <p class="lead">One finger, three meanings. Let go early and it is a tap. Move and you look around. Hold for 0.55 seconds and it asks.</p>
-        <dl class="pairs"><div><dt>Edge case</dt><dd>The sheet covers the tab bar, so no button can steal the next tap.</dd></div><div><dt>Tools</dt><dd>Figma, Spline, Unity and Three.js.</dd></div></dl>
-        <figure class="fig-full" data-ds="blockchains"><div class="finger"><div><span>Let go early</span><i style="--w:18%"></i></div><div><span>Move</span><i style="--w:45%"></i></div><div><span>Hold 0.55 s</span><i style="--w:100%"></i></div></div><figcaption>Tap selects, move looks around, hold creates. Lengths are illustrative.</figcaption></figure>
-      </section>
-    </div>
-  </article>
-
-  <article class="case" id="customs" data-name="Customs, El Salvador">
-    <header><h3>People got stuck at the customs gate</h3><p data-role>Led five designers for the General Directorate of Customs. Applaudo Studios.</p><p class="links"><a href="../projects/customs.html">Case page</a></p></header>
-    <div class="body">
-      <section data-depth="result"><h4>Result</h4>
-        <p class="fig"><b>~$500K</b> expansion after the MVP</p>
-        <p class="lead">Stamps and folders lived at the gate, screens lived in the office, and the status got lost between them. Five manual processes became one shared record.</p>
-      </section>
-      <section data-depth="decisions"><h4>Decisions</h4>
-        <ol class="calls">
-          <li><b>One file, a view for each person</b><p class="saw">If someone has to call, the screen failed.</p><p>The request and the gate read the same record.</p></li>
-          <li><b>A rejection is not a dead end</b><p class="saw">A blocked entry leaves two people looking at two screens.</p><p>Both see the same reason, and a second scan is allowed and logged.</p></li>
-        </ol>
-      </section>
-      <section data-depth="build"><h4>Build</h4>
-        <p class="lead">PrimeNG for behavior, tokens for meaning. A new variant needs a real business state behind it.</p>
-        <dl class="pairs"><div><dt>Content rule</dt><dd>Every state says what happened, why, and who moves next.</dd></div></dl>
-        <figure class="fig-full" data-ds="customs"><div class="ds-options"><div class="ds-msg bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg><b>Entry blocked</b><p>There is an open incident on the transport document.</p></div><div class="ds-msg ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><b>Second scan approved</b><p>The vehicle may proceed.</p></div></div><figcaption>One component, two business states.</figcaption></figure>
-      </section>
-    </div>
-  </article>
 </section>
 
-<section class="method" aria-labelledby="method-t">
-  <h2 class="big" id="method-t">How I work</h2>
-  <div class="cols">
-    <div><h3>Watch first</h3><p>Funnels and replays say where. Interviews and usability tests say why. I wait until they agree.</p></div>
-    <div><h3>Change little</h3><p>The smallest change that removes the reason people stopped, on a system the team already has.</p></div>
-    <div><h3>Build with engineering</h3><p>Git, pull requests, HTML, CSS and JavaScript, visual and accessibility tests, and AI tools every day.</p></div>
-    <div><h3>Measure again</h3><p>The same number, after release. If it was not measured, I say so.</p></div>
+<section class="part" id="resume" aria-labelledby="resume-t">
+  <h2 class="big" id="resume-t">Resume</h2>
+  <div class="rows">
+    <div class="row"><h3>Summary</h3><div>
+      <p>Senior Product Designer shipping products across fintech, enterprise, retail, and government. I work the full loop: research, behavioral analytics (Pendo, Qualtrics), design changes based on measured results, and re-measurement after release.</p>
+      <p style="margin-top:.75rem">I work in code with product and engineering: Git repositories, pull requests, publishing, and automated tests. I automate processes, orchestrate AI agents, and connect raw analytics to a defined design system and component library. Open to remote and LATAM contractor roles.</p>
+    </div></div>
+    <div class="row"><h3>Core skills</h3><dl class="groups">
+      <div><dt>Design</dt><dd>Product design, UX strategy, design systems and tokens, Figma, prototyping, journey mapping</dd></div>
+      <div><dt>Research</dt><dd>Usability testing, requesting and reviewing feedback</dd></div>
+      <div><dt>Analytics</dt><dd>Behavioral analytics, Pendo instrumentation, funnel analysis</dd></div>
+      <div><dt>Working with teams</dt><dd>Stakeholder alignment, design leadership, process automation</dd></div>
+    </dl></div>
+    <div class="row"><h3>Engineering and AI tools</h3><dl class="groups">
+      <div><dt>Every day</dt><dd>Claude Code, to prototype, build, and review. Also Codex and Cursor</dd></div>
+      <div><dt>Git and GitHub</dt><dd>Clone repositories to design, create branches, commit, push, and open pull requests</dd></div>
+      <div><dt>AI, used with care</dt><dd>Local work to keep AI usage efficient. Agents orchestrated for multi-step work</dd></div>
+      <div><dt>Shipping</dt><dd>Publishing of sites and prototypes. Automated visual and accessibility tests (Playwright)</dd></div>
+      <div><dt>Interface</dt><dd>HTML, CSS, and JavaScript. Figma Make, Replit, Factory.ai, v0, Bolt</dd></div>
+      <div><dt>3D and spatial</dt><dd>Spline, Unity, Three.js</dd></div>
+    </dl></div>
+    <div class="row"><h3>Experience</h3><ol class="short">
+      <li><a href="#darwoft"><b>Darwoft</b><span>Oct 2026 – Dec 31, 2026</span><span>Senior Product Designer. Fintech company, name withheld</span></a></li>
+      <li><a href="#globant"><b>Globant</b><span>Sep 2023 – Oct 10, 2026</span><span>Sr. UX / Product Strategist. Ernst &amp; Young, Blockchains Inc.</span></a></li>
+      <li><a href="#applaudo"><b>Applaudo Studios</b><span>Sep 2021 – Jul 2025</span><span>Product Designer. DollarCity, Chek, Customs of El Salvador, Forecast</span></a></li>
+      <li><a href="#taxsynapse"><b>Taxsynapse</b><span>Mar 2021 – Oct 2022</span><span>Product Designer. Three government products in Argentina</span></a></li>
+    </ol></div>
   </div>
 </section>
 
-<section class="past" id="experience" aria-labelledby="past-t">
-  <h2 class="big" id="past-t">Experience</h2>
-  <ol class="jobs">
-    <li><div><b>Darwoft</b><small>Senior Product Designer, October to December 2026</small></div><p>For a fintech company: UX audit of a conversational AI platform for employees, connected to the tools they already use. Planning of credit products for a digital bank, and work to unify its design systems.</p></li>
-    <li><div><b>Globant</b><small>Sr. UX and Product Strategist, September 2023 to October 2026</small></div><p>EY Fabric and Blockchains Inc.</p></li>
-    <li><div><b>Applaudo Studios</b><small>Product Designer, September 2021 to July 2025</small></div><p>Chek, DollarCity, Customs of El Salvador, and Forecast, a workforce platform.</p></li>
-    <li><div><b>Taxsynapse</b><small>Product Designer, March 2021 to October 2022</small></div><p>Three government MVPs, for Buenos Aires, Jujuy and Misiones. Its design system cut iteration time by about 20%.</p></li>
+<section class="part" id="experience" aria-labelledby="exp-t">
+  <h2 class="big" id="exp-t">Experience</h2>
+  <ol class="rows">
+    <li class="row job" id="darwoft"><div><h3>Darwoft</h3><p class="meta">Senior Product Designer<br>October 2026 – December 31, 2026<br>Remote</p></div><div><div class="client"><h4>Fintech company, name withheld</h4><ul class="dots"><li>Led a UX audit of an internal conversational AI platform for employees, a guided assistant for tickets, development work, and daily tasks, connected to Slack, Notion, Google Workspace, ClickUp, GitHub, and BigQuery.</li><li>Designed the integration model for internal tools: a WhatsApp chat and the company’s own app, covering the operations customers rely on.</li><li>Worked on the internal tool that handles customer support cases, and planned credit products for a digital bank.</li><li>Drove the unification of design systems across these products.</li></ul></div><p class="note">[Measured results to confirm] No outcome is stated until it is measured.</p></div></li>
+    <li class="row job" id="globant"><div><h3>Globant</h3><p class="meta">Sr. UX / Product Strategist<br>September 2023 – October 10, 2026<br>Hybrid</p></div><div><div class="client"><h4>Ernst &amp; Young (EY Fabric), internal development and services portal</h4><ul class="dots"><li>Began with end-to-end research on 90+ internal developer assets (Microsoft Dynamics, Copilot, sentiment analysis) and UI audits on key consumption journeys.</li><li>Sole Pendo practitioner on the XDA team: instrumented a 300+ item shared catalog end to end, linking experience signals to product and engineering priorities.</li><li>Designed interventions from measured findings (drop-offs, adoption gaps), shipped UI with Figma Make, Replit, and Factory.ai, then re-measured impact in Pendo.</li><li>Set up Qualtrics and Pendo for funnels, usage, and feedback at scale during a platform migration.</li></ul></div><div class="client"><h4>Blockchains Inc., 3D immersive map product</h4><ul class="dots"><li>Adapted mobile-first experiences to desktop and prototyped a 2D/3D map feature validated with client-led testing (Figma and 3D prototypes).</li><li>Designed immersive product flows: place points of interest in a live 3D city, publish media, and support the owner-to-visitor loop (Figma, Spline, Unity, Three.js).</li></ul></div></div></li>
+    <li class="row job" id="applaudo"><div><h3>Applaudo Studios</h3><p class="meta">Product Designer, external consultant<br>September 2021 – July 2025<br>Remote</p></div><div><div class="client"><h4>DollarCity / Dollarama, retail surveillance monitoring SaaS</h4><ul class="dots"><li>Reduced task completion time by about 50% for telemarketer and fraud-review workflows through contextual inquiry and usability testing; defined 3 personas for non-technical users.</li></ul></div><div class="client"><h4>Chek (Banco Ripley), digital wallet</h4><ul class="dots"><li>Led a team of 4 designers on the virtual credit card launch (+15% onboarding); built event-tracking funnels (11 events instrumented before launch); extended the design system across 10+ features.</li></ul></div><div class="client"><h4>General Directorate of Customs, El Salvador</h4><ul class="dots"><li>Digitized 5 manual processes into an MVP that led to a ~$500K expansion; managed 5 designers; applied the PrimeNG design system in Figma.</li></ul></div><div class="client"><h4>Forecast, workforce platform</h4><ul class="dots"><li>Designed workforce modules inside an established design system under sprint constraints.</li></ul></div></div></li>
+    <li class="row job" id="taxsynapse"><div><h3>Taxsynapse</h3><p class="meta">Product Designer<br>March 2021 – October 2022<br>Remote</p></div><div><div class="client"><h4>Government SaaS</h4><ul class="dots"><li>Led design of 3 government SaaS MVPs (Buenos Aires, Jujuy, Misiones); a design system that reduced iteration time by about 20%; usability testing against public-sector standards.</li></ul></div></div></li>
   </ol>
+</section>
+
+<section class="part" id="read" aria-labelledby="read-t">
+  <h2 class="big" id="read-t">The five cases in full</h2>
+  <p class="intro">Each one in the same order: the problem, what was done, what changed, and what is still open.</p>
+  <div class="rows">
+  <article class="case" id="chek" data-name="Chek">
+    <header><h3>People got stuck at the identity check</h3><p>Chek, digital wallet. <span data-role>Lead UX with four designers, for a virtual credit card. Applaudo Studios, client Banco Ripley.</span></p></header>
+    <div class="body">
+      <section><h4>The problem</h4><p>To activate the card, Chek had to check people’s credit record. That check opened in another browser. It felt like leaving the wallet, so people left.</p><p>There was a second doubt, at the moment of paying. In research, people told us: “I don’t know what I’m paying.”</p>
+        <figure class="fig-full" data-ds="chek"><div class="ds-paycard" role="img" aria-label="Chek virtual credit card, number hidden"><div class="ds-pc-top"><b>cheK</b></div><span class="ds-pc-chip"></span><span class="ds-pc-num">•••• •••• •••• 7355</span><div class="ds-pc-foot"><span><small>Card holder</small>Catalina</span><span><small>Expires</small>09/27</span><span><small>CVV</small>•••</span></div></div><figcaption>The card people were trying to activate. Mock data.</figcaption></figure></section>
+      <section><h4>What was done</h4><p>The funnel and the usability tests pointed at the same step, so we started there. The check moved inside the app and ran in the background. One screen says what will be checked, and nobody changes browser.</p><p>On the payment screen, each option shows its cost before it is chosen. The minimum payment comes with its interest next to it.</p><p>I led the four designers from research to launch, and we wrote one set of tokens and components so each new flow did not start from zero. The team had 11 events instrumented before launch, sent to Pendo.</p></section>
+      <section><h4>What changed</h4><p class="fig"><b>+15%</b> onboarding rate</p><p>The design system reached 10+ features. The financial education work continued as Corta y Clara, a public platform from Banco Ripley.</p></section>
+      <section><h4>What is still open</h4><p>The +15% is for onboarding as a whole. The record I have does not separate how much came from the identity check and how much from the simpler path.</p></section>
+    </div>
+    <template data-depth="result"><p class="fig"><b>+15%</b> onboarding rate</p><p class="lead">The credit bureau check opened in another browser. It felt like leaving, so people left. We moved the same check inside the app.</p></template>
+    <template data-depth="decisions"><ol class="calls"><li><b>Run the check silently, inside the app</b><p class="saw">Funnel and usability tests pointed at the same step.</p><p>One screen says what will be checked. Nobody changes browser.</p></li><li><b>Teach credit at the moment of paying</b><p class="saw">“I don’t know what I’m paying.”</p><p>Each option shows what it costs before it is chosen, so the minimum payment comes with its interest.</p></li></ol></template>
+    <template data-depth="build"><p class="lead">11 events instrumented before launch: one page_view and ten btn_click events, each with the element it came from.</p><dl class="pairs"><div><dt>System</dt><dd>One set of tokens, used across 10+ features.</dd></div><div><dt>Handoff</dt><dd>Events sent to Pendo, to see adoption and drop-offs after launch.</dd></div></dl></template>
+  </article>
+
+  <article class="case" id="ey" data-name="EY Fabric">
+    <header><h3>People got stuck on one form field</h3><p>EY Fabric, internal platform. <span data-role>UX and product strategist, and the only Pendo practitioner on the team. Globant, client Ernst &amp; Young.</span></p></header>
+    <div class="body">
+      <section><h4>The problem</h4><p>EY Fabric is a catalog of 300+ items that consultants add to their workspace. After a migration, the product team could not see where people dropped.</p><p>The funnel showed a majority exit rate at Configure, a step before billing. Session replay found the field. At “Contact person”, people stalled for 8.2 seconds on average, because nothing said who that person should be.</p>
+        <figure class="fig-full" data-ds="ey"><div class="ds-options"><div class="ds-signal hot"><i></i>Contact person, average stall<b>8.2 s</b></div><div class="ds-signal"><i></i>Catalog items with thin descriptions<b>73%</b></div></div><figcaption>The two findings that set the priorities. Pendo funnel, session replay and catalog review.</figcaption></figure></section>
+      <section><h4>What was done</h4><p>I tagged the whole journey first, then used interviews, a survey and a tree test to learn why.</p><p>The form stayed. It got four additions: a checklist before it opens, a clearer label, a hint where the doubt appears, and progress always in view.</p><p>Behind the form there was a supply problem: most items had thin descriptions. Publishers got a title format, a first draft to edit, a template for the guide, and a quality meter that updates as they write.</p></section>
+      <section><h4>What changed</h4><p class="fig"><b>≈45 pts</b> lower exit rate at Configure, after the new version</p><p>The quality of what publishers wrote improved by about 50%.</p></section>
+      <section><h4>What is still open</h4><p>A later project, EY Fabric Next, turned the platform’s functions into a conversation and showed each thing being built as it happened. The team was reduced before it shipped, so that idea has no result.</p><p>The real screens are confidential. What you see here is an anonymized recreation.</p></section>
+    </div>
+    <template data-depth="result"><p class="fig"><b>≈45 pts</b> lower exit rate at the Configure step</p><p class="lead">Most people who left did it here. The drop was not at billing. It was at one field, “Contact person”, where people stalled for 8.2 seconds on average.</p></template>
+    <template data-depth="decisions"><ol class="calls"><li><b>Tag the whole journey before talking about screens</b><p class="saw">After a migration, nobody could see where people dropped.</p><p>The funnel found the step. Session replay found the field.</p></li><li><b>Keep the form, answer each doubt where it appears</b><p class="saw">The form was not too long. It was not explaining itself.</p><p>A checklist before it, a clearer label, a hint in place, and progress in view.</p></li></ol></template>
+    <template data-depth="build"><p class="lead">Each ticket brought its own evidence: what we saw, what to change, and what to watch after release.</p><dl class="pairs"><div><dt>Scope</dt><dd>A shared catalog of 300+ items, instrumented end to end.</dd></div><div><dt>Delivery</dt><dd>Interface shipped with Figma Make, Replit and Factory.ai, then measured again in Pendo.</dd></div></dl></template>
+  </article>
+
+  <article class="case" id="dollarcity" data-name="DollarCity">
+    <header><h3>People got stuck waiting for a video</h3><p>DollarCity, retail surveillance. <span data-role>Product designer. Applaudo Studios, client DollarCity and Dollarama.</span></p></header>
+    <div class="body">
+      <section><h4>The problem</h4><p>Two groups worked with store video: telemarketers and fraud reviewers. For both, much of the time went into waiting.</p><p>I shadowed fraud reviewers during live shifts and logged 18 friction points. Four ate most of the clock: filters that reset in every session, three or four tabs for one case, videos requested twice, and downloads that said nothing.</p></section>
+      <section><h4>What was done</h4><p>None of the four was about judging fraud, so we took the waits out and added no features.</p><p>Search, video and status moved to one screen. Each person’s own requests became the first thing they see. A video now has four states and is never in two at once, so a finished download no longer looks like a pending one.</p><p>Contextual inquiry and usability testing led the work, with three personas for non-technical users.</p>
+        <figure class="fig-full" data-ds="dollarcity"><div class="ds-card ds-line"><span class="ds-tag">Not requested</span><span class="ds-tag warn">Downloading</span><span class="ds-tag ok">Downloaded</span><span class="ds-tag info">Playing</span></div><figcaption>The four states, in the order a reviewer sees them.</figcaption></figure></section>
+      <section><h4>What changed</h4><p class="fig"><b>~50% less</b> time per task</p><p>It covers both workflows, telemarketing and fraud review. The client extended the scope after the readout.</p></section>
+      <section><h4>What is still open</h4><p>The figure is approximate, and it is reported for the two groups together. I do not have a separate number for each one.</p></section>
+    </div>
+    <template data-depth="result"><p class="fig"><b>50% less</b> time per task, approximately</p><p class="lead">Telemarketers and fraud reviewers lost their time to tabs, resets and silent downloads. Now search, video and status share one screen.</p></template>
+    <template data-depth="decisions"><ol class="calls"><li><b>Take the waits out, add no features</b><p class="saw">On live shifts I logged 18 friction points. Four ate most of the clock.</p><p>None of the four was about judging fraud, so the work went into the waits.</p></li><li><b>Never leave a request in silence</b><p class="saw">People asked for videos they already had.</p><p>A finished download looked exactly like a pending one. Now every video says what state it is in.</p></li></ol></template>
+    <template data-depth="build"><p class="lead">A video has four states and is never in two at once. Asking for a clip that is already there changes nothing, and says so.</p><dl class="pairs"><div><dt>Feedback</dt><dd>A badge and a message on every change, so nobody has to check.</dd></div><div><dt>Research</dt><dd>Contextual inquiry, usability testing, and three personas for non-technical users.</dd></div></dl></template>
+  </article>
+
+  <article class="case" id="blockchains" data-name="Blockchains">
+    <header><h3>People got stuck outside a flat map</h3><p>Blockchains, immersive 3D map. <span data-role>Product designer. Globant, client Blockchains Inc.</span></p></header>
+    <div class="body">
+      <section><h4>The problem</h4><p>A pin on a flat map does not feel like a place you made. Owners could place one, but its photos and videos lived in other apps, so visitors never found them.</p></section>
+      <section><h4>What was done</h4><p>The map became a space you enter: a live 3D city where you place a point of interest, add media, and open it as a visitor would. One loop, without leaving for another app.</p><p>In 3D, one finger already moves, turns and selects. If a tap also created things, exploring would leave a mess. So creating asks for a hold of 0.55 seconds, and then for a confirmation.</p><p>I drew the screens in Figma, the city in Spline, and tested the interaction in Unity. I also adapted the mobile-first experience to desktop.</p>
+        <figure class="fig-full" data-ds="blockchains"><div class="finger"><div><span>Let go early</span><i style="--w:18%"></i></div><div><span>Move</span><i style="--w:45%"></i></div><div><span>Hold 0.55 s</span><i style="--w:100%"></i></div></div><figcaption>Tap selects, move looks around, hold creates. Lengths are illustrative.</figcaption></figure></section>
+      <section><h4>What changed</h4><p class="fig"><b>Prototype</b> working, from owner to visitor</p><p>The 2D/3D map feature was validated in tests led by the client.</p></section>
+      <section><h4>What is still open</h4><p>It never went to production. There is no usage to report.</p></section>
+    </div>
+    <template data-depth="result"><p class="fig"><b>Prototype</b> tested with the client, not released</p><p class="lead">A pin on a flat map never feels like something you made. Here you enter a live 3D city, place a point of interest and publish to it.</p></template>
+    <template data-depth="decisions"><ol class="calls"><li><b>Make the map a space you enter</b><p class="saw">From above you read a map. From inside you can own a corner.</p><p>One loop, from placing a pin to a visitor finding it.</p></li><li><b>Hold to create, then confirm</b><p class="saw">In 3D, one finger already moves, turns and selects.</p><p>If a tap also created things, exploring would leave a mess.</p></li></ol></template>
+    <template data-depth="build"><p class="lead">One finger, three meanings. Let go early and it is a tap. Move and you look around. Hold for 0.55 seconds and it asks.</p><dl class="pairs"><div><dt>Edge case</dt><dd>The sheet covers the tab bar, so no button can steal the next tap.</dd></div><div><dt>Tools</dt><dd>Figma, Spline, Unity and Three.js.</dd></div></dl></template>
+  </article>
+
+  <article class="case" id="customs" data-name="Customs, El Salvador">
+    <header><h3>People got stuck at the customs gate</h3><p>General Directorate of Customs, El Salvador. <span data-role>Led five designers. Applaudo Studios.</span></p></header>
+    <div class="body">
+      <section><h4>The problem</h4><p>Stamps, signed forms and folders lived at the gate. Screens lived in the office. The status of a vehicle got lost between them, and someone had to call to find out.</p></section>
+      <section><h4>What was done</h4><p>Five manual processes became one shared record. The importer, the broker, the driver and the officer each get their own view of it, and nobody types the same data again.</p><p>A rejection is not a dead end. Driver and officer see the same reason, a second scan is allowed, and it is logged for the next shift.</p><p>We used PrimeNG for behavior and tokens for meaning. A new variant needed a real business state behind it.</p>
+        <figure class="fig-full" data-ds="customs"><div class="ds-options"><div class="ds-msg bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg><b>Entry blocked</b><p>There is an open incident on the transport document.</p></div><div class="ds-msg ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><b>Second scan approved</b><p>The vehicle may proceed.</p></div></div><figcaption>One component, two business states.</figcaption></figure></section>
+      <section><h4>What changed</h4><p class="fig"><b>~$500K</b> expansion after the MVP</p><p>The first version led the client to extend the project.</p></section>
+      <section><h4>What is still open</h4><p>The result on record is a commercial one. I do not have a measured figure for the time saved at the gate.</p></section>
+    </div>
+    <template data-depth="result"><p class="fig"><b>~$500K</b> expansion after the MVP</p><p class="lead">Stamps and folders lived at the gate, screens lived in the office, and the status got lost between them. Five manual processes became one shared record.</p></template>
+    <template data-depth="decisions"><ol class="calls"><li><b>One file, a view for each person</b><p class="saw">If someone has to call, the screen failed.</p><p>The request and the gate read the same record.</p></li><li><b>A rejection is not a dead end</b><p class="saw">A blocked entry leaves two people looking at two screens.</p><p>Both see the same reason, and a second scan is allowed and logged.</p></li></ol></template>
+    <template data-depth="build"><p class="lead">PrimeNG for behavior, tokens for meaning. A new variant needs a real business state behind it.</p><dl class="pairs"><div><dt>Content rule</dt><dd>Every state says what happened, why, and who moves next.</dd></div></dl></template>
+  </article>
+
+  <div class="same"><h3>What the five have in common</h3><dl class="groups">
+    <div><dt>Watch first</dt><dd>Funnels and replays say where. Interviews and usability tests say why. I wait until they agree.</dd></div>
+    <div><dt>Change little</dt><dd>The smallest change that removes the reason people stopped, on a system the team already has.</dd></div>
+    <div><dt>Build with engineering</dt><dd>In the repository, with pull requests and tests, and with AI tools every day.</dd></div>
+    <div><dt>Measure again</dt><dd>The same number, after release. If it was not measured, I say so.</dd></div>
+  </dl></div>
+  </div>
+</section>
+
+<section class="part" id="education" aria-labelledby="edu-t">
+  <h2 class="big" id="edu-t">Education and languages</h2>
+  <div class="rows">
+    <div class="row"><h3>Education</h3><div><p>Bachelor’s Degree, Industrial Design</p><p class="meta">National University of Córdoba, 2020</p></div></div>
+    <div class="row"><h3>Certifications</h3><ul class="dots" style="margin-top:0">
+      <li>Interaction Design Foundation: UX Design, Design Thinking, HCI, User Research Methods</li>
+      <li>HAZ! Product Design Program</li><li>Uxcel UX/UI Foundations</li><li>Design Labs Advanced UX</li></ul></div>
+    <div class="row"><h3>Languages</h3><p>Spanish, native. English, C2.</p></div>
+  </div>
+</section>
+
+<section class="part contact" id="contact" aria-labelledby="contact-t">
+  <h2 class="big" id="contact-t">Contact</h2>
+  <p class="intro">Open to remote and LATAM contractor roles. Tell me where people get stuck in your product.</p>
+  <p class="reach"><a class="ds-btn" href="mailto:fedemon16i@gmail.com">fedemon16i@gmail.com</a><a class="ds-btn second" href="https://www.linkedin.com/in/federico-monroy-1b6b2ba0/">LinkedIn</a></p>
 </section>
 </main>
 
-<footer class="end">
-  <p class="big">Open to remote roles.</p>
-  <div><a class="ds-btn" href="mailto:fedemon16i@gmail.com">Email Federico</a><a class="ds-btn second" href="../resume.html">Resume</a><a class="ds-btn second" href="../about.html">About</a><a class="ds-btn second" href="../ds/index.html">Design system</a></div>
-</footer>
-
-<nav class="dock" aria-label="Contact"><a class="ds-btn" href="mailto:fedemon16i@gmail.com">Email me</a><a class="ds-btn second" href="../resume.html">Resume</a><a class="ds-btn second" href="https://www.linkedin.com/in/federico-monroy-1b6b2ba0/">LinkedIn</a></nav>
-
 <dialog class="ds-dialog ds-sheet sheet" id="sheet" data-ds="chek" aria-labelledby="sheet-t">
-  <header><span id="sheet-t"></span><button type="button" id="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <header><span id="sheet-t"></span><button type="button" class="x" id="shut" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="hold" id="hold" tabindex="-1"></div>
   <footer><button type="button" class="ds-btn second wide" id="next"></button></footer>
 </dialog>
@@ -374,38 +417,39 @@ h1{font-weight:700;font-size:clamp(1.75rem,.9rem + 2.9vw,3.5rem);line-height:1.0
 <script src="../ds/screens.js"></script>
 <script>
 {
-  // The full read is plain HTML and works alone. This script lifts one project and one depth from it
-  // into the panel, next to a live screen. Nothing is written twice.
+  // The page is plain HTML and works alone: without this script each ending is a link to its full case.
+  // Here an ending opens a panel with a live screen. The text of each depth is in a <template> inside its case.
   const $ = id => document.getElementById(id);
   const list = [...$('list').querySelectorAll('a')], ids = list.map(a => a.hash.slice(1));
   const panel = $('panel'), sheet = $('sheet'), screen = $('screen'), text = $('p-text');
-  const wide = matchMedia('(min-width:960px)');
+  const wide = matchMedia('(min-width:1000px)'), first = $('first');
   const { I, step } = DS;
-  let at = -1, depth = 'result', stop = null;
+  let at = -1, shown = false, depth = 'result', stop = null;
 
-  // Chek needs the screen of its story, the identity check. Same components as the others.
+  // Chek starts at the screen of its story, the identity check, and goes on to the payment screen in ds/.
   const identity = `<div class="ds-bar"><b>Activate card</b></div><div class="ds-stack pad"><ol class="ds-steps">${step(1, 'Card', 'done')}${step(2, 'Identity', 'now')}${step(3, 'Ready')}</ol>${document.querySelector('#chek .ds-paycard').outerHTML}<p role="status" class="ds-sub">We check your identity here. You do not leave the app.</p><div class="ds-prog" hidden><progress max="100" value="0" aria-label="Identity check"></progress></div><button type="button" class="ds-btn wide" data-verify>Check my identity</button></div>`;
   let timers = [];
   const later = (f, ms) => timers.push(setTimeout(f, ms)), clear = () => { timers.forEach(clearTimeout); timers = []; };
   screen.addEventListener('click', e => {
     if (e.target.closest('[data-reset]')) return clear();
+    if (e.target.closest('[data-topay]')) { mount('chek', true); return screen.querySelector(':checked').focus({ preventScroll: true }); }
     const go = e.target.closest('[data-verify]'); if (!go) return;
     const box = go.parentNode, bar = box.querySelector('progress');
     go.disabled = true; go.textContent = 'Checking'; bar.parentNode.hidden = false;
     [35, 70, 100].forEach((n, i) => later(() => { bar.value = n; }, 200 + i * 500));
     later(() => {
-      box.innerHTML = `<ol class="ds-steps">${step(1, 'Card', 'done')}${step(2, 'Identity', 'done')}${step(3, 'Ready', 'now')}</ol><div class="ds-result"><i>${I('check')}</i><h2 class="ds-title" tabindex="-1">Your card is ready</h2><p>The check ran here, and the app never closed.</p><button type="button" class="ds-btn second" data-reset>Start again</button></div>`;
+      box.innerHTML = `<ol class="ds-steps">${step(1, 'Card', 'done')}${step(2, 'Identity', 'done')}${step(3, 'Ready', 'now')}</ol><div class="ds-result"><i>${I('check')}</i><h2 class="ds-title" tabindex="-1">Your card is ready</h2><p>The check ran here, and the app never closed.</p><button type="button" class="ds-btn" data-topay>Pay the card</button><button type="button" class="ds-btn second" data-reset>Start again</button></div>`;
       box.querySelector('h2').focus({ preventScroll: true });
     }, 1900);
   });
 
   const replay = (el, c) => { el.classList.remove('enter', 'turn'); void el.offsetWidth; el.classList.add(c); };
   let n = 0;
-  function mount(id) {
+  function mount(id, pay) {
     if (stop) stop(); clear(); n++;
     const s = DS.S.find(x => x[0] === id);
     delete screen.dataset.role; screen.dataset.ds = id;
-    screen.innerHTML = id === 'chek' ? identity : s[4].replace(/\$([a-z])\b(?=["\s])/g, (m, k) => k + n);
+    screen.innerHTML = id === 'chek' && !pay ? identity : s[4].replace(/\$([a-z])\b(?=["\s])/g, (m, k) => k + n);
     stop = DS.play(screen);
   }
 
@@ -433,21 +477,22 @@ h1{font-weight:700;font-size:clamp(1.75rem,.9rem + 2.9vw,3.5rem);line-height:1.0
 
   function write() {
     const src = document.querySelector(`#${ids[at]} [data-depth="${depth}"]`);
-    text.replaceChildren(...[...src.cloneNode(true).children].filter(e => !e.matches('h4,.fig-full')));
+    text.replaceChildren(...src.content.cloneNode(true).children);
     light(null); if (depth === 'build') kit();
   }
   const link = () => `#at=${ids[at]}.${depth}`;
-  const keep = () => { try { history.replaceState(history.state, '', link()); } catch (e) {} };
+  const keep = to => { try { history.replaceState(history.state, '', to || link()); } catch (e) {} };
   const say = () => { $('live').textContent = `${$('p-name').textContent}, ${depth}`; };
 
+  const mark = () => list.forEach((a, k) => a.setAttribute('aria-expanded', shown && k === at));
   function select(i, quiet) {
-    if (i === at && !quiet) return; at = i;
+    at = i; shown = true;
     const id = ids[i], art = $(id), name = art.dataset.name;
-    list.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    mark();
     panel.dataset.ds = sheet.dataset.ds = id; panel.hidden = false;
     $('p-name').textContent = $('sheet-t').textContent = name;
     $('p-role').textContent = art.querySelector('[data-role]').textContent;
-    $('p-links').innerHTML = art.querySelector('.links').innerHTML;
+    $('full').href = '#' + id; first.classList.add('open');
     $('next').textContent = 'Next: ' + $(ids[(i + 1) % ids.length]).dataset.name;
     screen.setAttribute('aria-label', name + ', live screen');
     mount(id); write(); replay(panel, 'enter'); $('hold').scrollTop = 0;
@@ -459,36 +504,58 @@ h1{font-weight:700;font-size:clamp(1.75rem,.9rem + 2.9vw,3.5rem);line-height:1.0
   }
 
   // One panel, two homes: beside the list on a wide screen, in a sheet on a phone.
-  const place = () => { if (wide.matches) { if (sheet.open) sheet.close(); $('stage').append(panel); } else $('hold').append(panel); };
+  const place = () => { if (wide.matches) { if (sheet.open) sheet.close(); $('stage').append(panel); shown = !panel.hidden; mark(); } else { $('hold').append(panel); if (!sheet.open) { shown = false; mark(); } } };
+  // Closing on a wide screen: the list takes the width back and the focus returns to its row.
+  function fold() { shown = false; mark(); panel.hidden = true; first.classList.remove('open'); if (stop) stop(); stop = null; clear(); keep('#work'); list[at].focus(); $('live').textContent = 'Preview closed'; }
   function open(i) {
     select(i, true);
     if (sheet.open) return; sheet.showModal(); $('hold').scrollTop = 0; $('shut').focus({ preventScroll: true });
     try { history.pushState({ sheet: true }, '', link()); } catch (e) {}
   }
   // The phone's back gesture closes the sheet instead of leaving the page.
-  sheet.addEventListener('close', () => { if (history.state && history.state.sheet) history.back(); if (!wide.matches && at >= 0) list[at].focus({ preventScroll: true }); });
-  addEventListener('popstate', () => { if (sheet.open && !(history.state && history.state.sheet)) sheet.close(); });
+  let jump = null;
+  const go = () => { if (jump) { const h = jump; jump = null; location.hash = h; } };
+  sheet.addEventListener('close', () => {
+    if (!wide.matches) { shown = false; mark(); }
+    if (!wide.matches && at >= 0 && !jump) list[at].focus({ preventScroll: true });
+    if (history.state && history.state.sheet) history.back(); else go();
+  });
+  addEventListener('popstate', () => { if (sheet.open && !(history.state && history.state.sheet)) sheet.close(); else setTimeout(go); });
+  $('full').addEventListener('click', e => { if (sheet.open) { e.preventDefault(); jump = e.currentTarget.hash; sheet.close(); } });
 
   $('list').addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); wide.matches ? select(list.indexOf(a)) : open(list.indexOf(a));
+    e.preventDefault(); const i = list.indexOf(a);
+    if (!wide.matches) return open(i);
+    if (!shown || i !== at) select(i);
+    if (!e.detail) $('p-name').focus({ preventScroll: true }); // opened with Enter: go to the panel
   });
   $('list').addEventListener('keydown', e => {
     const i = list.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[e.key];
     if (i < 0 || to === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
-    e.preventDefault(); const k = (to + list.length) % list.length; list[k].focus(); if (wide.matches) select(k);
+    e.preventDefault(); const k = (to + list.length) % list.length; list[k].focus();
   });
   $('depth').addEventListener('change', e => setDepth(e.target.value));
   $('next').addEventListener('click', () => { select((at + 1) % ids.length); });
   $('shut').addEventListener('click', () => sheet.close());
+  $('fold').addEventListener('click', fold);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && shown && wide.matches && !e.defaultPrevented && (document.activeElement === document.body || $('work').contains(document.activeElement))) fold(); });
   wide.addEventListener('change', place);
 
   // #at=ey.decisions opens that project at that depth, so a view can be sent as a link.
   const m = location.hash.match(/^#at=([a-z]+)\.(result|decisions|build)$/), i = m ? ids.indexOf(m[1]) : -1;
   try { history.replaceState(null, ''); } catch (e) {}
   if (m) setDepth(m[2], true);
-  place(); select(Math.max(i, 0), true);
-  if (i >= 0 && !wide.matches) open(i);
+  place(); if (wide.matches) select(Math.max(i, 0), true); else if (i >= 0) open(i);
+  if (i >= 0) $('work').scrollIntoView();
+
+  // The bar says which section is on screen.
+  const nav = [...$('nav').children], secs = nav.map(a => document.querySelector(a.hash));
+  let raf = 0;
+  const spy = () => { raf = 0; const line = innerHeight * .35, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    let k = -1; secs.forEach((s, n) => { if (s.getBoundingClientRect().top <= line) k = n; }); if (end) k = secs.length - 1;
+    nav.forEach((a, n) => { if (n !== k) return a.removeAttribute('aria-current'); if (a.hasAttribute('aria-current')) return; a.setAttribute('aria-current', 'true'); const b = a.parentNode; b.scrollLeft = a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2; }); };
+  addEventListener('scroll', () => { raf = raf || requestAnimationFrame(spy); }, { passive: true }); spy();
 }
 </script>
 </body>
