@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>DollarCity: people got stuck waiting for a video. Federico Monroy</title>
+<meta name="description" content="How fraud reviewers at DollarCity stopped waiting for video: a 15 second summary, eleven working screens, and the full case.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="../../ds/tokens.css">
+<link rel="stylesheet" href="../../ds/ds.css">
+<link rel="stylesheet" href="reading.css">
+</head>
+<body data-ds="home">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="top"><div class="wrap">
+  <a class="me" href="../home.html#work" aria-label="Federico Monroy, all work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Federico Monroy</span></a>
+  <nav id="depths" aria-label="How deep to read"><a href="#skim"><b>Skim</b> <span>15 seconds</span></a><a href="#explore"><b>Explore</b> <span>11 screens</span></a><a href="#read"><b>Read</b> <span>3 minutes</span></a></nav>
+</div></header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+<!-- 1. SKIM -->
+<section id="skim" aria-labelledby="title">
+  <div class="hero">
+    <div><p class="name">DollarCity <span>Retail video surveillance</span></p>
+    <h1 id="title">People got stuck waiting for a video.</h1></div>
+    <p class="fig" data-ds="dollarcity"><b>~50%</b><span>less time per case</span></p>
+  </div>
+  <div class="skim" id="skim-play">
+    <ol class="beats" aria-label="The case in four steps">
+      <li style="--d:3.4s"><i></i><button type="button"><small>Problem</small><b>One fraud case took three or four tabs.</b></button><a class="see" href="#see=before">See it before<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+      <li style="--d:3.8s"><i></i><button type="button"><small>Finding</small><b>Of 18 friction points, four waits ate the clock.</b></button></li>
+      <li style="--d:4.8s"><i></i><button type="button"><small>Fix</small><b>One screen, where every video says its state.</b></button><a class="see" href="#see=mine">See it now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+      <li style="--d:2.6s" data-on><i></i><button type="button"><small>Result</small><b>About half the time per case.</b></button></li>
+    </ol>
+    <div class="scene" id="scene" data-ds="dollarcity" data-beat="4" role="img" aria-label="Animated summary. The four steps next to it say the same in words.">
+      <div class="s1"><div class="piles"><div class="win ds-card" style="--n:0"><b>POS Search</b><p>Store 42, typed again</p></div><div class="win ds-card" style="--n:1"><b>Video player</b><p>Downloading, or stuck?</p></div><div class="win ds-card" style="--n:2"><b>Notes</b><p>Pending</p></div></div><p class="say">About 8 minutes before the first useful clip</p></div>
+      <div class="s2"><div class="pts"><i style="--n:0"></i><i style="--n:1"></i><i class="hot" style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i class="hot" style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i class="hot" style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i class="hot" style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i></div><ul class="four"><li style="--n:0">Filters that reset</li><li style="--n:1">Too many tabs</li><li style="--n:2">Videos asked for twice</li><li style="--n:3">Downloads that say nothing</li></ul></div>
+      <div class="s3"><div class="one ds-card"><header><b>My video requests</b><span>Store 42, POS 3</span></header><div class="ds-line"><span class="ds-tag" style="--n:0">Not requested</span><span class="ds-tag warn" style="--n:1">Downloading</span><span class="ds-tag ok" style="--n:2">Downloaded</span><span class="ds-tag info" style="--n:3">Playing</span></div><div class="meter"><i></i></div></div>
+        <div class="cmp"><p>Time per case</p><div><span>Before</span><i class="was"></i></div><div><span>After</span><i class="now"></i></div></div></div>
+    </div>
+    <div class="ctl"><button type="button" class="ds-btn second" id="toggle" disabled>Replay</button><button type="button" class="ds-btn quiet" id="jump" hidden>Skip to the result</button><p id="note" hidden>Motion is off on this device, so this is the last frame.</p></div>
+  </div>
+</section>
+
+<!-- 2. EXPLORE -->
+<section class="part" id="explore" aria-labelledby="explore-t">
+  <h2 class="big" id="explore-t">The screens</h2>
+  <p class="intro">Eleven screens in the order a reviewer meets them. They are recreated in English with mock data, and they work.</p>
+  <div class="find" role="search" aria-label="Screens">
+    <div class="ds-field ds-search"><label for="q">Find a screen</label><input id="q" type="search" placeholder="receipt, camera…" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5a6 6 0 100 12 6 6 0 000-12zM20 20l-4.500-4.500"/></svg></div>
+    <fieldset class="chips" id="waits"><legend>Which wait is it about?</legend>
+      <label><input type="radio" name="wait" value="" checked>Any</label>
+      <label><input type="radio" name="wait" value="filters">Filters that reset</label>
+      <label><input type="radio" name="wait" value="tabs">Too many tabs</label>
+      <label><input type="radio" name="wait" value="twice">Asked twice</label>
+      <label><input type="radio" name="wait" value="silence">Silent downloads</label>
+    </fieldset>
+  </div>
+  <p class="count"><span id="count" role="status">11 screens</span> <button type="button" class="ds-btn quiet" id="clear" hidden>Show all screens</button></p>
+  <div class="show">
+    <nav class="index" id="index" aria-label="Screens of this case">
+      <section><h3>Before</h3><ol>
+        <li><a href="#see=before" data-wait="filters tabs" data-why="#waits-t" data-also="old legacy session terminal date notes"><b>One case, three tabs</b><small>The tool as reviewers had it. It forgets.</small></a></li></ol></section>
+      <section><h3>Find the case</h3><ol>
+        <li><a href="#see=results" data-wait="tabs" data-why="#d1" data-also="pos transactions exceptions score flagged table amount"><b>Search results</b><small>Flagged sales first, with the clip beside them.</small></a></li>
+        <li><a href="#see=filters" data-wait="filters" data-why="#d3" data-also="store cashier register payment date exception"><b>Search filters</b><small>Set them once. They are there next time.</small></a></li>
+        <li><a href="#see=product" data-wait="tabs filters" data-why="#d1" data-also="item sku image price"><b>Product search</b><small>Recognize the item by its picture instead of its number.</small></a></li></ol></section>
+      <section><h3>Get the video</h3><ol>
+        <li><a href="#see=request" data-wait="silence" data-why="#d1" data-also="camera time full day resolution frame rate new modal form"><b>New request</b><small>Several cameras, or a full day, in one request.</small></a></li>
+        <li><a href="#see=video" data-wait="silence twice" data-why="#d2" data-also="state download play ready queued badge"><b>Video states</b><small>The request is seen from the first second until it plays.</small></a></li>
+        <li><a href="#see=mine" data-wait="twice silence" data-why="#d3" data-also="queue home default downloaded pending requests list"><b>My video requests</b><small>The reviewer’s own list, and the first thing they see.</small></a></li>
+        <li><a href="#see=queue" data-wait="twice silence" data-why="#d2" data-also="progress background camera user cancel table"><b>Download queue</b><small>Downloads run in the background while people work.</small></a></li></ol></section>
+      <section><h3>Review and decide</h3><ol>
+        <li><a href="#see=review" data-wait="tabs" data-why="#d1" data-also="receipt classify void cashier comments save footage"><b>Video and receipt</b><small>Each line of the receipt takes you to its moment in the video.</small></a></li>
+        <li><a href="#see=expand" data-wait="tabs" data-why="#d1" data-also="full screen speed player pause"><b>Expanded video</b><small>The clip at full width, without opening a window.</small></a></li></ol></section>
+      <section><h3>Who sees what</h3><ol>
+        <li><a href="#see=roles" data-wait="filters" data-why="#roles-t" data-also="reviewer senior auditor directive permissions reports access"><b>Roles</b><small>The same tool opens in a different place for each role.</small></a></li></ol></section>
+    </nav>
+    <div class="stage" id="stage">
+      <section class="panel" id="panel" data-ds="dollarcity" aria-labelledby="p-name" hidden>
+        <div class="p-head"><h3 id="p-name" tabindex="-1"></h3><p id="p-lead"></p>
+          <div class="p-nav" id="p-nav"><button type="button" id="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Previous</span></button><span id="where"></span><button type="button" id="next" aria-label="Next screen"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+        <div class="try" id="try" role="group" aria-label="Try it"></div>
+        <div class="screen" id="screen" role="group"></div>
+        <p class="p-foot"><a id="why" href="#read">Why it is like this</a><a id="return" href="#read" hidden>Back to where you were reading</a></p>
+      </section>
+    </div>
+  </div>
+  <noscript><style>.find,.count{display:none!important}</style><p class="intro">The working screens need JavaScript. The full case below does not.</p></noscript>
+</section>
+
+<!-- 3. READ -->
+<section class="part" id="read" aria-labelledby="read-t">
+  <h2 class="big" id="read-t">The full case</h2>
+  <p class="intro">Lead UX designer. Applaudo Studios, for DollarCity and Dollarama. Used in Latin America and Canada.</p>
+  <div class="rows">
+    <div class="row"><h3 id="waits-t" tabindex="-1">The problem was waiting</h3><div>
+      <p>Reviewers watch store video to find fraud. I shadowed them during live shifts. The time was not going into judging fraud. It was going into waiting for the tool.</p>
+      <p>Shadowing and a heuristic audit gave a list of 18 friction points. Four ate most of the clock, and each one was a different kind of wait.</p>
+      <dl>
+        <div><dt>Filters that reset</dt><dd>Store, terminal and date had to be typed again in every session. It took about 8 minutes to reach the first useful clip.</dd></div>
+        <div><dt>Too many tabs</dt><dd>Video in one window, sales data in another, notes in a third.</dd></div>
+        <div><dt>Videos asked for twice</dt><dd>A downloaded clip looked like a pending one, so people requested it again. That cost about 5 minutes.</dd></div>
+        <div><dt>Downloads that say nothing</dt><dd>No bar, no message, no state. Nobody could tell a working download from a stuck one.</dd></div>
+      </dl>
+      <blockquote>“I open three tabs before I even start the video.”</blockquote><cite>Fraud reviewer, during a shadowing session in Latin America</cite><br>
+      <a class="see" href="#see=before">See the tool before<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div></div>
+    <div class="row duo"><h3>How I found it</h3><div>
+      <p>I used six methods. Each one had to leave something the product could use.</p>
+      <dl>
+        <div><dt>Contextual inquiry</dt><dd>Session maps, and 12 workarounds observed.</dd></div>
+        <div><dt>Interviews</dt><dd>What “done” means for each role, and where permissions had gaps.</dd></div>
+        <div><dt>Surveys</dt><dd>A short one after shifts, to check the field notes with more people.</dd></div>
+        <div><dt>Heuristic audit</dt><dd>18 issues, six of them at the highest severity.</dd></div>
+        <div><dt>Usability tests</dt><dd>Timed tasks in Useberry on the one-screen prototype.</dd></div>
+        <div><dt>Synthesis</dt><dd>Three principles: one screen, clear states, my queue first.</dd></div>
+      </dl>
+    </div></div>
+    <div class="row"><h3 id="roles-t" tabindex="-1">Four roles, one tool</h3><div>
+      <p>Reviewer, Senior, Auditor and Directive use the same product and finish at different points. A reviewer needs the next clip. An auditor needs to know who closed what. A senior moves stuck cases. A directive needs reports, not video.</p>
+      <p>So each role opens in a different place, and sees only its part.</p>
+      <a class="see" href="#see=roles">Switch between roles<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div></div>
+    <div class="row"><h3 id="d1" tabindex="-1">Decision 1. Everything on one screen</h3><div>
+      <p>Search, request and playback moved into one panel. Filters and requests open on top of it and close again, so the case never leaves the screen.</p>
+      <p>The receipt sits next to the video. A reviewer can classify a sale while looking at it.</p>
+      <a class="see" href="#see=review">Open video and receipt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div></div>
+    <div class="row"><h3 id="d2" tabindex="-1">Decision 2. A video always says its state</h3><div>
+      <p>Not requested, downloading, downloaded, playing. Four states, each with a label and a message when it changes. People stopped having to check, or to ask again in case it had failed.</p>
+      <a class="see" href="#see=video">Follow a request<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div></div>
+    <div class="row"><h3 id="d3" tabindex="-1">Decision 3. Start from your own work</h3><div>
+      <p>The reviewer’s own requests became the first screen, and filters stay as they were left. The view of everyone’s work is still there, one step away, for the roles that need it.</p>
+      <a class="see" href="#see=mine">Open my video requests<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div></div>
+    <div class="row"><h3>What changed</h3><div>
+      <p class="fig" data-ds="dollarcity"><b>~50%</b><span>less time per case</span></p>
+      <p>The redesign added no features to judge fraud. It took out the waits that reviewers had learned to live with. After the readout, the client extended the scope.</p>
+    </div></div>
+    <div class="row"><h3>What is still open</h3><div>
+      <p>The figure is approximate, and it is one number for the whole tool. I do not have it separated by role.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- BETWEEN CASES -->
+<section class="part last" aria-labelledby="more-t">
+  <h2 class="big" id="more-t">People also got stuck</h2>
+  <ol class="ends">
+    <li class="next"><a href="../home.html#customs"><b>at the customs gate</b><small>Next case. Customs, El Salvador</small><span>~$500K expansion</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+    <li><a href="../home.html#chek"><b>at the identity check</b><small>Chek, digital wallet</small><span>+15% onboarding</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+    <li><a href="../home.html#ey"><b>on one form field</b><small>EY Fabric, enterprise</small><span>≈45 pts fewer exits</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+    <li><a href="../home.html#blockchains"><b>outside a flat map</b><small>Blockchains, 3D city</small><span>Working prototype</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+  </ol>
+</section>
+</main>
+
+<dialog class="ds-dialog ds-sheet sheet" id="sheet" data-ds="dollarcity" aria-labelledby="sheet-t">
+  <header><span id="sheet-t"></span><button type="button" class="x" id="shut" aria-label="Close screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="hold" id="hold" tabindex="-1"></div>
+  <footer id="sheet-f"></footer>
+</dialog>
+<p class="ds-sr" id="live" role="status"></p>
+
+<!-- Screens. "Video states" is not here: it is the "dollarcity" screen of ds/catalog.js.
+     Source of the rest: the boards "POS Search mejoras.png" and "Video investigation.png", and dollarcity-player.html. -->
+
+<!-- TODO: from inventory. The old tool has no capture in the repo; this rebuilds the situation the case describes. -->
+<template id="s-before">
+<div class="ds-bar"><b>POS Search</b></div><div class="pad">
+<ul class="tabs3" aria-label="Open tabs"><li class="on">POS Search</li><li>Video player</li><li>Notes</li></ul>
+<div class="ds-form"><div class="ds-field"><label for="$a">Store</label><input id="$a" autocomplete="off" placeholder="Type a store"></div><div class="ds-field"><label for="$b">Terminal</label><input id="$b" autocomplete="off" placeholder="Type a terminal"></div><div class="ds-field"><label for="$c">Date</label><input id="$c" autocomplete="off" placeholder="Type a date"></div></div>
+<p class="ds-sub" role="status">New session. No filters.</p><div class="ds-foot"><button type="button" class="ds-btn second" data-reopen>Close and open the tool again</button></div></div>
+</template>
+
+<!-- TODO: from inventory. Missing: all columns of the table, pagination and sorting. -->
+<template id="s-results">
+<div class="ds-bar"><b>POS Search and results</b><span class="who">Reviewer</span></div><div class="pad">
+<fieldset class="ds-seg"><legend class="ds-sr">Show</legend><label><input type="radio" name="$f" value="all" checked>All</label><label><input type="radio" name="$f" value="flag">Flagged</label><label><input type="radio" name="$f" value="high">High score</label></fieldset>
+<div class="split"><div class="ds-list" data-rows>
+<button type="button" data-score="145"><span>Store 42, POS 3<small>14:22, $47.50</small></span><b>145</b></button>
+<button type="button" data-flag data-score="132"><span>Store 42, POS 3<small>14:18, $12.00</small></span><b>132</b></button>
+<button type="button" data-flag data-score="151"><span>Store 17, POS 1<small>09:05, $89.99</small></span><b>151</b></button>
+<button type="button" data-score="98"><span>Store 09, POS 2<small>08:44, $5.20</small></span><b>98</b></button>
+<button type="button" data-score="110"><span>Store 33, POS 4<small>08:12, $31.00</small></span><b>110</b></button></div>
+<div class="ds-stack" data-clip><div class="ds-video"><i><span data-i="image"></span></i></div><div><b data-name>No sale selected</b><p class="ds-sub" role="status">Pick a sale to see its clip here.</p></div></div></div></div>
+</template>
+
+<!-- TODO: from inventory. Missing: transaction total, duration and item count, which take a condition and a value. -->
+<template id="s-filters">
+<div class="ds-bar"><b>POS Search filters</b></div><div class="pad">
+<div class="ds-form"><div class="ds-field"><label for="$a">Store</label><select id="$a"><option value="">Select</option><option>Store 42</option><option>Store 17</option><option>Store 09</option></select></div><div class="ds-field"><label for="$b">Register</label><select id="$b"><option value="">Select</option><option>POS 1</option><option>POS 2</option><option>POS 3</option></select></div><div class="ds-field"><label for="$c">Payment type</label><select id="$c"><option value="">Select</option><option>Cash</option><option>Card</option></select></div><div class="ds-field"><label for="$d">Date</label><input id="$d" type="date"></div><div class="ds-field full"><label for="$e">Exception</label><input id="$e" autocomplete="off" placeholder="Type to search"></div></div>
+<p class="ds-sub" role="status">No filters set.</p><div class="ds-foot"><button type="button" class="ds-btn second" data-reopen>Close and open the tool again</button></div></div>
+</template>
+
+<!-- TODO: from inventory. Missing: filter by cost and category. Product pictures are not in the repo. -->
+<template id="s-product">
+<div class="ds-bar"><b>Product search</b></div><div class="pad"><div class="split" data-filter><div class="ds-stack">
+<div class="ds-field ds-search"><label for="$a">Item name or number</label><input id="$a" type="search" autocomplete="off" placeholder="Try “red”"><span data-i="search"></span></div>
+<div class="ds-list"><button type="button"><span>Red Skittles<small>Grocery</small></span><b>$2.00</b></button><button type="button"><span>Sour Green Skittles<small>Grocery</small></span><b>$2.00</b></button><button type="button"><span>Yellow Skittles<small>Grocery</small></span><b>$2.00</b></button></div><p class="ds-sub" role="status"></p></div>
+<div class="preview" data-pic><div><b>No preview</b><p>Search for an item.</p></div></div></div></div>
+</template>
+
+<!-- TODO: from inventory. The original opens as a dialog over My video requests. -->
+<template id="s-request">
+<div class="ds-bar"><b>New video request</b></div><div class="pad">
+<div class="ds-form"><div class="ds-field"><label for="$a">Store</label><select id="$a"><option>Dollarama 1187</option><option>DollarCity 2020</option></select></div><div class="ds-field"><label for="$b">Date</label><input id="$b" type="date" value="2021-09-05"></div></div>
+<fieldset data-cams><legend style="padding:0 0 .375rem;font-weight:600;font-size:var(--t-sm)">Cameras</legend><div class="ds-check"><label><input type="checkbox" checked>Kiosk 1</label><label><input type="checkbox">Kiosk 2</label><label><input type="checkbox">Cashier 2</label></div></fieldset>
+<div class="ds-form" data-times><div class="ds-field"><label for="$c">From</label><input id="$c" type="time" value="12:08"></div><div class="ds-field"><label for="$d">To</label><input id="$d" type="time" value="12:38"></div></div>
+<div class="ds-check"><label><input type="checkbox" data-day>Download the full day</label></div>
+<div role="status" data-out></div><button type="button" class="ds-btn wide" data-send>Request 1 video</button></div>
+</template>
+
+<!-- TODO: from inventory. Missing: search, more filters, multiple selection and delete. -->
+<template id="s-mine">
+<div class="ds-bar"><b>My video requests</b><span class="who">Reviewer</span></div><div class="pad">
+<fieldset class="ds-seg"><legend class="ds-sr">Show</legend><label><input type="radio" name="$f" value="" checked>All</label><label><input type="radio" name="$f" value="ok">Downloaded</label><label><input type="radio" name="$f" value="warn">Downloading</label><label><input type="radio" name="$f" value="none">Pending</label></fieldset>
+<p class="ds-sr" role="status"></p><ul class="reqs"></ul></div>
+</template>
+
+<!-- TODO: from inventory. Missing: date, duration and resolution columns, filters and pagination. -->
+<template id="s-queue">
+<div class="ds-bar"><b>Download queue</b></div><div class="pad">
+<div role="status" data-out><p class="ds-sub">5 videos in the queue. You can keep working.</p></div>
+<div class="ds-tablebox"><table class="ds-table"><thead><tr><th scope="col">Camera</th><th scope="col">Status</th><th scope="col">Requested by</th><th scope="col"><span class="ds-sr">Action</span></th></tr></thead><tbody></tbody></table></div>
+<div class="ds-foot"><button type="button" class="ds-btn" data-ask>Request Kiosk 1 again</button></div></div>
+</template>
+
+<!-- TODO: from inventory. The original has three linked lists to classify; their options are not in the repo, so these are placeholders. -->
+<template id="s-review">
+<div class="ds-bar"><b>Playing: Dollarama 1187</b><span class="who">Receipt 5133</span></div><div class="pad"><div class="split"><div class="ds-stack">
+<div class="ds-video"><i><span data-i="camera"></span></i><time data-time>0:14</time></div><div class="play"><progress max="155" value="14" aria-label="Position in the video"></progress><span>2:35</span></div>
+<div class="ds-field"><label for="$a">Classify this sale</label><select id="$a" data-class><option value="">Select</option><option>No issue</option><option>Needs a second look</option></select></div>
+<p class="ds-sub" role="status">Not classified yet.</p><button type="button" class="ds-btn wide" data-save disabled>Save</button></div>
+<div class="ds-list receipt" data-lines><button type="button" data-t="14"><span>Scan sale<small>Floral Fire Starter, $1.25</small></span></button><button type="button" data-t="38"><span>Tender<small>Cash, $1.25</small></span></button><button type="button" class="odd" data-t="52"><span>Void transaction<small>Register 11</small></span></button><button type="button" data-t="71"><span>Change<small>$0.25</small></span></button><button type="button" class="odd" data-t="96"><span>Return<small>Floral Fire Starter, $1.25</small></span></button></div></div></div>
+</template>
+
+<!-- TODO: from inventory. Missing: zoom inside the video. -->
+<template id="s-expand">
+<div class="ds-bar"><b>Dollarama 1187, Kiosk 1</b></div><div class="pad"><div class="ds-video"><i><span data-i="camera"></span></i><time data-time>0:14</time></div>
+<div class="play"><button type="button" class="ds-btn" data-play>Play</button><progress max="155" value="14" aria-label="Position in the video"></progress><span>2:35</span><button type="button" class="ds-btn second" data-fast aria-pressed="false">2x</button></div><p class="ds-sr" role="status"></p></div>
+</template>
+
+<!-- TODO: from inventory. Built from the role table of the case page; there is no board for it. -->
+<template id="s-roles">
+<div class="ds-bar"><b>Video Investigation</b><span class="who" data-who>Reviewer</span></div><div class="pad">
+<fieldset class="ds-seg"><legend class="ds-sr">Role</legend><label><input type="radio" name="$r" value="Reviewer" checked>Reviewer</label><label><input type="radio" name="$r" value="Senior">Senior</label><label><input type="radio" name="$r" value="Auditor">Auditor</label><label><input type="radio" name="$r" value="Directive">Directive</label></fieldset>
+<div role="status" data-role-out></div></div>
+</template>
+
+<script src="../../ds/catalog.js"></script>
+<script src="../../ds/ds.js"></script>
+<script src="../../ds/screens.js"></script>
+<script src="reading.js"></script>
+<script>
+{
+  const { I, msg } = DS, $ = (e, s) => e.querySelector(s), all = (e, s) => [...e.querySelectorAll(s)];
+  const time = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  Reading({
+    before: {
+      try: [['type', 'Type a store', '.ds-field'], ['again', 'Open the tool again', '[data-reopen]']],
+      got: 'The store is gone. Reviewers typed the same one again in every session.',
+      play(el, did) {
+        const f = all(el, 'input'), say = $(el, '[role=status]');
+        el.oninput = () => { if (f[0].value) did('type'); };
+        $(el, '[data-reopen]').onclick = () => { const had = f.some(x => x.value); f.forEach(x => { x.value = ''; }); say.textContent = 'New session. No filters.'; if (had) did('again'); };
+        return () => { el.oninput = null; };
+      }
+    },
+    filters: {
+      try: [['set', 'Choose a store', '.ds-field'], ['again', 'Open the tool again', '[data-reopen]']],
+      got: 'Still there. The tool remembers, so the reviewer does not have to.',
+      play(el, did) {
+        const f = all(el, 'select,input'), say = $(el, '[role=status]'), n = () => f.filter(x => x.value).length;
+        el.oninput = () => { say.textContent = n() ? `${plural(n(), 'filter')} set.` : 'No filters set.'; if (f[0].value) did('set'); };
+        $(el, '[data-reopen]').onclick = () => { say.textContent = n() ? `New session. ${plural(n(), 'filter')} kept.` : 'No filters set.'; if (n()) did('again'); };
+        return () => { el.oninput = null; };
+      }
+    },
+    results: {
+      try: [['flag', 'Show only flagged', '.ds-seg'], ['pick', 'Pick a sale', '[data-rows]']],
+      got: 'The clip came to the sale. No second tab was opened.',
+      play(el, did) {
+        const rows = all(el, '[data-rows] button'), clip = $(el, '[data-clip]');
+        $(el, '.ds-seg').onchange = e => { const v = e.target.value; rows.forEach(r => { r.hidden = v === 'flag' ? !('flag' in r.dataset) : v === 'high' && +r.dataset.score < 130; }); if (v === 'flag') did('flag'); };
+        rows.forEach(r => { r.onclick = () => {
+          rows.forEach(x => x.setAttribute('aria-pressed', x === r)); const ready = 'flag' in r.dataset;
+          $(clip, '.ds-video').innerHTML = `<i>${I(ready ? 'play' : 'down')}</i>`; $(clip, '[data-name]').textContent = r.querySelector('span').firstChild.textContent;
+          $(clip, '[role=status]').innerHTML = ready ? '<span class="ds-tag ok">Downloaded</span>' : '<span class="ds-tag">Not requested</span>'; did('pick');
+        }; });
+      }
+    },
+    product: {
+      try: [['type', 'Type “red”', '.ds-search'], ['pick', 'Pick the item', '.ds-list']],
+      got: 'Found by name and picture. Nobody has to know the item number.',
+      play(el, did) {
+        el.oninput = e => { if (e.target.value) did('type'); };
+        all(el, '.ds-list button').forEach(b => { b.onclick = () => { all(el, '.ds-list button').forEach(x => x.setAttribute('aria-pressed', x === b)); $(el, '[data-pic]').innerHTML = `<div>${I('image')}<p><b>${b.querySelector('span').firstChild.textContent}</b></p><p>Picture of the item</p></div>`; did('pick'); }; });
+        return () => { el.oninput = null; };
+      }
+    },
+    request: {
+      try: [['cam', 'Add a second camera', '[data-cams]'], ['send', 'Send the request', '[data-send]']],
+      got: 'One request for several cameras, and it answers right away.',
+      play(el, did) {
+        const cams = all(el, '[data-cams] input'), go = $(el, '[data-send]'), out = $(el, '[data-out]'), day = $(el, '[data-day]'), n = () => cams.filter(c => c.checked).length;
+        el.oninput = () => { out.innerHTML = ''; $(el, '[data-times]').hidden = day.checked; go.disabled = !n(); go.textContent = n() ? `Request ${plural(n(), 'video')}` : 'Choose a camera'; if (n() > 1) did('cam'); };
+        go.onclick = () => { out.innerHTML = msg('ok', 'check', `${plural(n(), 'video')} queued`, 'You can keep working. They download in the background.'); did('send'); };
+        return () => { el.oninput = null; };
+      }
+    },
+    video: {
+      ds: 'dollarcity', narrow: true, // from the design system
+      try: [['go', 'Download the video', '.pad>.ds-btn'], ['play', 'Play it when it is ready', '.pad>.ds-btn:not(:disabled)']],
+      got: 'Every change had a label. There was nothing to check and nothing to ask twice.',
+      play(el, did) {
+        const click = e => { if (e.target.closest('.pad>.ds-btn,.ds-video button')) did('go'); };
+        el.addEventListener('click', click);
+        const seen = new MutationObserver(() => { if ($(el, '.ds-result')) did('play'); }); seen.observe(el, { childList: true, subtree: true });
+        return () => { el.removeEventListener('click', click); seen.disconnect(); };
+      }
+    },
+    mine: {
+      try: [['ok', 'Show only downloaded', '.ds-seg'], ['play', 'Play one', '.reqs li:not([hidden])']],
+      got: 'A finished video no longer looks like a pending one.',
+      play(el, did) {
+        const L = { ok: 'Downloaded', warn: 'Downloading', none: 'Pending' }, say = $(el, '[role=status]'), ul = $(el, '.reqs');
+        ul.innerHTML = [['Dollarama 1187', 'Sep 5, 09:00', 'ok'], ['DollarCity 2020', 'Sep 4, 14:22', 'none'], ['Dollarama 1187', 'Sep 4, 11:05', 'warn'], ['Dollarama 1187', 'Sep 3, 16:40', 'ok'], ['Dollarama 1187', 'Sep 3, 09:18', 'warn'], ['Dollarama 1187', 'Sep 2, 08:52', 'ok']]
+          .map(([n, d, k]) => `<li data-k="${k}"><div class="ds-video">${k === 'ok' ? `<button type="button" class="play" aria-label="Play ${n}, ${d}">${I('play')}</button>` : `<i>${I('down')}</i>`}</div><b>${n}</b><small>${d}</small><span class="ds-tag ${k === 'none' ? '' : k}">${L[k]}</span></li>`).join('');
+        const li = [...ul.children];
+        $(el, '.ds-seg').onchange = e => { const v = e.target.value; li.forEach(x => { x.hidden = v && x.dataset.k !== v; }); say.textContent = plural(li.filter(x => !x.hidden).length, 'video'); if (v === 'ok') did('ok'); };
+        ul.onclick = e => { const b = e.target.closest('button'); if (!b) return; li.forEach(x => { x.classList.remove('on'); if (x.dataset.k === 'ok') { $(x, '.ds-tag').className = 'ds-tag ok'; $(x, '.ds-tag').textContent = L.ok; } });
+          const me = b.closest('li'); me.classList.add('on'); $(me, '.ds-tag').className = 'ds-tag info'; $(me, '.ds-tag').textContent = 'Playing'; say.textContent = b.getAttribute('aria-label').replace('Play', 'Playing'); did('play'); };
+      }
+    },
+    queue: {
+      try: [['ask', 'Ask for Kiosk 1 again', '[data-ask]'], ['cut', 'Cancel one download', '.ds-table [data-cut]']],
+      got: 'The queue answers both times, so nobody has to wonder.',
+      play(el, did) {
+        const body = $(el, 'tbody'), out = $(el, '[data-out]');
+        body.innerHTML = [['Kiosk 1', 50, 'Pablo P.'], ['Kiosk 2', 50, 'Jennifer M.'], ['Aisle', 100, 'Pablo C.'], ['ATM', 100, 'Andrea M.'], ['Hallway', 50, 'Pablo P.']]
+          .map(([c, p, u]) => `<tr data-c="${c}"><td data-l="Camera">${c}</td><td data-l="Status">${p < 100 ? `<span class="ds-tag warn">Downloading ${p}%</span>` : '<span class="ds-tag ok">Downloaded</span>'}</td><td data-l="Requested by">${u}</td><td>${p < 100 ? `<button type="button" class="ds-btn quiet" data-cut aria-label="Cancel ${c}">Cancel</button>` : ''}</td></tr>`).join('');
+        const ask = $(el, '[data-ask]');
+        ask.onclick = () => { if (body.querySelector('[data-c="Kiosk 1"]')) out.innerHTML = msg('', 'info', 'Already on its way', 'Kiosk 1 is at 50%. It was not requested twice.'); else { out.innerHTML = msg('ok', 'check', 'Kiosk 1 queued', 'You can keep working.'); body.insertAdjacentHTML('beforeend', '<tr data-c="Kiosk 1"><td data-l="Camera">Kiosk 1</td><td data-l="Status"><span class="ds-tag info">Queued</span></td><td data-l="Requested by">Pablo P.</td><td></td></tr>'); ask.textContent = 'Request Kiosk 1 again'; } did('ask'); };
+        body.onclick = e => { const b = e.target.closest('[data-cut]'); if (!b) return; const r = b.closest('tr'), c = r.dataset.c; r.remove(); if (c === 'Kiosk 1') ask.textContent = 'Request Kiosk 1'; out.innerHTML = msg('', 'info', `${c} canceled`, `${plural(body.children.length, 'video')} left in the queue.`); (body.querySelector('[data-cut]') || ask).focus({ preventScroll: true }); did('cut'); };
+      }
+    },
+    review: {
+      try: [['line', 'Pick a line of the receipt', '[data-lines]'], ['class', 'Classify the sale', '[data-class]'], ['save', 'Save', '[data-save]']],
+      got: 'Footage, receipt and decision, without leaving the video.',
+      play(el, did) {
+        const lines = all(el, '[data-lines] button'), pick = $(el, '[data-class]'), save = $(el, '[data-save]'), say = $(el, '[role=status]');
+        lines.forEach(b => { b.onclick = () => { lines.forEach(x => x.setAttribute('aria-pressed', x === b)); const t = +b.dataset.t; $(el, 'progress').value = t; $(el, '[data-time]').textContent = time(t); say.textContent = `Video at ${time(t)}.`; did('line'); }; });
+        pick.onchange = () => { save.disabled = !pick.value; say.textContent = pick.value ? 'Ready to save.' : 'Not classified yet.'; if (pick.value) did('class'); };
+        save.onclick = () => { say.textContent = `Saved as “${pick.value}”.`; did('save'); };
+      }
+    },
+    expand: {
+      try: [['play', 'Play the clip', '[data-play]'], ['fast', 'Double the speed', '[data-fast]']],
+      got: 'The clip grows inside the same screen, so the case stays open.',
+      play(el, did) {
+        const go = $(el, '[data-play]'), fast = $(el, '[data-fast]'), bar = $(el, 'progress'), say = $(el, '[role=status]'); let on = false, x2 = false, t = 14, timer = 0;
+        const paint = () => { go.textContent = on ? 'Pause' : 'Play'; bar.value = t; $(el, '[data-time]').textContent = time(t); };
+        const tick = () => { t = Math.min(155, t + (x2 ? 2 : 1)); if (t === 155) { on = false; clearInterval(timer); } paint(); };
+        go.onclick = () => { on = !on; clearInterval(timer); if (on) { if (t === 155) t = 0; timer = setInterval(tick, 1000); did('play'); } say.textContent = on ? 'Playing' : 'Paused'; paint(); };
+        fast.onclick = () => { x2 = !x2; fast.setAttribute('aria-pressed', x2); if (x2) did('fast'); };
+        return () => clearInterval(timer);
+      }
+    },
+    roles: {
+      try: [['dir', 'Switch to Directive', '.ds-seg'], ['rev', 'Go back to Reviewer', '.ds-seg']],
+      got: 'Same tool, different first screen. A directive gets reports and no video.',
+      play(el, did) {
+        const R = {
+          Reviewer: ['My video requests', 'The next clip, fast', 'Team queue, reports'],
+          Senior: ['Team queue', 'Stuck cases, to assign or escalate', 'Company-wide metrics'],
+          Auditor: ['Team queue', 'Who closed what, and if the clip is available', 'Deleting requests'],
+          Directive: ['Reports', 'Weekly volume and time to close', 'Playing or requesting video']
+        }, out = $(el, '[data-role-out]');
+        const paint = r => { $(el, '[data-who]').textContent = r; out.innerHTML = `<div class="ds-card"><h4 class="ds-title">Opens in ${R[r][0]}</h4><dl class="ds-facts" style="margin-top:.5rem"><div><dt>Needs</dt><dd>${R[r][1]}</dd></div><div><dt>Does not see</dt><dd>${R[r][2]}</dd></div></dl></div>`; };
+        let was = false; paint('Reviewer');
+        $(el, '.ds-seg').onchange = e => { const r = e.target.value; paint(r); if (r === 'Directive') { was = true; did('dir'); } if (r === 'Reviewer' && was) did('rev'); };
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
