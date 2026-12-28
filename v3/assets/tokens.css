@@ -1,0 +1,17 @@
+/* One definition per token. light-dark() follows color-scheme, which the toggle sets on <html>. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F3F6F9,#13212E); --surface:light-dark(#FFFFFF,#1B2C3B); --raised:light-dark(#E6ECF1,#24384A);
+  --ink:light-dark(#14212E,#E9F0F5); --mut:light-dark(#4B5B69,#AABBC8); --line:light-dark(#CBD5DD,#35495B);
+  --btn:light-dark(#14212E,#E9F0F5); --btn-ink:light-dark(#FFFFFF,#13212E); --focus:light-dark(#0B57D0,#8CC2FF);
+  --ey:light-dark(#F6DC6F,#373A41); --blockchain:light-dark(#ACDDD8,#0F4A4C); --customs:light-dark(#BFD6F6,#1B3F73);
+  --chek:light-dark(#D8CBF6,#41307A); --dollarcity:light-dark(#BCE0C2,#1B4D2D);
+  --accent:var(--ey); --tint:var(--ink);
+  --display:"Syne",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+  --spring:cubic-bezier(.34,1.32,.64,1);
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem; --s9:7rem;
+  --wrap:1240px; --gut:clamp(1rem,4vw,3rem);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.c-ey{--accent:var(--ey);--tint:light-dark(#14212E,#FFDD55)} .c-blockchain{--accent:var(--blockchain);--tint:var(--ink)} .c-customs{--accent:var(--customs);--tint:var(--ink)} .c-chek{--accent:var(--chek);--tint:var(--ink)} .c-dollarcity{--accent:var(--dollarcity);--tint:var(--ink)}
