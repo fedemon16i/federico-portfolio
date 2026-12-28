@@ -4,19 +4,16 @@ Archivo: `cv-draft/Federico_Monroy_Resume_DRAFT.txt` (texto plano, para ATS).
 No se tocó `resume.html`, `resume-ats.html` ni `Federico_Monroy_Resume.txt`.
 
 ## Respuestas de Federico (24 dic)
-- DollarCity: había dos tipos de usuario (telemarketers y revisores de fraude). Se mencionan los dos en el caso.
+- DollarCity: cuatro roles de usuario (Reviewer, Senior, Auditor, Directive). Reemplaza la respuesta anterior de dos tipos de usuario.
 - Años de experiencia: 6. Customs: 50+ procesos manuales. Globant: septiembre de 2023 a 10 de octubre de 2026.
-- EY: el 66% a 18% está medido, pero Federico prefiere no publicarlo. Ojo: su respuesta dice "Sí, pero es no mencionar"; confirmar que significa no publicar la cifra.
+- EY Fabric: octubre de 2024 a octubre de 2026.
 - Customs: los ~$500K son correctos y se usan en el CV y en el caso.
 - Chek: 11 eventos antes del lanzamiento. Ya está en el CV.
-- EY: no publicar la cifra exacta. Usar una diferencia aproximada (66% a 18% es una caída de 48 puntos; se usa "about 45 percentage points").
+- EY: no publicar los porcentajes exactos de salida. Se usa "about 45 percentage points".
 - Se agregó al CV: automatización de procesos y orquestación de agentes; conexión de analítica raw a un design system definido; experiencia pidiendo y revisando feedback; uso diario de Claude Code, GitHub (clonar, branches, commits, push) y trabajo local para optimizar el uso de IA.
-- Darwoft: octubre a 31 de diciembre de 2026.
+- Darwoft: octubre a 31 de diciembre de 2026. Cliente: "fintech company, name withheld". Sin resultados medidos y sin aclararlo en el CV.
 
 ## Falta confirmar (no inventado)
-- Darwoft: resultados medidos de la auditoría UX y de la unificación de design systems. No se publica ningún número sin medir.
-- Cliente de Darwoft: "fintech company, name withheld". No se nombra ni a la empresa ni a la plataforma interna.
-- EY: confirmar que el alcance del puesto de Globant sigue igual.
 - Herramientas: confirmar que "publicación" y "tests con Playwright" son parte de tu trabajo real.
 
 ## Cambios frente a la versión actual
