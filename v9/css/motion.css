@@ -1,0 +1,32 @@
+/* One motion system for the drawings, the camera and the captions. The birth of a screen is in js/birth.js.
+   llegada: words and nodes. trazo: lines. recorrido: the camera. dato: the square that travels. salida: what leaves.
+   Things are drawn or taken away. Nothing goes past its place, and nothing repeats: when it is built, it is still. */
+:root{--llegada:cubic-bezier(.16,1,.3,1);--trazo:cubic-bezier(.65,0,.35,1);--recorrido:cubic-bezier(.45,0,.15,1);--salida:cubic-bezier(.7,0,.84,0);--spring:var(--llegada);--ease:var(--recorrido)}
+
+.dr{--k:1;--ts:1;position:absolute;inset:0;width:100%;height:100%;overflow:visible;font-family:var(--body)}
+.dr :is(.ln1,.tk,.sweep){fill:none;stroke:var(--ink);stroke-width:calc(1px/var(--k))}
+.dr .ln1{stroke-dasharray:1.002;animation:trazo var(--w,.8s) var(--d,0s) var(--trazo) backwards}@keyframes trazo{from{stroke-dashoffset:1.002}to{stroke-dashoffset:0}}
+.dr .q-gr{stroke:var(--line);stroke-width:calc(.75px/var(--k))}.dr .q-pe{stroke:var(--pe)}.dr .q-val{stroke:var(--ok)}.dr .q-w2{stroke-width:calc(1.5px/var(--k))}.dr .q-acl{stroke:var(--ink);stroke-width:calc(1px/var(--k))}.dr .q-dash{stroke:var(--mut)}
+.dr .tx1{font-size:calc(16px*var(--ts));font-weight:400;fill:var(--ink);letter-spacing:-.005em;animation:linea .8s var(--d,0s) var(--llegada) backwards}@keyframes linea{from{clip-path:inset(-20% 100% -30% 0)}to{clip-path:inset(-20% -5% -30% 0)}}
+.dr .q-bo{font-weight:600}.dr .q-hd{font-size:calc(23px*var(--ts));font-weight:600;letter-spacing:-.03em}.dr .q-sm{font-size:calc(14.5px*var(--ts))}.dr .q-xl{font-size:52px;font-weight:600;letter-spacing:-.05em}.dr .q-xl2{font-size:58px;font-weight:600;letter-spacing:-.05em}.dr .q-end{text-anchor:end}.dr .q-mi{text-anchor:middle}.dr text.q-val{fill:var(--ok)}.dr .q-onac{fill:var(--on)}
+.dr .ap{animation:aparece .5s var(--d,0s) var(--llegada) backwards}@keyframes aparece{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.dr .q-fa{fill:var(--pl);stroke:var(--ink);stroke-width:calc(1px/var(--k))}.dr .q-fp{fill:var(--pe)}.dr .q-fg{fill:var(--line)}.dr .q-fg2{fill:var(--ok)}.dr .q-fi{fill:var(--ink)}.dr .q-fbg{fill:var(--bg)}
+.dr :is(.q-ppr,.q-shd,.q-m2,.q-d2){stroke:none}.dr .q-ppr{fill:var(--pf,var(--soft))}.dr .q-shd{fill:var(--ps,var(--fs))}.dr .q-m2{fill:color-mix(in srgb,var(--ps,var(--fs)) 45%,var(--fd))}.dr .q-d2{fill:var(--ps,var(--fs))}.dr .q-onl{stroke:var(--on)}.dr .q-fg{fill:var(--pl2,var(--line))}
+.dr .gx{transform-box:fill-box;transform-origin:0 0;animation:crece 1.2s var(--d) var(--recorrido) backwards}@keyframes crece{from{transform:scaleX(0)}}
+.dr .tk{stroke:var(--line)}.dr .tk.on{stroke:var(--pl);stroke-width:calc(3px/var(--k));animation:marca .3s var(--d) linear backwards}@keyframes marca{from{stroke:var(--line);stroke-width:calc(1.1px/var(--k))}}
+.dr .sweep{stroke:var(--ok);stroke-width:calc(2px/var(--k));transform:translateY(126px);animation:barre 1.8s 1.2s var(--recorrido) backwards}@keyframes barre{from{transform:none}}
+/* the customs post, from the approved art direction (js/art.js) */
+.dr .art{overflow:hidden}.art :is(path,rect,circle,g){vector-effect:none}.art .q-F{fill:var(--ink)}.art .q-P{fill:var(--bg);stroke:var(--ink);stroke-width:calc(3.2px/var(--k))}.art .q-S{fill:none;stroke:var(--ink);stroke-width:calc(2.8px/var(--k))}.art .q-G{fill:none;stroke:var(--line);stroke-width:calc(2.4px/var(--k))}.art .q-V{fill:none;stroke:var(--ok);stroke-width:calc(5px/var(--k))}.art .q-Vc{fill:var(--bg);stroke:var(--ok);stroke-width:calc(3.2px/var(--k))}.art .q-fp{fill:var(--pe)}.art .ln1{stroke-width:calc(5px/var(--k))}
+.art .q-carm{transform:translateX(1130px);animation:auto 8s var(--recorrido) backwards}@keyframes auto{0%{transform:translateX(560px)}20%,50%{transform:translateX(690px)}100%{transform:translateX(1130px)}}
+.art .q-armr{transform:rotate(-82deg);animation:brazo 8s var(--recorrido) backwards}@keyframes brazo{0%,34%{transform:none}50%,100%{transform:rotate(-82deg)}}
+.dr text.q-val{stroke:none;fill:var(--ok);font-weight:600}
+.tiny .dr .tx1:not(.q-xl){display:none}
+.rest *,.rest *::before,.rest *::after{animation:none!important}.rest .mod,.rest .sweep{display:none}
+
+/* the camera, and what it points at */
+.lensv{container:lensv/inline-size;position:relative;flex:1;min-height:0;overflow:hidden}.lens.cut{transition:none!important}.lens{position:absolute;inset:0;transform-origin:0 0;transform:translate(var(--x,0),var(--y,0)) scale(var(--zz,1));transition:transform 1.2s var(--recorrido)}
+.hint{outline:2px solid #171A1C!important;outline-offset:3px!important;box-shadow:0 0 0 3px var(--pl)!important;animation:senal .01s var(--hd,0ms) backwards}@keyframes senal{from{outline-color:transparent;box-shadow:none}}
+.tgt{position:absolute;padding:0;border:calc(3px/var(--zz,1)) solid var(--pl);outline:calc(1px/var(--zz,1)) solid #171A1C;background:none;animation:aparece .6s var(--hd,0ms) var(--trazo) backwards}button.tgt{cursor:pointer}
+.tgt::before{content:"";position:absolute;left:calc(-7px/var(--zz,1));top:calc(-7px/var(--zz,1));width:calc(11px/var(--zz,1));height:calc(11px/var(--zz,1));background:var(--pl);outline:1px solid #171A1C}
+@media(prefers-reduced-motion:reduce){.mod,.sweep{display:none}}
+.film .art .q-P{fill:var(--pf)}
