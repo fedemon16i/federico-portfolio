@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Example: approval screen, monochrome</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:100 900}
+:root{
+  /* Black, white and two grays */
+  --ground:#DADADA;        /* gray 1, surfaces and lines */
+  --surface:#FFFFFF;
+  --selected:#DADADA;
+  --text:#000000;
+  --text-quiet:#4A4A4A;    /* gray 2, quiet text and field borders */
+  --line:#DADADA;
+  --control:#4A4A4A;
+  --plane:#000000;
+  --on-plane:#FFFFFF;
+  --action:#FFFFFF;
+  --on-action:#000000;
+  --state:#000000;
+  --casing:none;
+  --inset:48px;
+}
+/* From here on, color-frame.html and mono-frame.html are identical. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:800px;overflow:hidden;background:var(--ground);color:var(--text);font:400 16px/24px Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Type: 64 key number, 40 screen title, 20 block title, 16 body, 14 caption */
+h1{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.03em}
+h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.caption,label,dt{font-size:14px;line-height:20px;color:var(--text-quiet)}
+
+.casing{position:absolute;left:var(--inset);top:var(--inset);width:1184px;height:704px;background:var(--surface);box-shadow:var(--casing);display:grid;grid-template:64px 1fr/344px 1fr 304px}
+header{grid-column:1/3;display:flex;align-items:center;gap:32px;padding:0 32px;border-bottom:1px solid var(--line)}
+header a{color:var(--text-quiet);text-decoration:none;line-height:63px}
+header a[aria-current]{color:var(--text);font-weight:600}
+header .caption{margin-left:auto}
+
+.queue{padding:32px 16px;border-right:1px solid var(--line)}
+.queue h2{padding:0 16px 16px}
+.queue a{display:grid;grid-template-columns:1fr auto;padding:18px 16px;color:inherit;text-decoration:none}
+.queue a>:first-child{grid-column:1/-1}
+.queue a[aria-current]{background:var(--selected)}
+.queue a[aria-current]>:first-child{font-weight:600}
+.queue a[aria-current] .caption,.queue a[aria-current] .due{color:var(--text)}
+.due{font-size:14px;line-height:20px;color:var(--text-quiet)}
+.state::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--state)}
+
+.request{padding:32px 40px;display:flex;flex-direction:column}
+.request p{margin-top:16px;max-width:44ch}
+dl{display:grid;grid-template-columns:calc(50% + 12px) 1fr 1fr;margin:32px 0;padding:20px 0;border-block:1px solid var(--line)}
+form{flex:1;display:grid;grid-template:auto 1fr/1fr 1fr;gap:20px 24px}
+form div{display:grid;gap:6px;position:relative}
+form .wide{grid-column:1/-1;grid-template-rows:auto 1fr}
+input,select,textarea{width:100%;height:48px;padding:11px 14px;border:1px solid var(--control);background:var(--surface);appearance:none;resize:none}
+textarea{height:100%}
+.select::after{content:"";position:absolute;right:18px;bottom:21px;width:8px;height:8px;border:solid var(--text);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+
+.decision{grid-column:3;grid-row:1/3;background:var(--plane);color:var(--on-plane);padding:96px 32px 32px;display:flex;flex-direction:column}
+.key{margin-top:auto;font-size:64px;line-height:64px;font-weight:600;letter-spacing:-.04em;word-spacing:.06em}
+.decision p:not(.key){margin:12px 0 40px;text-wrap:balance}
+.decision button{height:56px;border:1px solid var(--on-plane);background:none;cursor:pointer}
+.decision button+button{margin-top:12px}
+.decision .primary{border:0;background:var(--action);color:var(--on-action);font-weight:600}
+</style>
+</head>
+<body>
+<div class="casing">
+  <header>
+    <nav aria-label="Main" style="display:contents">
+      <a href="#requests">Requests</a>
+      <a href="#queue" aria-current="page">Approvals</a>
+      <a href="#suppliers">Suppliers</a>
+    </nav>
+    <span class="caption">Example</span>
+  </header>
+
+  <section class="queue" id="queue" aria-labelledby="queue-title">
+    <h2 id="queue-title">Waiting for you</h2>
+    <ul>
+      <li><a href="#request" aria-current="true"><span>Interview software</span><span class="caption">Product team</span><span class="due state">Due today</span></a></li>
+      <li><a href="#request"><span>Conference travel</span><span class="caption">Sales team</span><span class="due">Tomorrow</span></a></li>
+      <li><a href="#request"><span>Laptop replacement</span><span class="caption">Support team</span><span class="due">Thursday</span></a></li>
+      <li><a href="#request"><span>Training course</span><span class="caption">Finance team</span><span class="due">Friday</span></a></li>
+      <li><a href="#request"><span>Meeting room screens</span><span class="caption">Facilities team</span><span class="due">Next week</span></a></li>
+    </ul>
+  </section>
+
+  <main class="request" id="request">
+    <h1>Interview software</h1>
+    <p>The product team needs a new tool for its customer interviews. The current one closes in March.</p>
+    <dl>
+      <div><dt>Requested by</dt><dd>Product team</dd></div>
+      <div><dt>Licences</dt><dd>12</dd></div>
+      <div><dt>Term</dt><dd>One year</dd></div>
+    </dl>
+    <form>
+      <div class="select"><label for="budget">Budget</label><select id="budget"><option>Product tools</option><option>Shared services</option></select></div>
+      <div><label for="start">Start date</label><input id="start" value="1 March"></div>
+      <div class="wide"><label for="note">Note to the team (optional)</label><textarea id="note"></textarea></div>
+    </form>
+  </main>
+
+  <aside class="decision" aria-labelledby="decision-title">
+    <h2 id="decision-title">Your decision</h2>
+    <p class="key">2 of 3</p>
+    <p>approvals are in. Yours is the last one.</p>
+    <button class="primary" type="button">Approve request</button>
+    <button type="button">Ask for changes</button>
+  </aside>
+</div>
+</body>
+</html>
