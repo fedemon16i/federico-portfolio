@@ -11,7 +11,7 @@
     const filas = una ? [r[1]] : r; let o = '';
     filas.forEach((q, i) => {
       const b = q.top - base.top + .06 * f + (lh - asc - des) / 2 + asc;
-      [['Alto de mayúscula', b - alto('H')], ['Alto de x', b - alto('x')], ['Línea base', b]].forEach(([n, y]) => { o += `<path pathLength="1" d="M0 ${y.toFixed(2)}H${w}"/>`; if (una && w > 1250) o += `<rect class="fondo" x="${w - mg - 140}" y="${y - 18}" width="142" height="16"/><text x="${w - mg}" y="${y - 6}" text-anchor="end">${n}</text>`; });
+      [['Cap height', b - alto('H')], ['x-height', b - alto('x')], ['Baseline', b]].forEach(([n, y]) => { o += `<path pathLength="1" d="M0 ${y.toFixed(2)}H${w}"/>`; if (una && w > 1250) o += `<rect class="fondo" x="${w - mg - 140}" y="${y - 18}" width="142" height="16"/><text x="${w - mg}" y="${y - 6}" text-anchor="end">${n}</text>`; });
       if (i < filas.length - 1) return;
       /* el punto del nombre es un módulo, y de él sale el hilo hacia los seis casos */
       const m = Math.round(f / 8), mx = q.right - base.left - .05 * f + 2, sq = $$('#heroCasos i').map(e => e.getBoundingClientRect()).map(e => [e.left - base.left + 6, e.top - base.top]);

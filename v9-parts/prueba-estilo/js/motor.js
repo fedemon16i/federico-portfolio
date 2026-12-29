@@ -15,7 +15,7 @@ const p = (t, a, d, c = 'trazo') => E[c]((t - a) / d);
 const mix = (a, b, u) => a + (b - a) * u;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const coma = n => n.toFixed(1).replace('.', ',');
+const coma = n => n.toFixed(1);
 
 const ICO = {
   play: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.500L16 10L6 16.500z"/></svg>',
@@ -36,7 +36,7 @@ const ver = (el, si) => { el.style.visibility = si ? '' : 'hidden'; };
 const abrir = (el, u) => { el.style.clipPath = u >= 1 ? '' : `inset(0 ${(1 - u) * 100}% 0 0)`; };
 
 function mando(caja, nombre) {
-  caja.innerHTML = `<button type="button" class="ico" data-play></button><button type="button" class="ico" data-otra aria-label="Repetir: ${nombre}">${ICO.otra}</button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Momento de la animación: ${nombre}"><output></output>`;
+  caja.innerHTML = `<button type="button" class="ico" data-play></button><button type="button" class="ico" data-otra aria-label="Replay: ${nombre}">${ICO.otra}</button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the animation: ${nombre}"><output></output>`;
   return { play: $('[data-play]', caja), otra: $('[data-otra]', caja), rango: $('input', caja), hora: $('output', caja) };
 }
 
@@ -63,7 +63,7 @@ function pieza(id, o) {
     c.rango.value = st.t / o.dur * 1000;
     c.hora.textContent = `${coma(st.t)} / ${coma(o.dur)} s`;
   };
-  const boton = () => { c.play.innerHTML = st.corre ? ICO.pausa : ICO.play; c.play.setAttribute('aria-label', (st.corre ? 'Pausar: ' : 'Reproducir: ') + nom); };
+  const boton = () => { c.play.innerHTML = st.corre ? ICO.pausa : ICO.play; c.play.setAttribute('aria-label', (st.corre ? 'Pause: ' : 'Play: ') + nom); };
   const paso = ahora => {
     raf = 0; if (!st.corre || !dentro) return;
     st.t += Math.min(.05, (ahora - antes) / 1000); antes = ahora;

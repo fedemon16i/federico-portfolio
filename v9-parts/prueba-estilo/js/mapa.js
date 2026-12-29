@@ -1,12 +1,12 @@
 /* 5.1 Mapa plano con seis puntos, y el visor con las fotos y videos reales. */
 const W = 'https://commons.wikimedia.org/wiki/File:', CC = 'https://creativecommons.org/licenses/';
 const LUGARES = [
-  { n: 'Buceo', video: 'dive', w: 432, h: 768, alt: 'Buceo en un arrecife', autor: 'VisitUSVI', lic: 'CC BY 3.0', licu: CC + 'by/3.0/', fuente: 'Wikimedia Commons', url: W + 'Dive_into_the_United_States_Virgin_Islands.webm', cambio: 'Recortado a unos 6 s y a formato vertical', en: [214, 188], ch: [440, 150] },
-  { n: 'Cardumen', foto: 'ph-cardumen', w: 640, h: 760, alt: 'Un buzo junto a un cardumen amarillo', autor: 'Sebastian Pena Lambarri', lic: 'Licencia Unsplash', licu: 'https://unsplash.com/license', fuente: 'Unsplash', url: 'https://unsplash.com/@sebaspenalambarri', cambio: 'Tamaño reducido', en: [330, 470], ch: [470, 480], },
-  { n: 'Baile en el salón', video: 'party', w: 432, h: 768, alt: 'Gente que baila en un salón', autor: 'Sdkb', lic: 'CC BY-SA 4.0', licu: CC + 'by-sa/4.0/', fuente: 'Wikimedia Commons', url: W + 'Lindy_Hop_dancing_at_Mobtown_Ballroom,_October_2024.webm', cambio: 'Primeros 6,4 s, formato vertical, un poco más claro', en: [598, 252], ch: [610, 290] },
-  { n: 'Confeti', foto: 'ph-confeti', w: 640, h: 760, alt: 'Confeti sobre el público de un concierto', autor: 'Pablo Heimplatz', lic: 'Licencia Unsplash', licu: 'https://unsplash.com/license', fuente: 'Unsplash', url: 'https://unsplash.com/@pabloheimplatz', cambio: 'Tamaño reducido', en: [742, 512], ch: [690, 560] },
-  { n: 'Cena con fuego', video: 'dinner', w: 432, h: 768, alt: 'Un queso flameado en la mesa de un restaurante', autor: 'Victorgrigas', lic: 'CC BY-SA 3.0', licu: CC + 'by-sa/3.0/', fuente: 'Wikimedia Commons', url: W + 'Saganaki_at_the_Parthenon_Restaurant_in_Chicago.MOV.webm', cambio: 'Recortado a 9 s y a formato vertical', en: [934, 176], ch: [830, 170] },
-  { n: 'Mesa larga', foto: 'ph-mesa', w: 640, h: 760, alt: 'Una mesa larga con flores y copas', autor: 'CHUTTERSNAP', lic: 'Licencia Unsplash', licu: 'https://unsplash.com/license', fuente: 'Unsplash', url: 'https://unsplash.com/@chuttersnap', cambio: 'Tamaño reducido', en: [1050, 420], ch: [880, 420] }];
+  { n: 'Diving', video: 'dive', w: 432, h: 768, alt: 'Diving over a reef', autor: 'VisitUSVI', lic: 'CC BY 3.0', licu: CC + 'by/3.0/', fuente: 'Wikimedia Commons', url: W + 'Dive_into_the_United_States_Virgin_Islands.webm', cambio: 'Trimmed to about 6 s and cropped to vertical', en: [214, 188], ch: [440, 150] },
+  { n: 'School of fish', foto: 'ph-cardumen', w: 640, h: 760, alt: 'A diver beside a school of yellow fish', autor: 'Sebastian Pena Lambarri', lic: 'Unsplash License', licu: 'https://unsplash.com/license', fuente: 'Unsplash', url: 'https://unsplash.com/@sebaspenalambarri', cambio: 'Reduced size', en: [330, 470], ch: [470, 480], },
+  { n: 'Ballroom dance', video: 'party', w: 432, h: 768, alt: 'People dancing in a ballroom', autor: 'Sdkb', lic: 'CC BY-SA 4.0', licu: CC + 'by-sa/4.0/', fuente: 'Wikimedia Commons', url: W + 'Lindy_Hop_dancing_at_Mobtown_Ballroom,_October_2024.webm', cambio: 'First 6.4 s, cropped to vertical, slightly brighter', en: [598, 252], ch: [610, 290] },
+  { n: 'Confetti', foto: 'ph-confeti', w: 640, h: 760, alt: 'Confetti over a concert crowd', autor: 'Pablo Heimplatz', lic: 'Unsplash License', licu: 'https://unsplash.com/license', fuente: 'Unsplash', url: 'https://unsplash.com/@pabloheimplatz', cambio: 'Reduced size', en: [742, 512], ch: [690, 560] },
+  { n: 'Dinner on fire', video: 'dinner', w: 432, h: 768, alt: 'Cheese in flames at a restaurant table', autor: 'Victorgrigas', lic: 'CC BY-SA 3.0', licu: CC + 'by-sa/3.0/', fuente: 'Wikimedia Commons', url: W + 'Saganaki_at_the_Parthenon_Restaurant_in_Chicago.MOV.webm', cambio: 'Trimmed to 9 s and cropped to vertical', en: [934, 176], ch: [830, 170] },
+  { n: 'Long table', foto: 'ph-mesa', w: 640, h: 760, alt: 'A long table with flowers and glasses', autor: 'CHUTTERSNAP', lic: 'Unsplash License', licu: 'https://unsplash.com/license', fuente: 'Unsplash', url: 'https://unsplash.com/@chuttersnap', cambio: 'Reduced size', en: [1050, 420], ch: [880, 420] }];
 {
   /* Calles inventadas: una trama girada, un río y un parque. Siempre las mismas. */
   let s = 4177; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, ang = -.24, rio = x => 372 + 70 * Math.sin(x / 210) - x * .11;
@@ -29,7 +29,7 @@ const LUGARES = [
         <path class="paper" d="${orilla(-34)}${orilla(34).slice(1).split('L').reverse().map(v => 'L' + v).join('')}Z"/>${[-34, -24, -14, 14, 24, 34].map(d => `<path class="nf ${Math.abs(d) === 34 ? 's-i l1' : 's-g lf'}" d="${orilla(d)}"/>`).join('')}</g>
         ${cols.slice(1, -1).map(x => `<path class="s-i lf" d="M${x} ${vb[1]}v${8 * k}"/>`).join('')}<path class="nf s-p l1" data-x/><path class="nf s-p l1" data-y/><path class="s-i l1" data-f/></svg>
         <output class="mono" style="position:absolute;left:0;bottom:0;background:var(--fondo);padding:4px 8px 0 0"></output>` +
-        LUGARES.map((l, i) => `<button type="button" class="punto${P[i][0] > vb[0] + vb[2] * .62 ? ' izq' : ''}" style="left:${(P[i][0] - vb[0]) / vb[2] * 100}%;top:${(P[i][1] - vb[1]) / vb[3] * 100}%" aria-label="Abrir ${l.n}, ${l.video ? 'video' : 'foto'}"><span>${l.n}</span></button>`).join('');
+        LUGARES.map((l, i) => `<button type="button" class="punto${P[i][0] > vb[0] + vb[2] * .62 ? ' izq' : ''}" style="left:${(P[i][0] - vb[0]) / vb[2] * 100}%;top:${(P[i][1] - vb[1]) / vb[3] * 100}%" aria-label="Open ${l.n}, ${l.video ? 'video' : 'photo'}"><span>${l.n}</span></button>`).join('');
       const b = $$('.punto', esc); b.forEach((e, i) => { e.onclick = () => abrirVisor(i, e); e.onpointerenter = e.onfocus = () => { foco = i; pz.pintar(); }; e.onpointerleave = e.onblur = () => { foco = -1; pz.pintar(); }; });
       g = { b, P, vb, todo: $('[data-todo]', esc), f: $('[data-f]', esc), x: $('[data-x]', esc), y: $('[data-y]', esc), o: $('output', esc) };
     },
@@ -51,13 +51,13 @@ const LUGARES = [
   const li = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`, enl = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
   function mostrar(i) {
     cual = (i + LUGARES.length) % LUGARES.length; const l = LUGARES[cual]; cancelAnimationFrame(raf); $('video', M)?.pause(); V.scrollTop = 0;
-    $('#v-ley').textContent = `5.${cual + 2} / ${l.video ? 'Video' : 'Foto'}`; $('#v-dim').textContent = `${l.w} × ${l.h}`; $('#v-titulo').textContent = l.n; V.style.setProperty('--prop', l.w / l.h);
-    $('#v-datos').innerHTML = li('Muestra', l.alt) + li('Autor', l.autor) + li('Licencia', enl(l.lic, l.licu)) + li('Fuente', enl(l.fuente, l.url)) + li('Cambios', l.cambio);
+    $('#v-ley').textContent = `5.${cual + 2} / ${l.video ? 'Video' : 'Photo'}`; $('#v-dim').textContent = `${l.w} × ${l.h}`; $('#v-titulo').textContent = l.n; V.style.setProperty('--prop', l.w / l.h);
+    $('#v-datos').innerHTML = li('Shows', l.alt) + li('Author', l.autor) + li('License', enl(l.lic, l.licu)) + li('Source', enl(l.fuente, l.url)) + li('Changes', l.cambio);
     const caja = $('#v-mando'); caja.innerHTML = '';
     if (l.foto) { M.innerHTML = `<img src="media/${l.foto}.webp" width="${l.w}" height="${l.h}" alt="${l.alt}">`; return; }
     M.innerHTML = `<video poster="media/${l.video}.webp" width="${l.w}" height="${l.h}" muted loop playsinline aria-label="${l.alt}"><source src="media/${l.video}.mp4" type="video/mp4"><source src="media/${l.video}.webm" type="video/webm"></video>`;
     const v = $('video', M); v.muted = true; const c = mando(caja, l.n);
-    const b = () => { c.play.innerHTML = v.paused ? ICO.play : ICO.pausa; c.play.setAttribute('aria-label', v.paused ? 'Reproducir' : 'Pausar'); }; b(); v.onplay = v.onpause = b;
+    const b = () => { c.play.innerHTML = v.paused ? ICO.play : ICO.pausa; c.play.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); }; b(); v.onplay = v.onpause = b;
     const andar = () => v.play().catch(() => {});
     c.play.onclick = () => v.paused ? andar() : v.pause(); c.otra.onclick = () => { v.currentTime = 0; andar(); }; c.rango.oninput = () => { v.pause(); if (v.duration) v.currentTime = c.rango.value / 1000 * v.duration; };
     const reloj = () => { if (v.duration) { if (!v.paused) c.rango.value = v.currentTime / v.duration * 1000; c.hora.textContent = `${coma(v.currentTime)} / ${coma(v.duration)} s`; } raf = requestAnimationFrame(reloj); }; reloj();
@@ -67,5 +67,5 @@ const LUGARES = [
   V.addEventListener('close', () => { cancelAnimationFrame(raf); M.innerHTML = ''; document.documentElement.style.overflow = ''; origen?.focus(); foco = -1; pz.pintar(); });
   $('#v-cerrar').onclick = () => V.close(); $('#v-ant').onclick = () => mostrar(cual - 1); $('#v-sig').onclick = () => mostrar(cual + 1);
   V.addEventListener('keydown', e => { if (e.target.type === 'range') return; if (e.key === 'ArrowRight') mostrar(cual + 1); if (e.key === 'ArrowLeft') mostrar(cual - 1); });
-  $('#listaCreditos').innerHTML = LUGARES.map((l, i) => `<li><span class="mono">5.${i + 2}</span><span>${l.alt}, ${l.video ? 'video' : 'foto'}</span><span>${l.autor}, ${enl(l.fuente, l.url)}</span><span>${enl(l.lic, l.licu)}. ${l.cambio}.</span></li>`).join('');
+  $('#listaCreditos').innerHTML = LUGARES.map((l, i) => `<li><span class="mono">5.${i + 2}</span><span>${l.alt}, ${l.video ? 'video' : 'photo'}</span><span>${l.autor}, ${enl(l.fuente, l.url)}</span><span>${enl(l.lic, l.licu)}. ${l.cambio}.</span></li>`).join('');
 }

@@ -1,8 +1,8 @@
 /* 4.1 El hilo del código. Dibujo, palabras y tiempos de motion/customs-direccion-arte. */
 {
   const D = CUSTOMS_DIBUJO, qr = n => D.qr.slice(0, Math.round(n * D.qr.length)).join('');
-  const campos = [['Vehículo', 'Mazda CX-5'], ['Placa', 'P 985-722'], ['Aduana', 'San Bartolo']];
-  const T = { ok: ['Un formulario.', 'Un código.', 'Una lectura.', 'El código|cruza primero.'], obs: ['Un formulario.', 'Un código.', 'Una lectura.', 'Un oficial|revisa.'] };
+  const campos = [['Vehicle', 'Mazda CX-5'], ['Plate', 'P 985-722'], ['Customs', 'San Bartolo']];
+  const T = { ok: ['One form.', 'One code.', 'One scan.', 'The code|crosses first.'], obs: ['One form.', 'One code.', 'One scan.', 'An officer|reviews it.'] };
   let modo = 'ok', q;
   const nodo = (x, y, c = 's-p') => `<rect class="paper ${c} l1" x="${x - 5}" y="${y - 5}" width="10" height="10"/>`;
 
@@ -13,16 +13,16 @@
     return `<g data-suelo><path class="nf s-i l1" d="M680 852H1824"/><path class="nf s-i lf" d="M680 852v12M780 852v6M880 852v6M980 852v6M1080 852v6M1180 852v12M1280 852v6M1380 852v6M1480 852v6M1580 852v6M1680 852v12M1780 852v6"/>
         ${[[680, '0 m', 'start'], [1180, '5 m', 'middle'], [1680, '10 m', 'middle']].map(([x, l, a]) => `<text class="tm" x="${x}" y="${864 + f * 1.05}" text-anchor="${a}">${l}</text>`).join('')}</g>
       <line data-carril class="s-i l1" stroke-dasharray="36 22.316" x1="680" x2="680" y1="${cy}" y2="${cy}"/>
-      <g data-rev><path class="nf s-p l1" d="M1200 ${cy}L1272 ${cy + 72}H1630L1702 ${cy}"/>${nodo(1200, cy)}${nodo(1410, cy + 72)}${nodo(1702, cy)}<text class="tb" x="${chico ? 1272 : 1284}" y="${chico ? cy + 72 + f * 1.4 : 972}">Revisión con un oficial</text></g>
+      <g data-rev><path class="nf s-p l1" d="M1200 ${cy}L1272 ${cy + 72}H1630L1702 ${cy}"/>${nodo(1200, cy)}${nodo(1410, cy + 72)}${nodo(1702, cy)}<text class="tb" x="${chico ? 1272 : 1284}" y="${chico ? cy + 72 + f * 1.4 : 972}">Review with an officer</text></g>
       <g data-puesto>${D.post}</g><g data-barrera>${D.barrier}</g><g data-auto>${D.vehicle}</g><g data-lector>${D.scanner}</g>
       <path class="nf s-p l1" data-hilo d="${chico ? 'M900 -6V600H1200V660' : 'M510 660V600H1200V660'}"/><g data-mods></g>
       <path class="nf s-p l1" data-sube d="M1230 696H1248V96"/>
       ${red.map(d => `<path class="nf s-g lf" data-red d="${d}"/>`).join('')}
-      ${[96, 168, 240, 312].map((y, i) => `<path class="nf s-p l1" data-cuatro d="M1248 ${y}H1556"/><g data-dato>${nodo(1248, y)}<rect class="f-p" x="1550" y="${y - 6}" width="12" height="12"/><text class="tb" x="1264" y="${y - 10}">${['Documento', 'Vehículo', 'Placa', 'Aduana'][i]}</text></g>`).join('')}
+      ${[96, 168, 240, 312].map((y, i) => `<path class="nf s-p l1" data-cuatro d="M1248 ${y}H1556"/><g data-dato>${nodo(1248, y)}<rect class="f-p" x="1550" y="${y - 6}" width="12" height="12"/><text class="tb" x="1264" y="${y - 10}">${['Document', 'Vehicle', 'Plate', 'Customs'][i]}</text></g>`).join('')}
       ${uso.map(d => `<path class="nf s-p l1" data-uso d="${d}"/>`).join('')}${fin.map(d => `<path class="nf s-p l1" data-fin d="${d}"/>`).join('')}
       <g data-medio>${nodo(1629, 132)}${nodo(1629, 204, 's-g')}${nodo(1629, 276)}</g><rect data-ult class="f-p" x="1696" y="198" width="12" height="12"/>
       <path class="nf s-v l1" data-baja d="M1702 204V558"/><g data-ok><circle class="f-v" cx="1702" cy="600" r="42"/><path class="nf l1" data-marca style="stroke:var(--fondo)" d="M1683 601L1697 615L1723 587"/></g>
-      <text data-val class="f-v" x="1702" y="${chico ? 704 : 688}" text-anchor="middle" font-size="${chico ? 46 : Math.max(28, 24 / 13 * f)}" font-weight="500" letter-spacing="-.02em" style="fill:var(--valido)">Validado</text>`;
+      <text data-val class="f-v" x="1702" y="${chico ? 704 : 688}" text-anchor="middle" font-size="${chico ? 46 : Math.max(28, 24 / 13 * f)}" font-weight="500" letter-spacing="-.02em" style="fill:var(--valido)">Validated</text>`;
   }
 
   const obj = pieza('p-customs', {
@@ -34,9 +34,9 @@
         h = `<svg viewBox="60 40 1800 980" style="--k:${k}" aria-hidden="true"><text data-tit x="88" y="186" font-size="144" font-weight="600" letter-spacing="-.05em"></text><text data-tit x="88" y="330" font-size="144" font-weight="600" letter-spacing="-.05em"></text>
           <g id="cu-der">${derecha(false, f)}</g>
           <g data-pase><path class="paper s-i l1" data-borde d="M96 660H355A9 9 0 0 0 373 660H656V1008H373A9 9 0 0 0 355 1008H96Z"/><path class="nf s-i lf" stroke-dasharray="6 6" d="M364 675V996"/>
-            <text class="tb" x="114" y="694">Pase de ingreso</text>${campos.map(([a, b], i) => `<path class="nf s-g lf" d="M114 ${732 + i * 92}H346"/><text class="tm" x="114" y="${754 + i * 92}">${a}</text><text x="114" y="${790 + i * 92}" font-size="28" font-weight="500" letter-spacing="-.02em">${b}</text>`).join('')}</g>
+            <text class="tb" x="114" y="694">Entry pass</text>${campos.map(([a, b], i) => `<path class="nf s-g lf" d="M114 ${732 + i * 92}H346"/><text class="tm" x="114" y="${754 + i * 92}">${a}</text><text x="114" y="${790 + i * 92}" font-size="28" font-weight="500" letter-spacing="-.02em">${b}</text>`).join('')}</g>
           <path data-qr class="f-i" transform="translate(384 708) scale(12)"/>
-          <text class="tm" x="96" y="428">Formulario</text>${campos.map(([a], i) => { const y = 444 + i * 60, x = [474, 438, 402][i]; return `<rect class="nf s-g lf" x="96" y="${y}" width="268" height="48"/><text class="tb" x="114" y="${y + 24 + f * .35}">${a}</text><path class="nf s-p lf" data-campo d="M352 ${y + 24}H${x}V660"/><rect class="f-p" data-cm x="340" y="${y + 18}" width="12" height="12"/>`; }).join('')}</svg>`;
+          <text class="tm" x="96" y="428">Form</text>${campos.map(([a], i) => { const y = 444 + i * 60, x = [474, 438, 402][i]; return `<rect class="nf s-g lf" x="96" y="${y}" width="268" height="48"/><text class="tb" x="114" y="${y + 24 + f * .35}">${a}</text><path class="nf s-p lf" data-campo d="M352 ${y + 24}H${x}V660"/><rect class="f-p" data-cm x="340" y="${y + 18}" width="12" height="12"/>`; }).join('')}</svg>`;
       } else {
         const k = 780 / w, e = .68;
         h = `<svg viewBox="0 0 780 1366" style="--k:${k}" aria-hidden="true"><text data-tit x="-4" y="84" font-size="104" font-weight="600" letter-spacing="-.05em"></text><text data-tit x="-4" y="186" font-size="104" font-weight="600" letter-spacing="-.05em"></text>
@@ -86,7 +86,7 @@
     }
   });
   $$('#p-customs .opcion input').forEach(i => i.onchange = () => {
-    modo = i.value; $('#nota-fin').textContent = modo === 'ok' ? 'El verde aparece solo cuando todo está validado.' : 'Una observación no es un error: un oficial la revisa y el vehículo sigue.';
+    modo = i.value; $('#nota-fin').textContent = modo === 'ok' ? 'Green appears only when everything is validated.' : 'A remark is not an error: an officer reviews it and the vehicle moves on.';
     if (quieto) { obj.o.fin = modo === 'ok' ? 16 : 17; obj.estatico(); } else { obj.ir(13.6); obj.parar = null; obj.play(); }
   });
 }
