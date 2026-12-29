@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Marcos de pantalla</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="frames.css">
+<style>
+/* Página */
+:root{--paper:#F4F2ED;--ink:#171A1C;--petrol:#17313F;--line:#A6A7A2;--valid:#257F6A;--margin:24px;--accent:#e05c4a}
+@media (prefers-color-scheme:dark){:root{--paper:#171A1C;--ink:#F4F2ED}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/24px Inter,"Helvetica Neue",Arial,sans-serif}
+.skip-link{position:absolute;left:8px;top:-60px;z-index:2;padding:8px 12px;background:var(--ink);color:var(--paper)}
+.skip-link:focus{top:8px}
+main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12px;row-gap:48px;max-width:1440px;margin-inline:auto;padding:48px var(--margin) 72px}
+h1{grid-column:1/-1;margin:0;font-size:48px;line-height:48px;font-weight:600;letter-spacing:-.03em}
+.frame{grid-column:1/-1}
+@media (min-width:720px){
+  :root{--margin:48px}
+  main{column-gap:24px}
+  .frame--phone{grid-column:span 5}
+  .frame--browser{grid-column:span 7}
+}
+@media (min-width:1100px){
+  main{padding-top:72px;row-gap:72px}
+  h1{font-size:84px;line-height:84px;letter-spacing:-.04em}
+  .frame--phone{grid-column:span 4}
+  .frame--browser{grid-column:span 8}
+}
+@media (min-width:1280px){
+  :root{--margin:96px}
+  .frame--phone{grid-column:span 3}
+  .frame--browser{grid-column:span 9}
+}
+
+/* Pantallas de ejemplo. Todo se mide en --u, píxeles de la pantalla original. */
+.ui{font-size:calc(16*var(--u));line-height:calc(24*var(--u));font-weight:400}
+.ui p,.ui ul{margin:0;padding:0;list-style:none}
+.ui .at{position:absolute;left:calc(var(--l)*var(--u));top:calc(var(--t)*var(--u));width:calc(var(--w)*var(--u))}
+.ui .title{font-size:calc(48*var(--u));line-height:calc(48*var(--u));font-weight:600;letter-spacing:-.03em}
+.ui .label{display:block;font-weight:500}
+.ui .field{height:calc(72*var(--u));border-bottom:1px solid var(--line)}
+.ui .value{display:block;padding-top:calc(8*var(--u));font-size:calc(20*var(--u));line-height:calc(28*var(--u))}
+.ui .button{height:calc(56*var(--u));padding-inline:calc(20*var(--u));line-height:calc(56*var(--u));background:var(--petrol);color:#F4F2ED;font-weight:500}
+@media (prefers-color-scheme:dark){.ui .button{background:#F4F2ED;color:#17313F}}
+.ui .link{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.ui svg{width:.8em;height:.8em;margin-right:.5em;fill:none;stroke:currentColor;stroke-width:1.5}
+.ui svg.ok{stroke:var(--valid);stroke-width:2.5}
+.ui--desk{font-size:calc(20*var(--u));line-height:calc(28*var(--u))}
+.ui--desk .side{position:absolute;inset:0 auto 0 0;width:calc(224*var(--u));padding:calc(40*var(--u)) calc(32*var(--u));border-right:1px solid var(--line)}
+.ui--desk .side li{margin-top:calc(20*var(--u))}
+.ui--desk .side ul{margin-top:calc(60*var(--u))}
+.ui--desk .here{font-weight:600}
+.ui table{border-collapse:separate;border-spacing:0;table-layout:fixed}
+.ui th,.ui td{height:calc(56*var(--u));padding:0;text-align:left;vertical-align:middle;white-space:nowrap;border-bottom:1px solid var(--line)}
+.ui th{height:calc(48*var(--u));font-weight:500;border-color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir al contenido</a>
+<main id="main">
+  <h1>Marcos de pantalla</h1>
+
+  <figure class="frame frame--phone">
+    <figcaption class="frame__caption">
+      <span>01 / Pantalla de acceso</span>
+      <span class="frame__dim">390 × 844</span>
+    </figcaption>
+    <div class="frame__device">
+      <div class="frame__bar"></div>
+      <div class="frame__view">
+        <div class="frame__clip">
+          <div class="frame__screen ui">
+            <p class="at label" style="--l:24;--t:32;--w:342">Datos de prueba</p>
+            <p class="at title" style="--l:24;--t:136;--w:342">Acceso</p>
+            <p class="at field" style="--l:24;--t:248;--w:342"><span class="label">Correo</span><span class="value">persona@prueba.example</span></p>
+            <p class="at field" style="--l:24;--t:352;--w:342"><span class="label">Código de acceso</span><span class="value">DP-0001</span></p>
+            <p class="at" style="--l:24;--t:448;--w:342"><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12.5 14 3.5"/></svg>Código reconocido</p>
+            <p class="at button" style="--l:24;--t:520;--w:342">Entrar</p>
+            <p class="at" style="--l:24;--t:600;--w:342"><span class="link">Pedir un código nuevo</span></p>
+            <p class="at" style="--l:24;--t:788;--w:342">Versión de prueba 1.0</p>
+          </div>
+        </div>
+        <span class="frame__point frame__point--left" style="--x:366;--y:424"><span>A</span></span>
+      </div>
+    </div>
+    <ol class="frame__notes">
+      <li><b>A</b><span>Coordenada 366, 424. La línea del campo sale del marco y lleva a la nota.</span></li>
+    </ol>
+  </figure>
+
+  <figure class="frame frame--browser frame--detail" style="--detail-x:248;--detail-y:16;--detail-w:480;--detail-h:656">
+    <figcaption class="frame__caption">
+      <span>02 / Lista de registros</span>
+      <span class="frame__dim frame__dim--full">1280 × 800</span>
+      <span class="frame__dim frame__dim--detail">Detalle 480 × 656</span>
+    </figcaption>
+    <div class="frame__device">
+      <div class="frame__bar"><span class="frame__tab">Registros</span><span class="frame__address">prueba.example/registros</span></div>
+      <div class="frame__view">
+        <div class="frame__clip">
+          <div class="frame__screen ui ui--desk">
+            <div class="side">
+              <p class="label">Datos de prueba</p>
+              <ul><li class="here">Registros</li><li>Importar</li><li>Personas</li><li>Ajustes</li></ul>
+            </div>
+            <p class="at title" style="--l:264;--t:40;--w:440">Registros</p>
+            <p class="at button" style="--l:1056;--t:36;--w:184">Nuevo registro</p>
+            <p class="at field" style="--l:264;--t:112;--w:440"><span class="label">Buscar</span><span class="value">DP-000</span></p>
+            <table class="at" style="--l:264;--t:216;--w:976">
+            <colgroup><col style="width:12.5%"><col style="width:19.5%"><col style="width:20%"><col style="width:22%"><col style="width:26%"></colgroup>
+            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th scope="col">Estado</th><th scope="col">Fecha</th><th scope="col">Origen</th></tr></thead>
+            <tbody>
+            <tr><td>DP-0001</td><td>Registro uno</td><td><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12.5 14 3.5"/></svg>Validado</td><td>02.03.2026</td><td>Formulario</td></tr>
+            <tr><td>DP-0002</td><td>Registro dos</td><td><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12.5 14 3.5"/></svg>Validado</td><td>02.03.2026</td><td>Formulario</td></tr>
+            <tr><td>DP-0003</td><td>Registro tres</td><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3H13V13H3Z"/></svg>Por revisar</td><td>03.03.2026</td><td>Archivo CSV</td></tr>
+            <tr><td>DP-0004</td><td>Registro cuatro</td><td><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12.5 14 3.5"/></svg>Validado</td><td>03.03.2026</td><td>Archivo CSV</td></tr>
+            <tr><td>DP-0005</td><td>Registro cinco</td><td><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12.5 14 3.5"/></svg>Validado</td><td>04.03.2026</td><td>Formulario</td></tr>
+            <tr><td>DP-0006</td><td>Registro seis</td><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3H13V13H3Z"/></svg>Por revisar</td><td>05.03.2026</td><td>Formulario</td></tr>
+            <tr><td>DP-0007</td><td>Registro siete</td><td><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12.5 14 3.5"/></svg>Validado</td><td>05.03.2026</td><td>Archivo CSV</td></tr>
+            <tr><td>DP-0008</td><td>Registro ocho</td><td><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6 12.5 14 3.5"/></svg>Validado</td><td>06.03.2026</td><td>Formulario</td></tr>
+            </tbody></table>
+            <p class="at" style="--l:264;--t:736;--w:976">8 de 8 registros</p>
+          </div>
+        </div>
+        <span class="frame__point" style="--x:576;--y:432"><span>B</span></span>
+      </div>
+    </div>
+    <ol class="frame__notes">
+      <li><b>B</b><span>Coordenada 576, 432. En pantallas angostas el marco muestra un detalle, y el punto conserva su lugar.</span></li>
+    </ol>
+  </figure>
+</main>
+</body>
+</html>
