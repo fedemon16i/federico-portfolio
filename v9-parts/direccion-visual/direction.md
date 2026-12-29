@@ -1,77 +1,77 @@
-# Visual direction: contrast and hierarchy first
+# Visual direction for v9
 
-**Estado: propuesta para aprobar.** Una idea manda sobre todo lo demás: **el color va en planos grandes, no en marcas.** El tamaño, el peso y el espacio dicen qué leer primero. El color solo dice qué hacer y qué está pendiente.
+**Estado: propuesta para aprobar.** Decidido por Federico: **el color es la paleta base. La versión monocromática es una variante secundaria.** Esta dirección no crea otro estilo: usa la tipografía, los colores y los componentes de v9, y decide qué se marca y qué no.
 
-Prueba: `color-frame.html` y `mono-frame.html` tienen el mismo HTML y las mismas reglas. Solo cambian los tokens. Si una pantalla no se entiende en mono, el problema es la jerarquía, y no se arregla con color.
+**La idea: el color contesta una pregunta. Si no contesta nada, se saca.**
+
+Prueba: `color-frame.html` y `mono-frame.html` son una lámina con tres piezas reales de DollarCity: su fila del index, la escena 3 de Story y la pantalla "Line by line" del flujo "Review a sale" (`ui-flows`, reconstruida). El verde marca siempre la misma respuesta, "one screen". Los dos archivos tienen el mismo HTML y solo cambian los tokens.
+
+## What each color means
+
+| Color | Pregunta que contesta | Dónde se permite |
+|---|---|---|
+| **Case accent** (green en DollarCity) | ¿Cuál es la respuesta de este caso? | El cuadrado junto al nombre, el resultado, la palabra clave del título y esa misma idea dentro de la animación |
+| **State** (red `#A92C1D`, green `#1F6B59`) | ¿Qué no encaja? ¿Qué quedó resuelto? | Dentro del producto, siempre con ícono y palabra |
+| **Ink** | ¿Qué hago ahora? | El botón principal y la pestaña activa |
+| **Field** (mustard en DollarCity) | ¿De qué caso es esto? | El fondo de la animación y del producto. Nunca en texto ni en marcas |
+
+- **Máximo dos acentos por pantalla:** el del caso y un estado. El field y la tinta no cuentan.
+- Dentro del producto mandan los colores del producto. El acento del sitio no entra.
+- El acento nunca es color de texto en un párrafo. Va como bloque, con texto encima.
 
 ## Hierarchy
 
-Una familia (Archivo), dos pesos (400 y 600), seis tamaños. IBM Plex Mono queda solo para código e identificadores.
+Archivo para todo. IBM Plex Mono solo para rótulos y datos técnicos. Tamaños en escritorio de 1280.
 
-| Level | Size / line | Weight | Uso |
+| Level | Size | Weight | Uso |
 |---|---|---|---|
-| H1, page title or key number | 64 / 64 | 600 | Uno por pantalla |
-| H2, section or product screen title | 40 / 44 | 600 | Uno por sección |
-| H3, group title | 28 / 32 | 600 | Solo en páginas de lectura |
-| H4, block title | 20 / 28 | 600 | Lista, panel, tarjeta |
-| Body | 16 / 24 | 400 | Hasta 65 caracteres por línea |
-| Caption | 14 / 20 | 400 | Nombre de campo, dato secundario. Nada más chico |
+| H1, story title | 48 (en la prueba, 50) | 600 | Uno por pantalla |
+| H2, case name | 22 | 600 | Fila del index |
+| Key result | 19 | 600, sobre el acento | Uno por fila |
+| Step sentence | 19 | 400 | Qué pasa en la pantalla |
+| Body | 16 a 17 | 400 | Una o dos líneas |
+| Caption | 13 mono, 14 en el producto | 400 | Nada más chico |
 
-Dentro del producto, el título de la pantalla usa el tamaño de H2 aunque en HTML sea `<h1>`. En celular, 64 baja a 44 y 40 baja a 32.
-
-## Color
-
-- **Máximo dos acentos por pantalla:** uno para la acción principal y uno para el estado. Cada uno aparece una vez. En una lista, el color marca solo el estado que pide actuar.
-- **Se permite color en tres lugares:** estado, acción principal y un número clave. Si el número lleva color, usa uno de esos dos acentos. No suma un tercero.
-- **No cuentan como acento:** paper, ink, shade y un solo plano oscuro (petrol) por pantalla.
-- Mustard es la acción. Red es lo pendiente. Green es lo aprobado. En cada caso, el acento de marca reemplaza a mustard.
-- El texto nunca lleva color de acento. El estado siempre va con una palabra y una forma.
-- **Mono:** black, white y dos grises, sin sombra. La acción es el bloque invertido. La versión al revés intercambia los tokens; todavía no se probó.
-- Sombra: solo el marco de la pantalla, plana y de borde duro. Nunca dentro de la interfaz.
-
-## Contrast
-
-| Qué | Mínimo |
-|---|---|
-| Body | 7:1 (AAA) |
-| Todo otro texto | 4.5:1 (AA) |
-| Bordes de campos, íconos y marcas de estado | 3:1 |
+Orden de lectura: título, animación, producto. **El producto ocupa siempre el área más grande.**
 
 ## Emphasis
 
-- **Un elemento destacado por bloque.** Si hay dos, uno sobra.
-- Se destaca de una sola forma: tamaño, peso o plano. No se suman.
-- Nada de subrayados, resaltados ni palabras de color dentro de un párrafo.
-- Un botón principal por pantalla. Los demás van en contorno.
-- Entre bloques, primero espacio. Una línea solo si el espacio no alcanza.
+- **Un elemento destacado por bloque.** En un título, la palabra clave va sobre el acento. En un texto, va en negrita y tinta, sin color.
+- Si el título ya tiene palabra clave, el párrafo de abajo no lleva otra.
+- Un botón principal por pantalla. Los demás, en contorno.
+
+**Lo que cambia respecto de v9 hoy.** En la escena 3 de Story conté a ojo unas 16 marcas verdes. En la lámina hay cuatro, y dicen lo mismo.
+
+| En v9 hoy | Queda |
+|---|---|
+| Palabras verdes en Problem, Result y párrafos | Negrita en tinta |
+| Cuadrado verde en la barra de la animación | Se saca: la barra negra ya dice "animation" |
+| Puntos y botón verdes en el dibujo | En tinta. Solo queda verde la pantalla que resuelve |
+| "The product" sobre verde, en botón y título | Botón en tinta y título sin fondo |
+| Barra de avance del video en coral | Neutra. El rojo queda para lo que no encaja |
 
 ## Labels
 
-| Lleva rótulo | No lleva rótulo |
-|---|---|
-| Campos y datos de un formulario | Secciones que ya tienen título (nada de "01 / Problem") |
-| Estados que piden actuar | Estados normales |
-| Pantallas reconstruidas: "Example", una vez | Cada parte de una ilustración |
-| Íconos sin texto (nombre accesible) | Tecnologías o categorías como chips decorativos |
+- **Llevan rótulo:** columnas del index, "Story / animation", "Product / real capture" o "Product / reconstructed", los pasos y los campos.
+- **No llevan:** lo que el título ya dijo, lo que se ve en el dibujo y los estados normales.
+- Lo que falta confirmar o necesita contexto va en el tooltip de v9.
 
-El detalle que no hace falta para entender va en un tooltip o se expande.
+## Contrast
+
+Body 7:1 (AAA). Todo otro texto 4.5:1 (AA). Íconos, marcos y marcas que informan, 3:1. Medido en `contrast-check.md`.
 
 ## Animation clarity
 
-1. **Una idea por movimiento.** Si la frase que lo explica necesita una "y", son dos movimientos.
-2. **Primero la explicación, después el producto.** Nunca a la vez.
-3. **Orden fijo:** una frase de hasta ocho palabras, el movimiento, una pausa de 1 s, y el producto quieto a todo el ancho.
-4. **Se mueve una sola cosa.** El resto espera quieto. Reemplaza el máximo de dos de `lenguaje-visual/motion-principles.md`.
-5. **La animación no parece la app:** formas y personas, sin menús, botones ni campos. El producto siempre lleva marco.
-6. **De la última forma nace la pantalla:** crece hasta ser el marco, y ahí termina la animación.
-7. El rojo es lo que frena y el verde es lo resuelto, igual que en la interfaz.
-8. Con movimiento reducido se ve el cuadro final, y tiene que explicar la idea solo.
+1. **Una idea por movimiento.** Si la frase que lo explica necesita una "y", son dos.
+2. **Primero la explicación, después el producto.** Mientras uno se mueve, el otro está quieto.
+3. **Se mueve una sola cosa.** Reemplaza el máximo de dos de `lenguaje-visual/motion-principles.md`.
+4. **La animación se reconoce:** barra negra, perforaciones y diagonal. El producto nunca las lleva.
+5. **El acento aparece al final,** sobre la forma que resuelve. De esa forma nace la pantalla.
+6. Pausa de 1 s antes de pasar al producto. Nada se dibuja encima de él.
+7. Con movimiento reducido se ve el cuadro final, y tiene que explicar la idea solo.
 
-El 3D es solo de Blockchain, con las mismas reglas de jerarquía y color.
+El 3D es solo de Blockchain, con las mismas reglas.
 
-## Check before shipping
+## Mono, the secondary variant
 
-1. En gris, ¿se sigue viendo qué leer primero y qué tocar?
-2. ¿Hay dos acentos o menos, y un solo botón principal?
-3. ¿Se puede borrar algún rótulo sin perder información? Borralo.
-4. Sin leer la frase, ¿se entiende qué cambió en la animación?
+Black, white y dos grises, sin sombras. La respuesta pasa a bloque invertido. El estado queda en el ícono, el marco y el tamaño. Sirve para impresión y como control: si algo se pierde en mono, le falta jerarquía. No reemplaza al color en Story ni en el producto. La versión al revés (fondo negro) no está probada.

@@ -3,118 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
-<title>Example: approval screen, color</title>
+<title>DollarCity in v9: home row, story and product, color</title>
 <link rel="icon" href="data:,">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400.woff2) format("woff2");font-weight:400}
 :root{
-  /* Palette option 1 */
-  --ground:#DDD6C6;        /* shade */
-  --offset:#BDB39C;        /* shadow, flat hard-edge offset */
-  --surface:#F4F2ED;       /* paper */
-  --selected:#DDD6C6;      /* shade */
-  --text:#171A1C;          /* ink */
-  --text-quiet:#474C4F;    /* texto, from prueba-estilo */
-  --line:#A6A7A2;          /* mist, never text */
-  --control:#474C4F;       /* field borders, 3:1 or more */
-  --plane:#17313F;         /* field, the decision plane */
-  --on-plane:#F4F2ED;      /* paper */
-  --action:#DDA23F;        /* ACCENT 1: warm, the primary action */
-  --on-action:#171A1C;     /* ink */
-  --state:#D93D2B;         /* ACCENT 2: attention, the one state */
-  --casing:16px 16px 0 var(--offset);
-  --inset:40px;            /* casing plus offset is centered */
+  /* v9 tokens, light theme */
+  --bg:#F4F2ED; --ink:#171A1C; --mut:#474C4F; --line:#A6A7A2;
+  --film:#171A1C; --onfilm:#F4F2ED;
+  /* DollarCity in v9 */
+  --pl:#00A650; --on:#171A1C;      /* MEANING 1, the answer: "one screen" */
+  --fd:#DDA23F; --fs:#B57A2A;      /* the field and its hard shadow */
+  --fdiag:#CE9337;                 /* the diagonal of the film: 38 % of fs over fd */
+  --sx:10px;
+  /* the product, in its own colors (ui-flows) */
+  --k-bar:#0B3D2A; --k-bg:#FFFFFF; --k-low:#F3F2EE; --k-ink:#171A1C; --k-mut:#565B5E; --k-line:#E1DFD9;
+  --k-sel:#E7F2EC; --k-tone:#007A44; --k-vid:#23282B; --k-track:#565B5E;
+  --bad:#A92C1D;                   /* MEANING 2, the state: what does not fit */
+  --disp:Archivo,"Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
-/* From here on, color-frame.html and mono-frame.html are identical. */
+/* From here on, color-frame.html and mono-frame.html are identical.
+   Selectors and values come from v9/css (site, read, motion) and v9-parts/ui-flows/assets/flows.css. */
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1280px;height:800px;overflow:hidden;background:var(--ground);color:var(--text);font:400 16px/24px Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-ul{list-style:none}
-button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body{width:1280px;height:800px;overflow:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--disp);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0}
+i,em{font-style:normal}svg.ico{width:20px;height:20px;fill:currentColor;display:block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cap{font:400 13px/20px var(--mono);color:var(--mut)}
 
-/* Type: 64 key number, 40 screen title, 20 block title, 16 body, 14 caption */
-h1{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.03em}
-h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
-.caption,label,dt{font-size:14px;line-height:20px;color:var(--text-quiet)}
+/* 1. The row of the home */
+.home{position:absolute;left:38px;right:38px;top:14px}
+.cxh,.cx{display:grid;grid-template-columns:300px 1fr 1fr 232px 48px;column-gap:16px;align-items:center}
+.cxh{padding-bottom:6px}.cxh b{font-weight:400}.cxh b:first-child{padding-left:26px}
+.cxh nav,.cx-p{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.cxh a{line-height:34px}.cxh [aria-current]{color:var(--bg);background:var(--ink)}
+.cx{border:solid var(--ink);border-width:1px 0;height:84px}
+.cx-n{display:grid;grid-template-columns:12px 1fr;gap:0 14px;align-items:center}
+.cx-n b{font-weight:600;font-size:22px;line-height:1.15;letter-spacing:-.03em}.cx-n small{grid-column:2}
+.sqr{width:12px;height:12px;background:var(--pl);outline:.75px solid var(--ink);outline-offset:-.75px}
+.cx-r{font-size:15px;line-height:1.35;color:var(--mut)}
+.cx-r .key{display:block;width:fit-content;color:var(--on);background:var(--pl);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.025em;padding:0 7px 1px;margin-bottom:3px}
+.cx-o{font-size:15px;line-height:1.35}.cx-o small{display:block}
+.cx-p a{display:grid;place-items:center;min-height:48px;color:var(--mut)}.cx-p .on{color:var(--ink)}.cx-p svg,.cx-q svg{width:23px;height:23px}
+.cx-q{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--mut);border-radius:12px}
 
-.casing{position:absolute;left:var(--inset);top:var(--inset);width:1184px;height:704px;background:var(--surface);box-shadow:var(--casing);display:grid;grid-template:64px 1fr/344px 1fr 304px}
-header{grid-column:1/3;display:flex;align-items:center;gap:32px;padding:0 32px;border-bottom:1px solid var(--line)}
-header a{color:var(--text-quiet);text-decoration:none;line-height:63px}
-header a[aria-current]{color:var(--text);font-weight:600}
-header .caption{margin-left:auto}
+/* 2. The story: words, then the film */
+.story{position:absolute;left:38px;top:164px;width:456px;height:612px;display:flex;flex-direction:column}
+h1{font-size:50px;font-weight:600;line-height:1.08;letter-spacing:-.045em}
+h1 .key{font-weight:inherit;color:var(--on);background:var(--pl);padding:0 .14em .04em;margin:0 -.04em}
+.story p{font-size:17px;line-height:1.4;color:var(--mut);margin:12px 0 20px}
+.film{flex:1;display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--fd);min-height:0}
+.film .cap{background:var(--film);color:var(--onfilm);padding:10px 14px;display:flex;justify-content:space-between}
+.fld1{flex:1;position:relative;min-height:0;isolation:isolate}.fld1::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fdiag);clip-path:polygon(62% 0,100% 0,100% 100%,24% 100%)}
+.dr{position:absolute;inset:8px 16px;width:calc(100% - 32px);height:calc(100% - 16px)}
+.ln1{fill:none;stroke:var(--ink);stroke-width:1}.q-w2{stroke-width:1.5}.q-fa{fill:var(--pl);stroke:var(--ink)}.q-fi{fill:var(--ink)}.q-ppr{fill:var(--bg)}.q-shd{fill:var(--fs)}
+.tx1{font-size:16px;font-weight:600;fill:var(--ink)}.q-end{text-anchor:end}.q-hd{font-size:23px;letter-spacing:-.03em}
+.perf{height:26px;background:var(--film);display:flex;align-items:center;justify-content:space-around;padding:0 6px}.perf i{width:10px;height:10px;background:var(--onfilm)}
 
-.queue{padding:32px 16px;border-right:1px solid var(--line)}
-.queue h2{padding:0 16px 16px}
-.queue a{display:grid;grid-template-columns:1fr auto;padding:18px 16px;color:inherit;text-decoration:none}
-.queue a>:first-child{grid-column:1/-1}
-.queue a[aria-current]{background:var(--selected)}
-.queue a[aria-current]>:first-child{font-weight:600}
-.queue a[aria-current] .caption,.queue a[aria-current] .due{color:var(--text)}
-.due{font-size:14px;line-height:20px;color:var(--text-quiet)}
-.state::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--state)}
-
-.request{padding:32px 40px;display:flex;flex-direction:column}
-.request p{margin-top:16px;max-width:44ch}
-dl{display:grid;grid-template-columns:calc(50% + 12px) 1fr 1fr;margin:32px 0;padding:20px 0;border-block:1px solid var(--line)}
-form{flex:1;display:grid;grid-template:auto 1fr/1fr 1fr;gap:20px 24px}
-form div{display:grid;gap:6px;position:relative}
-form .wide{grid-column:1/-1;grid-template-rows:auto 1fr}
-input,select,textarea{width:100%;height:48px;padding:11px 14px;border:1px solid var(--control);background:var(--surface);appearance:none;resize:none}
-textarea{height:100%}
-.select::after{content:"";position:absolute;right:18px;bottom:21px;width:8px;height:8px;border:solid var(--text);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-
-.decision{grid-column:3;grid-row:1/3;background:var(--plane);color:var(--on-plane);padding:96px 32px 32px;display:flex;flex-direction:column}
-.key{margin-top:auto;font-size:64px;line-height:64px;font-weight:600;letter-spacing:-.04em;word-spacing:.06em}
-.decision p:not(.key){margin:12px 0 40px;text-wrap:balance}
-.decision button{height:56px;border:1px solid var(--on-plane);background:none;cursor:pointer}
-.decision button+button{margin-top:12px}
-.decision .primary{border:0;background:var(--action);color:var(--on-action);font-weight:600}
+/* 3. The product: the largest thing in the frame, and nothing drawn over it */
+.stage{position:absolute;left:522px;top:164px;width:720px;height:612px;border:1px solid var(--ink);display:flex;flex-direction:column}
+.stage>.cap{padding:8px 14px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ink)}.stage>.cap b{font-weight:400;color:var(--ink)}
+.hst{flex:1;background:var(--fd);display:grid;place-items:center;padding:0 var(--sx) var(--sx) 0}
+.dev{width:664px;border:1px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--k-bg);color:var(--k-ink)}
+.hst>div{border-radius:12px;box-shadow:var(--sx) var(--sx) 0 0 var(--fs)}
+.k-bar{background:var(--k-bar);color:#fff;height:54px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.k-bar b{font-weight:600;font-size:17px;letter-spacing:-.01em}.k-bar span{font-size:15px}
+.k-2{display:grid;grid-template-columns:324px 1fr;gap:24px;padding:24px}
+.k-vid{background:var(--k-vid);color:#fff;height:252px;border-radius:6px;display:grid;place-items:center;position:relative;overflow:hidden}.k-vid svg{width:26px;height:26px}
+.k-vid small{position:absolute;right:16px;bottom:26px;font-weight:600;font-size:15px}.k-vid u{position:absolute;left:16px;right:16px;bottom:16px;height:4px;background:linear-gradient(#fff,#fff) 0 0/34% 100% no-repeat var(--k-track)}
+.k-r{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;height:60px;padding:0 10px;line-height:1.25}
+.k-r+.k-r{border-top:1px solid var(--k-line)}.k-r.on{background:var(--k-sel);border:2px solid var(--k-tone);border-radius:6px;padding:0 9px;height:68px}.k-r.on+.k-r{border-color:transparent}
+.k-r b{display:block;font-weight:600;font-size:15px}.k-r small{font-size:14px;color:var(--k-mut)}.k-r em{font-weight:600}.k-r.on em{color:var(--bad);font-size:20px;letter-spacing:-.02em}
+.k-i{width:36px;height:36px;display:grid;place-items:center;background:var(--k-low);border-radius:6px}.k-r.on .k-i{background:none;color:var(--bad)}.k-r.on .k-i svg{width:26px;height:26px}
+.gbar{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;align-items:center;padding:12px 14px;border-top:1px solid var(--ink)}
+.seg{display:flex;gap:4px;width:200px;margin-bottom:6px}.seg i{flex:1;height:4px;background:var(--line)}.seg .was{background:var(--ink)}
+.gbar p{font-size:19px;line-height:1.3;letter-spacing:-.015em;color:var(--mut)}.gbar .key{font-weight:700;color:var(--ink)}
+.gb{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:12px}
+.gn{min-height:48px;padding:0 20px;display:flex;align-items:center;gap:8px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:500}
 </style>
 </head>
 <body>
-<div class="casing">
-  <header>
-    <nav aria-label="Main" style="display:contents">
-      <a href="#requests">Requests</a>
-      <a href="#queue" aria-current="page">Approvals</a>
-      <a href="#suppliers">Suppliers</a>
-    </nav>
-    <span class="caption">Example</span>
-  </header>
+<section class="home" aria-label="Cases">
+  <div class="cxh cap"><b>Case</b><b>Result</b><b>My role</b><nav aria-label="What a case opens"><a href="#story" aria-current="true">Story</a><a href="#try">Try it</a><a href="#ui">UI</a><a href="#detail">Detail</a></nav></div>
+  <div class="cx">
+    <a class="cx-n" href="#story"><i class="sqr"></i><b>DollarCity</b><small class="cap">Store investigations</small></a>
+    <p class="cx-r"><b class="key">One screen</b> per case, not many tabs</p>
+    <p class="cx-o">Lead product designer<small class="cap">2023</small></p>
+    <nav class="cx-p" aria-label="DollarCity"><a href="#story" class="on" aria-label="Story"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"></path></svg></a><a href="#try" aria-label="Try it"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z"></path></svg></a><a href="#ui" aria-label="UI"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"></path></svg></a><a href="#detail" aria-label="Detail"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"></path></svg></a></nav>
+    <button class="cx-q" type="button" aria-label="Summary of DollarCity"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></button>
+  </div>
+</section>
 
-  <section class="queue" id="queue" aria-labelledby="queue-title">
-    <h2 id="queue-title">Waiting for you</h2>
-    <ul>
-      <li><a href="#request" aria-current="true"><span>Interview software</span><span class="caption">Product team</span><span class="due state">Due today</span></a></li>
-      <li><a href="#request"><span>Conference travel</span><span class="caption">Sales team</span><span class="due">Tomorrow</span></a></li>
-      <li><a href="#request"><span>Laptop replacement</span><span class="caption">Support team</span><span class="due">Thursday</span></a></li>
-      <li><a href="#request"><span>Training course</span><span class="caption">Finance team</span><span class="due">Friday</span></a></li>
-      <li><a href="#request"><span>Meeting room screens</span><span class="caption">Facilities team</span><span class="due">Next week</span></a></li>
-    </ul>
-  </section>
+<main>
+<section class="story" id="story" aria-label="Story">
+  <h1>The whole case<br>on <b class="key">one screen</b>.</h1>
+  <p>The video, the receipt and the product, side by side.</p>
+  <div class="film">
+    <div class="cap"><span>Story / animation</span><span>Scene 3 of 4</span></div>
+    <div class="fld1"><svg class="dr" viewBox="8 34 384 232" role="img" aria-label="Sales, video, notes and products enter one screen, drawn as one panel with four parts.">
+      <rect class="q-shd" x="124" y="50" width="180" height="172"/><rect class="q-ppr" x="118" y="44" width="180" height="172"/><path class="ln1" d="M118 44h180v172h-180z"/><rect class="q-fa" x="118" y="44" width="180" height="14"/>
+      <path class="ln1" d="M130 70h92v62h-92z"/><path class="ln1" d="M168 90l16 11l-16 11z"/><path class="ln1" d="M236 76h48M236 90h48M236 104h48M236 118h48M236 132h48"/><path class="ln1" d="M130 148h154M130 162h110M130 176h130"/><path class="ln1" d="M236 190h48v14h-48z"/>
+      <text class="tx1" x="16" y="82">Sales</text><path class="ln1 q-w2" d="M52 96H118"/><rect class="q-fi" x="49" y="93" width="6" height="6"/>
+      <text class="tx1" x="16" y="166">Notes</text><path class="ln1 q-w2" d="M52 180H118"/><rect class="q-fi" x="49" y="177" width="6" height="6"/>
+      <text class="tx1 q-end" x="384" y="82">Video</text><path class="ln1 q-w2" d="M348 96H298"/><rect class="q-fi" x="345" y="93" width="6" height="6"/>
+      <text class="tx1 q-end" x="384" y="166">Products</text><path class="ln1 q-w2" d="M348 180H298"/><rect class="q-fi" x="345" y="177" width="6" height="6"/>
+      <text class="tx1 q-hd" x="104" y="254">One case, one screen</text>
+    </svg></div>
+    <div class="perf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
 
-  <main class="request" id="request">
-    <h1>Interview software</h1>
-    <p>The product team needs a new tool for its customer interviews. The current one closes in March.</p>
-    <dl>
-      <div><dt>Requested by</dt><dd>Product team</dd></div>
-      <div><dt>Licences</dt><dd>12</dd></div>
-      <div><dt>Term</dt><dd>One year</dd></div>
-    </dl>
-    <form>
-      <div class="select"><label for="budget">Budget</label><select id="budget"><option>Product tools</option><option>Shared services</option></select></div>
-      <div><label for="start">Start date</label><input id="start" value="1 March"></div>
-      <div class="wide"><label for="note">Note to the team (optional)</label><textarea id="note"></textarea></div>
-    </form>
-  </main>
-
-  <aside class="decision" aria-labelledby="decision-title">
-    <h2 id="decision-title">Your decision</h2>
-    <p class="key">2 of 3</p>
-    <p>approvals are in. Yours is the last one.</p>
-    <button class="primary" type="button">Approve request</button>
-    <button type="button">Ask for changes</button>
-  </aside>
-</div>
+<section class="stage" id="try" aria-label="Product">
+  <div class="cap"><span>02 / <b>Line by line</b></span><span>Product / reconstructed</span></div>
+  <div class="hst"><div><div class="dev">
+    <div class="k-bar"><b>Playing: Dollarama 1187</b><span>Reviewer</span></div>
+    <div class="k-2">
+      <div class="k-vid"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM192,184H32V72H192V184Zm48-22.95-32-21.33V116.28L240,95Z"></path></svg><small>0:52 / 2:35</small><u></u></div>
+      <ul><li class="k-r"><i class="k-i"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></i><span><b>Scan sale</b><small>Floral Fire Starter, $1.25</small></span><em>0:14</em></li><li class="k-r"><i class="k-i"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></i><span><b>Tender</b><small>Cash, $1.25</small></span><em>0:38</em></li><li class="k-r on"><i class="k-i"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"></path></svg></i><span><b>Void transaction</b><small>Register 11</small></span><em>0:52</em></li><li class="k-r"><i class="k-i"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></i><span><b>Change</b><small>$0.25</small></span><em>1:11</em></li></ul>
+    </div>
+  </div></div></div>
+  <div class="gbar">
+    <div><div class="seg" aria-hidden="true"><i class="was"></i><i class="was"></i><i></i><i></i></div><p>Press a line. The video goes <b class="key">to that moment</b>.</p></div>
+    <button class="gb" type="button" aria-label="The step before"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path></svg></button><button class="gn" type="button">Next<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></button>
+  </div>
+</section>
+</main>
 </body>
 </html>
