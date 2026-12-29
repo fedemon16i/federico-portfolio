@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>v9 structure: header, paths, mobile bar</title>
+<link rel="stylesheet" href="estructura.css">
+<style>/* Only for this test page. Do not copy. */
+body{margin:0;background:#F4F2ED;color:#171A1C;font:400 16px/1.5 "DM Sans",system-ui,sans-serif;padding-bottom:var(--fm-bar)}
+main{max-width:1640px;margin:auto;padding:16px clamp(16px,3vw,44px)}
+.slot{min-height:60vh;margin-top:16px;border:1px solid #A6A7A2;display:grid;place-items:center;color:#17313F}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:12px;background:#171A1C;color:#F4F2ED;padding:12px}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
+
+<!-- 1. CASE HEADER. data-ok only when the result is confirmed. -->
+<header class="fm-case" style="--fm-accent:#ffe600">
+  <h1>EY Fabric</h1>
+  <dl>
+    <div><dt>Problem</dt><dd>People left the request form, and nobody could see where.</dd></div>
+    <div><dt>Role</dt><dd>Senior UX and product strategist. Globant, for Ernst &amp; Young, 2024 to 2026.</dd></div>
+    <div class="fm-res" data-ok><dt>Result</dt><dd>About 45 percentage points lower exit rate at the Configure step.</dd></div>
+  </dl>
+</header>
+
+<!-- 2. PATH SWITCH. Hidden up to 900px: there, the bar does this job. -->
+<nav class="fm-paths" aria-label="Paths" style="--fm-accent:#ffe600">
+  <a href="#ey" aria-current="page">Story</a>
+  <a href="#ey-try">Try it</a>
+  <a href="#ey-ui">UI</a>
+  <a href="#ey-detail">Detail</a>
+</nav>
+
+<div class="slot">The screen of the path goes here</div>
+</main>
+
+<!-- 3. MOBILE BAR, INSIDE A CASE. Last child of body. The page needs padding-bottom:var(--fm-bar). -->
+<nav class="fm-bar" aria-label="Paths" style="--fm-accent:#ffe600">
+  <a href="#cases">Cases</a>
+  <a href="#ey" aria-current="page">Story</a>
+  <a href="#ey-try">Try it</a>
+  <a href="#ey-ui">UI</a>
+  <a href="#ey-detail">Detail</a>
+</nav>
+
+<!-- 3b. MOBILE BAR, OUTSIDE A CASE. Same first item, same place.
+<nav class="fm-bar" aria-label="Main">
+  <a href="#cases" aria-current="page">Cases</a>
+  <a href="#work">How I work</a>
+  <a href="#about">About</a>
+</nav> -->
+</body>
+</html>

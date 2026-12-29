@@ -1,0 +1,149 @@
+diff --git a/v8/css/site.css b/v8/css/site.css
+index 563bdef..e1eca76 100644
+--- a/v8/css/site.css
++++ b/v8/css/site.css
+@@ -116,3 +116,3 @@ svg.e{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}svg.e
+ @media(max-width:900px){
+- :root{--top:52px;--tab:calc(64px + env(safe-area-inset-bottom))}.dk{display:none!important}
++ :root{--top:52px;--tab:var(--fm-bar)}.dk{display:none!important}
+  .top{grid-template-columns:minmax(0,1fr) auto;padding-right:6px}.top nav{display:none}.top>.btn{grid-column:1/3;margin-right:44px}.top .ib{grid-column:2}
+@@ -144 +144,3 @@ svg.e{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}svg.e
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
++
++.case>.fm-top{grid-column:1/-1}@media(max-width:900px){.case>.fm-top{padding-bottom:4px}}
+diff --git a/v8/index.html b/v8/index.html
+index 4648388..67ce6f6 100644
+--- a/v8/index.html
++++ b/v8/index.html
+@@ -10,3 +10,3 @@
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..700&family=DM+Sans:opsz,wght@9..40,400..700&family=Hanken+Grotesk:wght@400..700&family=Inter:wght@400..700&family=Overpass:wght@400..700&family=Roboto:wght@400;500;700&family=Sora:wght@400..700&family=Syne:wght@600..800&display=swap">
+-<link rel="stylesheet" href="ds/tokens.css"><link rel="stylesheet" href="ds/ds.css"><link rel="stylesheet" href="css/apps.css"><link rel="stylesheet" href="css/skins.css"><link rel="stylesheet" href="css/story.css"><link rel="stylesheet" href="css/kit.css"><link rel="stylesheet" href="css/site.css">
++<link rel="stylesheet" href="ds/tokens.css"><link rel="stylesheet" href="ds/ds.css"><link rel="stylesheet" href="css/apps.css"><link rel="stylesheet" href="css/skins.css"><link rel="stylesheet" href="css/story.css"><link rel="stylesheet" href="css/kit.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/estructura.css">
+ <script>try{const t=localStorage.getItem('fm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+@@ -17,3 +17,3 @@
+ <main id="main" tabindex="-1"></main>
+-<nav class="tabbar" id="tabbar" aria-label="Paths"></nav>
++<nav class="fm-bar" id="tabbar" aria-label="Paths"></nav>
+ <noscript>This portfolio needs JavaScript for its prototypes.</noscript>
+diff --git a/v8/js/cases.js b/v8/js/cases.js
+index 51fdec6..d2f29ad 100644
+--- a/v8/js/cases.js
++++ b/v8/js/cases.js
+@@ -113,3 +113,3 @@ window.CASES = [
+ { id: 'darwoft', go: 'brain', name: 'Second Brain', kind: 'Conversational AI', plate: '#ffc4d5', on: '#33071a', tries: [0, 1, 4, 2],
+-  sum: ['The home, the names and the lists of an internal assistant made people guess.', 'Senior product designer. Darwoft, for a fintech company, name withheld, 2026.', 'A proposal, and a plan to measure it. No results yet.'],
++  sum: ['The home, names and lists of an internal assistant made people guess.', 'Senior product designer. Darwoft, for a fintech company, name withheld, 2026.', 'A proposal, and a plan to measure it. No results yet.'],
+   big: ['A proposal', 'and a plan to measure it. No results yet'],
+diff --git a/v8/js/site.js b/v8/js/site.js
+index 6396eec..5c3d7e6 100644
+--- a/v8/js/site.js
++++ b/v8/js/site.js
+@@ -22,5 +22,6 @@ const NEXT = t => t + I('arrow-right');
+ /* ---------- what every path shares ---------- */
+-const SUM = c => `<div class="sum"><dl>${['Problem', 'My role', 'Result'].map((t, i) => `<div class="${i === 2 ? 'res' : ''}"><dt>${t}</dt><dd>${c.sum[i]}</dd></div>`).join('')}</dl><button type="button" class="mo" data-sum aria-expanded="false" aria-label="Problem and role">${I('caret-down')}</button></div>`;
+-const frame = (c, p, name, inner) => { main.innerHTML = `<section class="case ${p}" aria-label="${c.name}, ${name}"><h1 class="vh">${c.name}. ${name}</h1>${SUM(c)}${inner}</section>`; const s = $('.sum'); s.addEventListener('click', e => { if (e.target.closest('[data-sum]')) sumOpen(!s.classList.contains('open')); }); return $('.case'); };
+-const sumOpen = v => { $('.sum').classList.toggle('open', v); $('[data-sum]').setAttribute('aria-expanded', v); };
++const OPEN = ['chek', 'dollarcity', 'darwoft']; // the result is not confirmed yet
++const PNAV = c => PATHS.map(([k, t]) => `<a href="${to(c, k)}" data-k="${k}" ${k === path ? 'aria-current="page"' : ''}>${t}</a>`).join('');
++const HEADER = c => `<div class="fm-top"><header class="fm-case" ${path === 'story' ? '' : 'data-short'}><h1>${c.name}</h1><dl>${['Problem', 'Role', 'Result'].map((t, i) => `<div ${i === 2 ? `class="fm-res" ${OPEN.includes(c.id) ? '' : 'data-ok'}` : ''}><dt>${t}</dt><dd>${c.sum[i]}</dd></div>`).join('')}</dl></header><nav class="fm-paths" aria-label="Paths">${PNAV(c)}</nav></div>`;
++const frame = (c, p, name, inner) => { main.innerHTML = `<section class="case ${p}" aria-label="${c.name}, ${name}">${HEADER(c)}${inner}</section>`; return $('.case'); };
+ const CTL = (x = '') => `<div class="ctl"><button type="button" class="btn" data-p>Back</button><button type="button" class="btn pr" data-n>${NEXT('Next')}</button>${x}</div>`;
+@@ -62,7 +63,7 @@ function deck(c, p) {
+   const buttons = () => { const b = $('[data-play]'), n = $('[data-n]'), back = $('[data-p]'), e = i === N - 1 && AFTER[p](c), play = cover && !still.matches;
+-    back.hidden = cover; back.disabled = !i; b.hidden = !(play || playing); b.className = 'btn ' + (play ? 'pr' : 'q'); b.innerHTML = play ? I('play') + 'Play the story' : 'Pause'; n.className = 'btn ' + (play ? '' : 'pr'); n.innerHTML = NEXT(e ? e[1] : 'Next'); box.classList.toggle('run', playing); box.classList.toggle('cover', cover); };
++    back.hidden = cover; back.disabled = !i; b.hidden = !(play || playing); b.className = 'btn q'; b.innerHTML = play ? I('play') + 'Play the story' : 'Pause'; n.className = 'btn pr'; n.innerHTML = NEXT(e ? e[1] : 'Next'); box.classList.toggle('run', playing); box.classList.toggle('cover', cover); };
+   function go(n, o = {}) {
+-    n = Math.max(0, Math.min(N - 1, n)); clean(); const s = S[n], back = n < i, r = DRAW[c.id][s.d]; i = n; cover = !!o.cover; if (small.matches && !cover) sumOpen(false);
+-    stage.className = 'stage' + (r?.full ? ' full' : '') + (s.dec ? ' plate' : '') + (cover ? ' rest' : '') + (s.flow || s.mea ? ' sheet1' : '');
+-    stage.innerHTML = s.dec ? `<div class="hst"></div>${s.was ? '<div class="sws"><button type="button" data-w="0">Before</button><button type="button" data-w="1">After</button></div>' : ''}` : `<div class="z ${back ? 'bk' : ''}">${s.flow ? SCH(s.flow) : s.mea ? MEA(s.mea) : scene(r)}</div>`;
++    n = Math.max(0, Math.min(N - 1, n)); clean(); const s = S[n], back = n < i, r = DRAW[c.id][s.d]; i = n; cover = !!o.cover; $('.fm-case').toggleAttribute('data-short', !cover); const first = cover && c.decisions[0].now; 
++    stage.className = 'stage' + (r?.full ? ' full' : '') + (s.dec || first ? ' plate' : '') + (cover ? ' rest' : '') + (s.flow || s.mea ? ' sheet1' : '');
++    stage.innerHTML = s.dec || first ? `<div class="hst"></div>${s.was ? '<div class="sws"><button type="button" data-w="0">Before</button><button type="button" data-w="1">After</button></div>' : ''}` : `<div class="z ${back ? 'bk' : ''}">${s.flow ? SCH(s.flow) : s.mea ? MEA(s.mea) : scene(r)}</div>`;
+     tx.innerHTML = `<h2>${s.h}${s.dec ? '' : '.'.slice(/[.?]$/.test(s.h) ? 1 : 0)}</h2>${s.dec ? `<dl class="dec"><div><dt>What I saw</dt><dd>${s.saw}</dd></div><div><dt>What I chose</dt><dd>${s.chose}</dd></div><div class="tbc"><dt>What I discarded, and its cost</dt><dd>To be confirmed</dd></div></dl>` : `<p>${s.p}</p>`}${s.note ? `<p class="nt">${s.note}</p>` : ''}${s.tools ? `<div class="tools">${s.tools.map(([k, n]) => `<span>${logo(k)}${n}</span>`).join('')}</div>` : ''}`;
+@@ -71,3 +72,4 @@ function deck(c, p) {
+     const ms = s.ms || 5000; $$('.sgs i').forEach(x => { x.className = +x.dataset.k < i ? 'was' : +x.dataset.k === i && !cover ? 'now' : ''; x.style.setProperty('--d', ms + 'ms'); });
+-    if (s.dec) { const m = Engine.mount($('.hst', stage), c.id, { near: true, state: { ...APPS[c.id].screens[(s.was || s.now).screen].st, ...(s.was && !still.matches ? s.was : s.now) } }), B = $$('[data-w]', stage); let w; off.push(m, () => clearTimeout(w));
++    if (first) { const m = Engine.mount($('.hst', stage), c.id, { state: { ...APPS[c.id].screens[first.screen].st, ...first } }); off.push(m); need3D(c.id).then(ok => { if (ok && cover && m.host.isConnected) m.set(m.state); }); }
++    else if (s.dec) { const m = Engine.mount($('.hst', stage), c.id, { near: true, state: { ...APPS[c.id].screens[(s.was || s.now).screen].st, ...(s.was && !still.matches ? s.was : s.now) } }), B = $$('[data-w]', stage); let w; off.push(m, () => clearTimeout(w));
+       const set = v => { clearTimeout(w); const x = v ? s.now : s.was; m.set({ ...APPS[c.id].screens[x.screen].st, ...x }, !v); B.forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === +v)); };
+@@ -84,3 +86,3 @@ function deck(c, p) {
+   onKey = k => { if (k === 'ArrowRight' || k === 'ArrowLeft') { halt(); go(i + (k === 'ArrowRight' ? 1 : -1)); return true; } };
+-  keep(clean); if (cover && innerHeight > 740) sumOpen(true); go(0, { cover });
++  keep(clean); go(0, { cover });
+ }
+@@ -90,3 +92,3 @@ function tryit(c) {
+   const F = c.tries.map(k => APPS[c.id].feats[k]), N = F.length; let g = null, f = 0;
+-  const box = frame(c, 'tri1', 'Try it', `<div class="tx">${INDEX([['', F.map(x => x.t)]], 'What to try')}<ul class="does dk"></ul><div class="sw3 dv" role="group" aria-label="See it on">${[['phone', 'Phone', 'device-mobile'], ['web', 'Web', 'monitor']].map(([k, t, i]) => `<button type="button" data-f="${k}" aria-label="${t}">${I(i)}<span>${t}</span></button>`).join('')}</div></div><div class="stage plate"><div class="hst live"></div></div><div class="ctl"><button type="button" class="btn" data-s>Show me</button><a class="btn" href="${AFTER.try(c)[0]}">${NEXT(AFTER.try(c)[1])}</a><button type="button" class="ib" data-snd></button></div>`);
++  const box = frame(c, 'tri1', 'Try it', `<div class="tx">${INDEX([['', F.map(x => x.t)]], 'What to try')}<ul class="does dk"></ul><div class="sw3 dv" role="group" aria-label="See it on">${[['phone', 'Phone', 'device-mobile'], ['web', 'Web', 'monitor']].map(([k, t, i]) => `<button type="button" data-f="${k}" aria-label="${t}">${I(i)}<span>${t}</span></button>`).join('')}</div></div><div class="stage plate"><div class="hst live"></div></div><div class="ctl"><button type="button" class="btn" data-s>Show me</button><button type="button" class="ib" data-snd></button></div>`);
+   const host = $('.hst'); let dev = APPS[c.id].dev === 'phone' ? 'phone' : 'web';
+@@ -95,3 +97,3 @@ function tryit(c) {
+   /* The same flow in two frames. Inside the frame: one line about the screen, and Next. At the end, Continue opens the next flow. */
+-  function open(n) { f = n; g?.stop(); g = Engine.guide(host, c.id, F[n].show, { onStep: paint, force: dev, last: n < N - 1 ? 'Continue' : 'See the UI', onEnd: () => { if (f === N - 1) location.hash = AFTER.try(c)[0]; else { open(f + 1); $('.gn', host).focus({ preventScroll: true }); } } });
++  function open(n) { f = n; g?.stop(); g = Engine.guide(host, c.id, F[n].show, { onStep: paint, force: dev, last: 'See the UI', onEnd: () => { location.hash = AFTER.try(c)[0]; } });
+     $('.does').innerHTML = F[n].does.map(d => `<li>${d}</li>`).join(''); mark(n); $$('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === dev)); }
+@@ -103,2 +105,3 @@ function tryit(c) {
+ /* ---------- UI: the screens, the parts, the map ---------- */
++const MAIN = c => `<div class="ctl"><a class="btn pr" data-n href="${AFTER.ui(c)[0]}">${NEXT(AFTER.ui(c)[1])}</a></div>`;
+ const UI = [['', 'Screens'], ['system', 'System'], ['map', 'Map']];
+@@ -109,6 +112,6 @@ function screens(c) {
+   const app = APPS[c.id], G = groups(app), ids = [...G.values()].flat(), N = ids.length, st = s => ({ ...app.screens[s].st, screen: s });
+-  const box = frame(c, 'ui1', 'The screens', `<div class="tx">${SW(c, '')}${INDEX([...G].map(([g, a]) => [g, a.map(s => app.screens[s].t)]), 'Screen')}</div><div class="stage plate"><div class="hst live"></div></div>${CTL()}`);
+-  let at = 0; const paint = s => { at = ids.indexOf(s.screen); mark(at, N, c, 'ui'); if (at === N - 1) $('[data-n]').innerHTML = NEXT('The system'); };
++  const box = frame(c, 'ui1', 'The screens', `<div class="tx">${SW(c, '')}${INDEX([...G].map(([g, a]) => [g, a.map(s => app.screens[s].t)]), 'Screen')}</div><div class="stage plate"><div class="hst live"></div></div>${MAIN(c)}`);
++  let at = 0; const paint = s => { at = ids.indexOf(s.screen); mark(at); };
+   const m = keep(Engine.mount($('.hst'), c.id, { live: true, state: st(jump || app.start.screen), onChange: paint })); jump = null;
+-  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.closest('.hst')) return; if (b.dataset.i) m.set(st(ids[b.dataset.i])); if ('p' in b.dataset && at) m.set(st(ids[at - 1]), true); if ('n' in b.dataset) at === N - 1 ? location.hash = to(c, 'ui') + '-system' : m.set(st(ids[at + 1])); });
++  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.closest('.hst')) return; if (b.dataset.i) m.set(st(ids[b.dataset.i])); });
+   $('.pick select').addEventListener('change', e => m.set(st(ids[e.target.value])));
+@@ -128,3 +131,3 @@ function map(c) {
+   const app = APPS[c.id], G = groups(app), E = links(app); let on = app.start.screen;
+-  const box = frame(c, 'map1', 'The map of screens', `<div class="tx">${SW(c, 'map')}<div class="dt dk"><div class="hst"></div><h2 aria-live="polite"></h2><dl></dl></div></div><div class="stage lanes" tabindex="0" aria-label="Map of screens"><div class="in"><svg class="e dk" aria-hidden="true"></svg>${[...G].map(([g, a]) => `<div class="lane"><h3>${g}</h3>${a.map(s => `<button type="button" class="nd" data-s="${s}">${app.screens[s].t}</button>`).join('')}</div>`).join('')}</div></div><div class="ctl"><button type="button" class="btn dk" data-o>Open this screen</button><button type="button" class="btn mo" data-g="-1">Back</button><button type="button" class="btn pr" data-n>${NEXT('See the detail')}</button></div>`);
++  const box = frame(c, 'map1', 'The map of screens', `<div class="tx">${SW(c, 'map')}<div class="dt dk"><div class="hst"></div><h2 aria-live="polite"></h2><dl></dl></div></div><div class="stage lanes" tabindex="0" aria-label="Map of screens"><div class="in"><svg class="e dk" aria-hidden="true"></svg>${[...G].map(([g, a]) => `<div class="lane"><h3>${g}</h3>${a.map(s => `<button type="button" class="nd" data-s="${s}">${app.screens[s].t}</button>`).join('')}</div>`).join('')}</div></div><div class="ctl"><button type="button" class="btn dk" data-o>Open this screen</button><a class="btn pr" data-n href="${AFTER.ui(c)[0]}">${NEXT('See the detail')}</a></div>`);
+   const inn = $('.lanes .in'), svg = $('svg.e'), L = $('.lanes'), lanes = $$('.lane'), st = s => ({ ...app.screens[s].st, screen: s });
+@@ -141,6 +144,4 @@ function map(c) {
+   const show = () => { jump = on; location.hash = to(c, 'ui'); };
+-  /* on a phone, one group of screens at a time */
+-  const k = () => Math.round(L.scrollLeft / (lanes[1]?.offsetLeft - lanes[0].offsetLeft || 1)), foot = () => { if (!small.matches) return; const n = k(); $('[data-g]').disabled = !n; $('[data-n]').innerHTML = NEXT(n >= lanes.length - 1 ? 'See the detail' : 'Next'); };
+-  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { if (small.matches) { on = b.dataset.s; show(); } else pick(b.dataset.s); } if ('o' in b.dataset) show(); const n = k(), mv = x => L.scrollTo({ left: lanes[x].offsetLeft - lanes[0].offsetLeft, behavior: smooth() }); if ('g' in b.dataset && n) mv(n - 1); if ('n' in b.dataset) small.matches && n < lanes.length - 1 ? mv(n + 1) : location.hash = AFTER.ui(c)[0]; });
+-  L.addEventListener('scroll', foot, { passive: true }); const ro = new ResizeObserver(draw); ro.observe(inn); keep(() => ro.disconnect()); const re = () => route(true); small.addEventListener('change', re); keep(() => small.removeEventListener('change', re)); document.fonts?.ready.then(() => svg.isConnected && draw()); pick(on); foot();
++  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { if (small.matches) { on = b.dataset.s; show(); } else pick(b.dataset.s); } if ('o' in b.dataset) show(); });
++  const ro = new ResizeObserver(draw); ro.observe(inn); keep(() => ro.disconnect()); const re = () => route(true); small.addEventListener('change', re); keep(() => small.removeEventListener('change', re)); document.fonts?.ready.then(() => svg.isConnected && draw()); pick(on);
+ }
+@@ -160,6 +161,6 @@ function system(c) {
+   const P = [...base.map(x => [x[0], () => `<article><h3>${x[0]}</h3><p class="t3">${x[1]}</p>${x[2]()}</article>`]), ...own.map(([t, a]) => [t, () => a.outerHTML]), ...sh.map(([t, x], k) => [t, () => `<article><h3>${x[2]}</h3><p class="t3">${x[3]}</p><div class="sp">${x[6].replace(/\$(?=[a-z])/g, 'd' + k + '-')}</div><p class="t3 ru">${x[5]}</p></article>`])], N = P.length;
+-  const box = frame(c, 'sys1', 'The design system', `<div class="tx">${SW(c, 'system')}${INDEX([['Shared tokens', base.map(x => x[0])], ['Only in ' + c.name, own.map(x => x[0])], ['Shared parts', sh.map(x => x[0])]], 'Part')}</div><div class="stage dsb" tabindex="0" role="region" aria-label="The part" data-ds="${DSID[id] || id}"></div>${CTL()}`), A = $('.dsb'); let at = 0;
++  const box = frame(c, 'sys1', 'The design system', `<div class="tx">${SW(c, 'system')}${INDEX([['Shared tokens', base.map(x => x[0])], ['Only in ' + c.name, own.map(x => x[0])], ['Shared parts', sh.map(x => x[0])]], 'Part')}</div><div class="stage dsb" tabindex="0" role="region" aria-label="The part" data-ds="${DSID[id] || id}"></div>${MAIN(c)}`), A = $('.dsb'); let at = 0;
+   const hex = v => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0, 0, 1, 1); return '#' + [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n.toString(16).padStart(2, '0')).join(''); };
+-  function open(n) { at = n; A.innerHTML = P[n][1](); A.scrollTop = 0; mark(n, N, c, 'ui'); if (n === N - 1) $('[data-n]').innerHTML = NEXT('The map'); const a = A.firstChild; $$('[data-k]', a).forEach(i => i.parentNode.querySelector('code').textContent = hex(getComputedStyle(i).backgroundColor)); $$('form', a).forEach(f => f.addEventListener('submit', e => f.method === 'dialog' || e.preventDefault())); $$('a[href]', a).forEach(l => l.addEventListener('click', e => e.preventDefault())); if (a.dataset.kit) kitOn(a); }
+-  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.closest('.dsb')) return; if (b.dataset.i) open(+b.dataset.i); if ('p' in b.dataset && at) open(at - 1); if ('n' in b.dataset) at === N - 1 ? location.hash = to(c, 'ui') + '-map' : open(at + 1); });
++  function open(n) { at = n; A.innerHTML = P[n][1](); A.scrollTop = 0; mark(n); const a = A.firstChild; $$('[data-k]', a).forEach(i => i.parentNode.querySelector('code').textContent = hex(getComputedStyle(i).backgroundColor)); $$('form', a).forEach(f => f.addEventListener('submit', e => f.method === 'dialog' || e.preventDefault())); $$('a[href]', a).forEach(l => l.addEventListener('click', e => e.preventDefault())); if (a.dataset.kit) kitOn(a); }
++  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.closest('.dsb')) return; if (b.dataset.i) open(+b.dataset.i); });
+   $('.pick select').addEventListener('change', e => open(+e.target.value)); open(0);
+@@ -177,4 +178,3 @@ function home(p) {
+   const fresh = !$('.home');
+-  if (fresh) { main.innerHTML = `<div class="home"><header><h1>I find where people <u style="--u:#e05c4a">stop</u>, <u style="--u:#22d4c8">fix</u> it, and <u style="--u:#9b6cff">measure</u> again.</h1><p>Senior product designer, remote.<span class="dk"> In Spanish and in English.</span></p></header><nav class="how dk" aria-label="How do you want to see the work?">${PATHS.map(([k, t, , d]) => `<a href="#${k}" data-k="${k}"><b>${t}</b><span>${d}</span></a>`).join('')}</nav><p class="say1 mo" aria-live="polite"></p><div class="grid">${CASES.map(c => `<a class="pj ${APPS[c.id].dev === 'phone' ? 'ph' : ''}" data-id="${c.id}" style="--pl:${c.plate};--on:${c.on}"><span class="pv" aria-hidden="true"></span><span class="cp"><b>${c.name}</b><span>${c.kind}</span></span></a>`).join('')}</div></div>`; shown = null; }
+-  $$('.how a').forEach(a => a.dataset.k === p ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const P = PATHS.find(x => x[0] === p); $('.say1').textContent = P[3] + '.';
++  if (fresh) { main.innerHTML = `<div class="home"><header><h1>I find where people <u style="--u:#e05c4a">stop</u>, <u style="--u:#22d4c8">fix</u> it, and <u style="--u:#9b6cff">measure</u> again.</h1><p>Senior product designer, remote.<span class="dk"> In Spanish and in English.</span></p></header><p><a class="btn pr" href="${to(CASES[0])}">${NEXT('Start with ' + CASES[0].name)}</a></p><div class="grid">${CASES.map(c => `<a class="pj ${APPS[c.id].dev === 'phone' ? 'ph' : ''}" data-id="${c.id}" style="--pl:${c.plate};--on:${c.on}"><span class="pv" aria-hidden="true"></span><span class="cp"><b>${c.name}</b><span>${c.kind}</span></span></a>`).join('')}</div></div>`; shown = null; }
+   if (shown === p) return; shown = p; live.forEach(x => x.stop ? x.stop() : x()); live = []; let one = null;
+@@ -195,6 +195,7 @@ function about() {
+ function shell(page) {
+-  const was = document.activeElement?.closest('.tabbar,.top nav,.how') && document.activeElement.dataset.k, tabs = PATHS.map(([k, t, i]) => ({ k, t, i, h: cur ? to(cur, k) : '#' + k, on: page ? false : k === path }));
+-  top.innerHTML = (cur ? `<a class="me" href="#${path}" aria-label="All cases. You are in ${cur.name}">${I('arrow-left')}<span>${cur.name}</span></a><nav aria-label="Paths">${tabs.map(x => `<a href="${x.h}" data-k="${x.k}" ${x.on ? 'aria-current="page"' : ''}>${x.t}</a>`).join('')}</nav>` : page ? `<a class="me" href="#story" aria-label="All cases">${I('arrow-left')}<span>Federico Monroy</span></a>` : '<a class="me" href="#story">Federico Monroy</a><a class="btn q" href="#about">About<span class="dk">and contact</span></a>') + `<button type="button" class="ib" data-theme-b aria-label="${dark() ? 'Use light mode' : 'Use dark mode'}">${I(dark() ? 'sun' : 'moon')}</button>`;
+-  bar.innerHTML = tabs.map(x => `<a href="${x.h}" data-k="${x.k}" ${x.on ? 'aria-current="page"' : ''}><i>${I(x.i)}</i>${x.t}</a>`).join('');
+-  return was && ($$(`[data-k="${was}"]`).find(e => e.offsetParent));
++  const was = document.activeElement?.closest('.fm-bar,.fm-paths') && document.activeElement.dataset.k, here = location.hash.slice(1);
++  top.innerHTML = (cur || page ? `<a class="me" href="#cases">${I('arrow-left')}<span>All cases</span></a>` : '<a class="me" href="#cases">Federico Monroy</a><a class="btn q dk" href="#about">About and contact</a>') + `<button type="button" class="ib" data-theme-b aria-label="${dark() ? 'Use light mode' : 'Use dark mode'}">${I(dark() ? 'sun' : 'moon')}</button>`;
++  bar.setAttribute('aria-label', cur ? 'Paths' : 'Main');
++  bar.innerHTML = `<a href="#cases" ${cur || page ? '' : 'aria-current="page"'}>Cases</a>` + (cur ? PNAV(cur) : [['work', 'How I work'], ['about', 'About']].map(([k, t]) => `<a href="#${k}" ${k === here ? 'aria-current="page"' : ''}>${t}</a>`).join(''));
++  return was;
+ }
+@@ -204,6 +205,6 @@ function route(first) {
+   const stay = !cur && !page && $('.home'); if (!stay) { wipe(); shown = null; }
+-  cur ? document.body.dataset.case = cur.id : delete document.body.dataset.case; document.body.style.cssText = cur ? `--pl:${cur.plate};--on:${cur.on}` : '';
++  cur ? document.body.dataset.case = cur.id : delete document.body.dataset.case; document.body.style.cssText = cur ? `--pl:${cur.plate};--on:${cur.on};--fm-accent:${cur.plate}` : '';
+   const f = shell(page); if (!stay) scrollTo(0, 0);
+-  if (page) page(); else if (!cur) home(path); else if (path === 'try') tryit(cur); else if (path === 'ui') (sub === 'system' ? system : sub === 'map' ? map : screens)(cur); else deck(cur, path);
+-  if (first !== true) (f || main).focus({ preventScroll: true });
++  if (page) page(); else if (!cur) home('story'); else if (path === 'try') tryit(cur); else if (path === 'ui') (sub === 'system' ? system : sub === 'map' ? map : screens)(cur); else deck(cur, path);
++  if (first !== true) (f && $$(`[data-k="${f}"]`).find(e => e.getClientRects().length) || main).focus({ preventScroll: true });
+ }
