@@ -3,6 +3,7 @@ window.WORLD = null;
 window.makeWorld = () => {
   if (!window.THREE) return null;
   const T = THREE; let R;
+  let host = null, mode = '', st = {}, act = null, raf = 0, last = 0, clock = 0, dirty = 2, playT = 0, area = null;
   try { R = new T.WebGLRenderer({ antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: !!window.SNAP }); } catch (e) { return null; }
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .9;
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.domElement.setAttribute('aria-hidden', 'true');
@@ -68,15 +69,18 @@ window.makeWorld = () => {
   const pt = canvasTex(400, 520), postMat = new T.MeshBasicMaterial({ map: pt.t, toneMapped: false });
   const back = add(post, new T.ExtrudeGeometry(rr(1.86, 2.38, .17), { depth: .07, bevelEnabled: false, curveSegments: 10 }), '#0f1615', 0, 0, -.09); post.add(new T.Mesh(flatPlane(1.74, 2.26, .13), postMat));
 
-  const IMG = [1, 2, 3, 4, 5, 6].map(i => { const m = new Image(); m.onload = () => { postKey = ''; panels.forEach(p => draw(p, 0)); kick(); }; if (!window.SNAP) m.src = 'img/m' + i + '.webp'; return m; });
-  const cover = (x, im, a, b, w, h, k = 1) => { if (!im.complete || !im.naturalWidth) { x.fillStyle = '#2f6f69'; x.fillRect(a, b, w, h); return; } const s = Math.max(w / im.width, h / im.height) * k, u = w / s, v = h / s; x.drawImage(im, (im.width - u) / 2, (im.height - v) / 2, u, v, a, b, w, h); };
+  const IMG = [1, 2, 3, 4, 5, 6, 'dive', 'party', 'dinner'].map(i => { const m = new Image(); m.onload = () => { postKey = ''; panels.forEach(p => draw(p, 0)); kick(); }; if (!window.SNAP) m.src = i > 0 ? 'img/m' + i + '.webp' : 'media/' + i + '.webp'; return m; });
+  /* The placeholder clips. Each one loads when it is first shown, and plays only with motion on. */
+  const CLIP = {}, clip = n => { if (still.matches || window.SNAP || +n < 7) return IMG[n - 1]; const v = CLIP[n] ||= (() => { const v = document.createElement('video'), f = ['dive', 'party', 'dinner'][n - 7]; v.muted = v.loop = v.playsInline = true; ['mp4', 'webm'].forEach(e => { const q = document.createElement('source'); q.src = 'media/' + f + '.' + e; q.type = 'video/' + e; v.append(q); }); return v; })(); if (v.paused) v.play().catch(() => {}); return v.readyState > 1 ? v : IMG[n - 1]; };
+  const hush = () => Object.values(CLIP).forEach(v => v.pause());
+  const cover = (x, im, a, b, w, h, k = 1) => { const iw = im.videoWidth || im.naturalWidth, ih = im.videoHeight || im.naturalHeight; if (!iw) { x.fillStyle = '#2f6f69'; x.fillRect(a, b, w, h); return; } const s = Math.max(w / iw, h / ih) * k, u = w / s, v = h / s; x.drawImage(im, (iw - u) / 2, (ih - v) / 2, u, v, a, b, w, h); };
   const tri = (x, a, b, r) => { x.beginPath(); x.moveTo(a - r * .6, b - r); x.lineTo(a + r, b); x.lineTo(a - r * .6, b + r); x.fill(); };
   let postKey = '';
   function drawPost(s) {
     const key = s.ph + s.look + s.col; if (key === postKey) return; postKey = key; const { x, t } = pt, reel = s.look === 'reel';
-    x.fillStyle = '#fff'; x.fillRect(0, 0, 400, 520); cover(x, IMG[(+s.ph || 1) - 1], reel ? 0 : 0, reel ? 0 : 62, 400, reel ? 520 : 380);
-    x.font = '600 22px Geist,sans-serif';
-    if (reel) { x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.arc(200, 260, 56, 0, 7); x.fill(); x.fillStyle = '#fff'; tri(x, 206, 260, 24); x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(24, 490, 352, 6); x.fillStyle = '#fff'; x.fillRect(24, 490, 130, 6); }
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 400, 520); cover(x, clip(+s.ph || 7), reel ? 0 : 0, reel ? 0 : 62, 400, reel ? 520 : 380);
+    x.font = '600 22px Sora,sans-serif';
+    if (reel) { if (+s.ph < 7) { x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.arc(200, 260, 56, 0, 7); x.fill(); x.fillStyle = '#fff'; tri(x, 206, 260, 24); } x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(24, 490, 352, 6); x.fillStyle = '#fff'; x.fillRect(24, 490, 130, 6); }
     else { x.fillStyle = COLS[+s.col || 0]; x.beginPath(); x.arc(36, 31, 17, 0, 7); x.fill(); x.fillStyle = '#161a1a'; x.fillText('My place', 64, 38); x.beginPath(); const h = (a, b, r) => { x.moveTo(a, b + r); x.bezierCurveTo(a - 2.2 * r, b - r * .6, a - r, b - 1.9 * r, a, b - r * .7); x.bezierCurveTo(a + r, b - 1.9 * r, a + 2.2 * r, b - r * .6, a, b + r); }; h(38, 482, 14); x.fill(); x.fillStyle = '#c4cac9'; x.fillRect(74, 472, 210, 12); }
     t.needsUpdate = true;
   }
@@ -110,9 +114,9 @@ window.makeWorld = () => {
     return Object.assign(k, { n, g }); });
   function draw(p, t) {
     if (p.n === 'Pin') return; const { x, n } = p, m = place.visible && museum.visible;
-    x.fillStyle = '#111716'; x.fillRect(0, 0, 300, 400); x.fillStyle = '#f0f5f4'; x.font = '600 24px Geist,sans-serif';
-    if (n === 'Feed') { x.save(); x.beginPath(); x.rect(0, 58, 300, 342); x.clip(); const o = (t * 26) % 98; for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) cover(x, IMG[(r * 2 + c + Math.floor(t * 26 / 98) * 2) % 6], 6 + c * 98, 60 + r * 98 - o, 92, 92); x.restore(); x.fillText('Feed', 16, 38); }
-    if (n === 'Reel') { cover(x, IMG[m ? 5 : 3], 0, 0, 300, 400, 1 + (t % 7) * .05); x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(0, 330, 300, 70); x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(16, 380, 268, 5); x.fillStyle = '#fff'; x.fillRect(16, 380, 268 * ((t % 7) / 7), 5); if (!t) { x.beginPath(); x.arc(150, 200, 40, 0, 7); x.fill(); x.fillStyle = '#111716'; tri(x, 155, 200, 18); } x.fillStyle = '#fff'; x.fillText('Reel', 16, 362); }
+    x.fillStyle = '#111716'; x.fillRect(0, 0, 300, 400); x.fillStyle = '#f0f5f4'; x.font = '600 24px Sora,sans-serif';
+    if (n === 'Feed') { x.save(); x.beginPath(); x.rect(0, 58, 300, 342); x.clip(); const o = (t * 26) % 98; for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) cover(x, IMG[(r * 2 + c + Math.floor(t * 26 / 98) * 2) % 9], 6 + c * 98, 60 + r * 98 - o, 92, 92); x.restore(); x.fillText('Feed', 16, 38); }
+    if (n === 'Reel') { cover(x, t ? clip(m ? 8 : +st.ph > 6 ? +st.ph : 7) : IMG[m ? 7 : 6], 0, 0, 300, 400); x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(0, 330, 300, 70); x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(16, 380, 268, 5); x.fillStyle = '#fff'; x.fillRect(16, 380, 268 * ((t % 7) / 7), 5); if (!t) { x.beginPath(); x.arc(150, 200, 40, 0, 7); x.fill(); x.fillStyle = '#111716'; tri(x, 155, 200, 18); } x.fillStyle = '#fff'; x.fillText('Reel', 16, 362); }
     if (n === 'Routine') { x.fillText('Routine', 16, 38); ['Warm up', 'Stretching', 'Cool down'].forEach((q, i) => { const y = 64 + i * 108, k = Math.max(0, Math.min(1, (t % 6) / 2 - i)); x.fillStyle = '#222b2a'; x.fillRect(14, y, 272, 94); x.fillStyle = '#f0f5f4'; x.fillText(q, 30, y + 40); x.fillStyle = '#3a4645'; x.fillRect(30, y + 62, 240, 8); x.fillStyle = '#22d4c8'; x.fillRect(30, y + 62, 240 * k, 8); }); }
     if (n === 'Media') { const i = Math.floor(t / 1.6) % 6; cover(x, IMG[i], 0, 0, 300, 330); for (let c = 0; c < 6; c++) { x.fillStyle = c === i ? '#22d4c8' : '#3a4645'; x.beginPath(); x.arc(80 + c * 28, 366, 7, 0, 7); x.fill(); } }
     if (n === 'About') { cover(x, IMG[m ? 5 : 0], 0, 0, 300, 150); x.fillText('About', 16, 192); x.fillStyle = '#4b5857'; [260, 240, 262, 180].forEach((w, i) => x.fillRect(16, 216 + i * 26, w * (t ? Math.min(1, Math.max(0, (t % 5) * 1.4 - i * .5)) : 1), 10)); x.fillStyle = '#22d4c8'; x.fillRect(16, 338, 268, 42); }
@@ -125,8 +129,7 @@ window.makeWorld = () => {
 
   /* Camera: an orbit that eases to the target of each mode. */
   const VIEW = { city: [V(0, .6, 0), 21, .92, .7], pin: [V(P.x, -.2, P.z), 9, .95, .5], post: [V(P.x, .6, P.z), 10, 1.12, .4], place: [V(0, .3, 0), 19, 1.12, .25], unity: [V(0, .6, 0), 17, 1.1, .35] };
-  const o = { t: V(0, 1, 0), r: 30, phi: .7, th: 1.2 }, u = { th: 0, phi: 0 };
-  let host = null, mode = '', st = {}, act = null, raf = 0, last = 0, clock = 0, dirty = 2, playT = 0, area = null;
+  let vt = 0; const o = { t: V(0, 1, 0), r: 30, phi: .7, th: 1.2 }, u = { th: 0, phi: 0 };
   const skies = {}, sky = n => skies[n] ||= (() => { const k = canvasTex(4, 256), g = k.x.createLinearGradient(0, 0, 0, 256); (n ? ['#08111f', '#152a42', '#3b4a63', '#6f5f6c'] : ['#7fb4d3', '#b5d5df', '#efe3cf', '#f6dcc0']).forEach((c, i) => g.addColorStop(i / 3 * .85, c)); k.x.fillStyle = g; k.x.fillRect(0, 0, 4, 256); return k.t; })();
   const dark = () => { const a = document.documentElement.dataset.theme; return a ? a === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
   function light() {
@@ -149,7 +152,7 @@ window.makeWorld = () => {
     if (city.visible) {
       cars.forEach(c => { const p = ((c.t + clock * c.v * c.d) % 20 + 20) % 20 - 10; c.ax ? c.o.position.set(c.lane, .02, p) : c.o.position.set(p, .02, c.lane); });
       rings.forEach((r, i) => { const f = calm ? .5 : (clock * .55 + i * .5) % 1; r.scale.setScalar(.6 + f * 2.2); r.material.opacity = (1 - f) * .9; });
-      const up = mode === 'post' && st.look !== 'icon'; post.scale.setScalar(post.scale.x + ((up ? 1 : .001) - post.scale.x) * (calm ? 1 : 1 - Math.exp(-dt * 7))); post.visible = post.scale.x > .01; post.rotation.y = o.th; post.position.y = 2.35 + (calm ? 0 : Math.sin(clock * 1.6) * .05); pin.position.y = calm ? 0 : Math.abs(Math.sin(clock * 1.8)) * (mode === 'pin' ? .12 : 0);
+      const up = mode === 'post' && st.look !== 'icon'; post.scale.setScalar(post.scale.x + ((up ? 1 : .001) - post.scale.x) * (calm ? 1 : 1 - Math.exp(-dt * 7))); post.visible = post.scale.x > .01; post.rotation.y = o.th; post.position.y = 2.35 + (calm ? 0 : Math.sin(clock * 1.6) * .05); if (up && post.visible && +st.ph > 6 && !calm && clock - vt > .07) { vt = clock; postKey = ''; drawPost(st); } pin.position.y = calm ? 0 : Math.abs(Math.sin(clock * 1.8)) * (mode === 'pin' ? .12 : 0);
     } else {
       const i = mode === 'unity' ? playing() : -1; acc += dt; panels[5].g.pin.position.y = calm ? 0 : Math.abs(Math.sin(clock * 2)) * .18;
       panels.forEach((p, j) => p.g.visible = !st['x' + p.n] && !(window.SNAP && SNAP.clean)); build.forEach((b, j) => b.visible = !st['x' + (j ? 'Building' : 'Trees')]);
@@ -176,13 +179,13 @@ window.makeWorld = () => {
     show(h, m, s, a) {
       act = a; const fresh = host !== h, was = mode, wasPlace = place.visible; st = s;
       if (!s.play) playT = 0; if (fresh) { host = h; ro.disconnect(); h.append(el); ro.observe(h); }
-      mode = m; city.visible = !['place', 'unity'].includes(m); place.visible = !city.visible; museum.visible = s.place === 'museum'; park.visible = !museum.visible;
+      mode = m; hush(); city.visible = !['place', 'unity'].includes(m); place.visible = !city.visible; museum.visible = s.place === 'museum'; park.visible = !museum.visible;
       pinMat.color = C(COLS[+s.col || 0]); rings.forEach(r => r.material.color = C(COLS[+s.col || 0])); drawPost(s);
       if (was !== m) { u.th = u.phi = 0; }
       if (wasPlace !== place.visible || !was) { const [t, r, p, th] = goal(); o.t.copy(t); o.r = r * (still.matches ? 1 : 1.6); o.phi = p; o.th = th; }
       light(); size(); kick();
     },
-    hide(h) { if (host === h) { host = null; el.remove(); ro.disconnect(); mode = ''; } },
+    hide(h) { if (host === h) { host = null; el.remove(); ro.disconnect(); hush(); mode = ''; } },
     snap(m, s, t, r, phi, th) { VIEW[m] = [V(...t), r, phi, th]; mode = ''; this.show(host, m, s, null); const g = goal(); o.t.copy(g[0]); o.r = g[1]; o.phi = g[2]; o.th = g[3]; }
   };
 };

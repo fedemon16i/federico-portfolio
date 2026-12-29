@@ -51,7 +51,7 @@ const Engine = (() => {
 
     function render(back) {
       clearTimeout(timer);
-      const d = def(), html = d.v(s);
+      const d = def(), html = d.v(s); dev.querySelector('.chrome b').textContent = d.url || app.url || app.name;
       if (cur && cur.dataset.s === s.screen) {
         const f = document.createElement('div'); f.append(parse(html));
         const x = [...cur.childNodes], y = [...f.childNodes];
@@ -68,6 +68,7 @@ const Engine = (() => {
         if (live && window.WORLD) WORLD.show(bg, d.bg, s, act => step(act));
       } else { bg.className = 'bg'; if (live && window.WORLD) WORLD.hide(bg); }
       if (still.matches || !live) cur.querySelectorAll('svg').forEach(v => { if (v.querySelector('animateMotion')) { v.pauseAnimations(); v.setCurrentTime(9); } });
+      cur.querySelectorAll('video').forEach(v => { v.muted = true; if (live && !still.matches) v.play().catch(() => {}); });
       fit();
       if (live && live !== 'watch' && d.auto) timer = setTimeout(() => step(d.auto[1]), d.auto[0]);
       onChange && onChange(s, d);
@@ -120,7 +121,7 @@ const Engine = (() => {
     }
     function to(n, auto) {
       clear(); const back = n < i; i = Math.max(0, Math.min(show.length - 1, n));
-      m.set(list[i], back); cur.className = 'cur ' + (m.dev.dataset.dev === 'web' ? '' : 'touch') + (cur.dataset.on ? ' on' : '');
+      m.set(list[i], back); cur.className = 'cur ' + (m.dev.dataset.dev === 'web' && innerWidth > 760 ? '' : 'touch') + (cur.dataset.on ? ' on' : '');
       onStep && onStep(i, show[i], playing);
       if (auto) run();
     }
@@ -151,6 +152,8 @@ const Sound = (() => {
 
 /* Small builders shared by every app. */
 const I = n => window.ico(n);
+/* A silent clip made for this page. Without motion, the poster stays. */
+const VID = (n, c = '') => `<video class="vid ${c}" muted loop playsinline preload="none" poster="media/${n}.webp" aria-hidden="true"><source src="media/${n}.mp4" type="video/mp4"><source src="media/${n}.webm" type="video/webm"></video>`;
 const U = {
   btn: (t, a, c = '') => `<button type="button" class="b ${c}" data-a="${a}">${t}</button>`,
   row: ({ i, t, s = '', r = '', a, c = '' }) => `<${a ? 'button type="button"' : 'div'} class="row ${c}" ${a ? `data-a="${a}"` : ''}>${i ? `<i class="ic">${i.length < 3 ? i : I(i)}</i>` : ''}<span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${r ? `<em>${r}</em>` : ''}${a ? I('caret-right') : ''}</${a ? 'button' : 'div'}>`,
