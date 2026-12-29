@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federico Monroy, Senior Product Designer</title>
+<meta name="author" content="Federico Monroy">
+<style>
+/* Inter, in the fonts folder (SIL Open Font License). */
+@font-face{font-family:"CV Inter";font-weight:400;src:url(fonts/Inter-Regular.woff2) format("woff2")}
+@font-face{font-family:"CV Inter";font-weight:500;src:url(fonts/Inter-Medium.woff2) format("woff2")}
+@font-face{font-family:"CV Inter";font-weight:600;src:url(fonts/Inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"CV Inter Display";font-weight:500;src:url(fonts/InterDisplay-Medium.woff2) format("woff2")}
+@font-face{font-family:"CV Inter Display";font-weight:600;src:url(fonts/InterDisplay-SemiBold.woff2) format("woff2")}
+/* 12 columns, 4 mm gutter, 12 mm margin. Everything starts on column 1, 4, 7 or 10.
+   Five colours only. Green appears only next to a confirmed fact. */
+@page{size:A4;margin:0}
+:root{--bg:#F4F2ED;--ink:#171A1C;--pet:#17313F;--line:#A6A7A2;--ok:#257F6A;--hair:.75px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--bg)}
+body{width:210mm;margin:0 auto;background:var(--bg);color:var(--ink);font:400 8.5pt/12pt "CV Inter",Inter,"Helvetica Neue",Arial,sans-serif}
+.sheet{position:relative;width:210mm;height:297mm;padding:11mm 12mm 0;overflow:hidden;break-after:page}
+.sheet:last-child{break-after:auto}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:4mm}
+.a{grid-column:1/4}.b{grid-column:4/7}.c{grid-column:7/13}.c1{grid-column:7/10}.c2{grid-column:10/13}.bc{grid-column:4/13}
+h1,h2,h3,h4,b{font-weight:600}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+.cap{font-size:7.6pt;line-height:11pt;color:var(--pet)}
+svg{display:block;overflow:visible}
+svg path,svg rect,svg circle{fill:none;stroke:var(--pet);stroke-width:.75px;vector-effect:non-scaling-stroke}
+svg .q{stroke:var(--line)}svg .n{fill:var(--bg)}svg .f{fill:var(--pet)}svg .d{stroke-dasharray:2.4 1.8}
+.ticks{width:186mm;height:2mm}
+
+h1{font:600 60pt/1 "CV Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;word-spacing:.06em;margin:5mm 0 5.5mm -1.1mm;white-space:nowrap}
+.id{padding-bottom:6mm}
+.id dt{font-size:7.6pt;line-height:11pt;color:var(--pet)}
+.id dd{font-weight:500}
+.id .c dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4mm}
+
+.sec{border-top:var(--hair) solid var(--pet);padding-top:2.4mm}
+.sec h2{align-self:start;font-size:8.5pt;line-height:12pt;display:flex;gap:2.4mm}
+.sec h2 span{color:var(--pet);font-weight:400}
+.lead{font:500 13pt/17.4pt "CV Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;text-wrap:pretty}
+.rail{margin-top:4mm}
+.rail svg{grid-column:1/-1;width:138.5mm;height:2.4mm;margin-bottom:1.6mm}
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4mm}
+.rail b{display:block}
+
+.job{border-top:var(--hair) solid var(--line);padding:2.4mm 0 3.4mm}
+.job.open{border-top-color:var(--pet)}
+.job.sub{border:0;padding-top:0}
+.job.sub>*{border-top:var(--hair) solid var(--line);padding-top:2.4mm}
+.job.sub>.a{border-color:transparent}
+.job.top{padding-bottom:2mm}
+.job h3,.job h4{font-size:8.5pt;line-height:12pt}
+.job li{padding-left:4mm;text-wrap:pretty}
+.job li+li{margin-top:.5mm}
+.job li::before{content:"";display:inline-block;vertical-align:.31em;width:2.2mm;margin:0 1.8mm 0 -4mm;border-top:var(--hair) solid var(--pet)}
+
+.case{border-top:var(--hair) solid var(--line);padding:3mm 0 3.2mm;height:40mm;grid-template-rows:1fr auto}
+.case.first{border-top-color:var(--pet)}
+.case .a,.case .b{grid-row:1/3}
+.case .a{display:flex;flex-direction:column}
+.case h3{font:600 13pt/16pt "CV Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em}
+.case .a .cap+.cap{margin-top:auto}
+.case .b svg{width:43.5mm;height:24mm;margin-top:.6mm}
+.case .b .cap{margin-top:2mm}
+.case p{text-wrap:pretty}
+.st{grid-column:7/13;grid-row:2;display:flex;gap:2mm;align-items:baseline}
+.st i{flex:none;width:2mm;height:2mm;border:var(--hair) solid var(--pet)}
+.st.ok i{background:var(--ok);border-color:var(--ok)}
+
+.sk{padding-bottom:6mm}
+.sk h3{font-size:8.5pt;line-height:12pt;margin-bottom:.4mm}
+.sk p{text-wrap:pretty}
+.sk p+h3{margin-top:2.2mm}
+.foot{position:absolute;left:12mm;right:12mm;bottom:8mm}
+@media screen{.sheet + .sheet{border-top:var(--hair) solid var(--line)}}
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <svg class="ticks" viewBox="0 0 186 2" aria-hidden="true"><path d="M0 .1H186M.1 0V2M15.83 0V2M31.67 0V2M47.5 0V2M63.33 0V2M79.17 0V2M95 0V2M110.83 0V2M126.67 0V2M142.5 0V2M158.33 0V2M174.17 0V2M185.9 0V2"/></svg>
+  <header>
+    <h1>Federico Monroy</h1>
+    <div class="g id">
+      <dl class="a"><dt>Role</dt><dd>Senior Product Designer</dd><dd>AI product design, behavioral analytics, design systems</dd></dl>
+      <dl class="b"><dt>Location</dt><dd>Córdoba, Argentina</dd><dd>Remote</dd></dl>
+      <div class="c"><dl>
+        <div><dt>Contact</dt><dd>fedemon16i@gmail.com</dd><dd>github.com/fedemon16i</dd></div>
+        <div><dt>Portfolio</dt><dd><a href="https://fedemon16i.github.io/federico-portfolio/">fedemon16i.github.io/<wbr>federico-portfolio</a></dd></div>
+        <div style="grid-column:1/3"><dt hidden>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/federico-monroy-1b6b2ba0/">linkedin.com/in/federico-monroy-1b6b2ba0</a></dd></div>
+      </dl></div>
+    </div>
+  </header>
+
+  <section class="sec g" style="padding-bottom:6mm">
+    <h2 class="a"><span>1</span>Profile</h2>
+    <div class="bc">
+      <p class="lead">Six years designing products for fintech, enterprise, retail and government. I work in code with engineering, and I direct AI agents in multi-step design work.</p>
+      <div class="rail">
+        <svg viewBox="0 0 138.5 2.4" aria-hidden="true"><path d="M0 1.2H138.5"/><rect class="n" x=".1" y=".2" width="2" height="2"/><rect class="n" x="47.5" y=".2" width="2" height="2"/><rect class="f" x="95" y=".2" width="2" height="2"/></svg>
+        <p><b>Find where people stop</b>Funnels, session replay</p>
+        <p><b>Design the change</b>In Figma and in code</p>
+        <p><b>Measure again</b>The same event, again</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec g" style="padding-bottom:2.2mm">
+      <h2 class="a"><span>2</span>Experience</h2>
+      <p class="b cap">Company, role</p>
+      <p class="c cap">Work</p>
+    </div>
+
+    <article class="job g open">
+      <p class="a">Oct 2026 – Dec 2026<br><span class="cap">Remote</span></p>
+      <div class="b"><h3>Darwoft</h3><p>Senior Product Designer</p><p class="cap">Fintech company, name withheld</p></div>
+      <ul class="c">
+        <li><b>Conversational AI / Second Brain, enterprise solution.</b> Led the UX audit of an internal assistant for employees.</li>
+        <li>Designed the integration model for internal tools: a WhatsApp chat and the company’s own app.</li>
+        <li>Worked on the tool for customer support cases, and planned credit products for a digital bank.</li>
+        <li>Proposed a step-by-step path to unify the design systems. Prototyped in code with Claude Code, Cursor and Codex.</li>
+      </ul>
+    </article>
+
+    <article class="job g top">
+      <p class="a">Sep 2023 – Oct 2026</p>
+      <div class="b"><h3>Globant</h3></div>
+      <p class="c">Sr. UX / Product Strategist. Hybrid.</p>
+    </article>
+    <article class="job g sub">
+      <p class="a">Oct 2024 – Oct 2026</p>
+      <div class="b"><h4>EY</h4><p>EY Fabric, internal software marketplace</p></div>
+      <ul class="c">
+        <li>Instrumented the shared catalog in Pendo, and linked usage to product priorities. Set up Qualtrics surveys.</li>
+        <li>Redesigned the step where teams left the request form, and measured again.</li>
+        <li><b>EY Fabric Next.</b> Contributed to a version with agents: people ask in a chat, and see the result being built. It ended before release.</li>
+        <li><b>Tax platform.</b> Owned the design system and the requirements of a new AI-powered platform.</li>
+      </ul>
+    </article>
+    <article class="job g sub">
+      <p class="a">Sep 2023 – Sep 2024</p>
+      <div class="b"><h4>Blockchains Inc.</h4><p>3D immersive map</p></div>
+      <ul class="c">
+        <li>Prototyped the step from a 2D map to a 3D world in Figma, Spline and Unity. The client led the tests.</li>
+        <li>Designed how people place a point and publish media.</li>
+      </ul>
+    </article>
+
+    <article class="job g">
+      <p class="a">Sep 2021 – Jul 2025<br><span class="cap">Remote, external consultant</span></p>
+      <div class="b"><h3>Applaudo Studios</h3><p>Lead Product Designer, Ant&nbsp;Design</p></div>
+      <ul class="c">
+        <li><b>DollarCity.</b> Back office for store monitoring and claims.</li>
+        <li><b>Chek.</b> Led the design team on the digital credit card.</li>
+        <li><b>Customs, El Salvador.</b> Led the design, from form to scan.</li>
+        <li><b>Forecast.</b> Workforce modules on an existing design system.</li>
+      </ul>
+    </article>
+
+    <article class="job g">
+      <p class="a">Mar 2021 – Oct 2022<br><span class="cap">Remote</span></p>
+      <div class="b"><h3>Taxsynapse</h3><p>Product Designer</p></div>
+      <ul class="c">
+        <li>Led the design of government SaaS for Buenos Aires, Jujuy and Misiones, with a design system and usability tests.</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer class="foot g cap"><span class="a">Federico Monroy</span><span class="b">December 2026</span><span class="c1">Curriculum vitae</span><span class="c2">1 / 2</span></footer>
+</section>
+
+<section class="sheet">
+  <svg class="ticks" viewBox="0 0 186 2" aria-hidden="true"><path d="M0 .1H186M.1 0V2M15.83 0V2M31.67 0V2M47.5 0V2M63.33 0V2M79.17 0V2M95 0V2M110.83 0V2M126.67 0V2M142.5 0V2M158.33 0V2M174.17 0V2M185.9 0V2"/></svg>
+
+  <section>
+    <div class="sec g" style="border:0;padding:3mm 0 2.4mm">
+      <h2 class="a"><span>3</span>Selected cases</h2>
+      <p class="b cap">The change</p><p class="c1 cap">Problem</p><p class="c2 cap">Decision</p>
+    </div>
+
+    <article class="case g first">
+      <div class="a"><h3>EY Fabric</h3><p class="cap">Software marketplace<br>Globant, for EY</p><p class="cap">Pendo, Figma, Qualtrics</p></div>
+      <div class="b">
+        <!-- A checklist, then the form that people used to leave -->
+        <svg viewBox="0 0 43.5 24" aria-hidden="true">
+          <path d="M14 12H20M38 12H43.4"/>
+          <rect class="n" x=".1" y="2" width="14" height="20"/>
+          <path d="M2.6 6.4l1 1 1.7-2.1M2.6 11.9l1 1 1.7-2.1M2.6 17.4l1 1 1.7-2.1M7 6.6H11.6M7 12.1H11.6M7 17.6H11.6"/>
+          <rect class="n" x="20" y="2" width="18" height="20"/>
+          <path class="q" d="M22.500 5H35.500V8.200H22.500ZM22.500 10.400H35.500V13.600H22.500ZM22.500 15.800H35.500V19H22.500Z"/>
+          <rect class="f" x="41.900" y="11.200" width="1.600" height="1.600"/>
+        </svg>
+        <p class="cap">A checklist, then the form</p>
+      </div>
+      <p class="c1">Teams filled in long manual forms. Nobody could see where they gave up.</p>
+      <p class="c2">Pendo showed the step, and the replays confirmed it. I put a short checklist before the form.</p>
+      <p class="st ok cap"><i></i>About 45 percentage points lower exit rate at Configure.</p>
+    </article>
+
+    <article class="case g">
+      <div class="a"><h3>Chek</h3><p class="cap">Digital credit card<br>Applaudo Studios, Banco Ripley</p><p class="cap">Figma, Maze, Pendo</p></div>
+      <div class="b">
+        <!-- The identity check stays inside the phone -->
+        <svg viewBox="0 0 43.5 24" aria-hidden="true">
+          <rect class="q d" x="30" y="4.500" width="13.400" height="15"/><path class="q d" d="M30 8H43.400M13 12H30"/>
+          <rect class="n" x=".1" y=".1" width="12.900" height="23.800" rx="1.800"/>
+          <path d="M4.800 2H8.200"/>
+          <rect class="n" x="2.600" y="5" width="7.900" height="5.200"/><circle cx="4.900" cy="7.200" r=".9"/><path d="M7 6.800H9.200M7 8.400H9.200"/>
+          <path d="M6.550 10.200V14.200"/>
+          <rect class="n" x="2.600" y="14.200" width="7.900" height="5"/><path class="f" d="M2.600 15.600H10.500V16.400H2.600Z"/>
+        </svg>
+        <p class="cap">The check stays inside the app</p>
+      </div>
+      <p class="c1">People left at the identity check, because it sent them to another website.</p>
+      <p class="c2">The same check, inside the app. We defined eleven events before the launch.</p>
+      <p class="st cap"><i></i>Onboarding about 20% better. My own approximate figure.</p>
+    </article>
+
+    <article class="case g">
+      <div class="a"><h3>DollarCity</h3><p class="cap">Store investigations<br>Applaudo Studios</p><p class="cap">Figma, Figma Make, Useberry</p></div>
+      <div class="b">
+        <!-- Three windows become one -->
+        <svg viewBox="0 0 43.5 24" aria-hidden="true">
+          <path class="q" d="M.1 1H9.500V7H.1ZM.1 9H9.500V15H.1ZM.1 17H9.500V23H.1Z"/>
+          <path d="M9.500 4H12.500V12M9.500 12H16M9.500 20H12.500V12"/>
+          <rect class="n" x="16" y="1" width="27.400" height="22"/>
+          <path d="M16 4H43.400M34 4V23M16 18H34"/>
+          <path d="M23.400 8.600V13.400L27.400 11Z"/>
+          <path class="q" d="M36 7H41.400M36 9.500H41.400M36 12H39.600M18 20.500H32"/>
+          <rect class="f" x="24" y="19.700" width="1.600" height="1.600"/>
+        </svg>
+        <p class="cap">Video, sale and status together</p>
+      </div>
+      <p class="c1">For one case, agents jumped between tabs and set the filters again in every session.</p>
+      <p class="c2">One case, one screen. Video, sale and status are in the same place.</p>
+      <p class="st ok cap"><i></i>Four user roles, one tool.</p>
+    </article>
+
+    <article class="case g">
+      <div class="a"><h3>Customs, El Salvador</h3><p class="cap">Border procedures<br>Applaudo Studios</p><p class="cap">Figma, PrimeNG, Jira, Confluence</p></div>
+      <div class="b">
+        <!-- One form, one pass, one scan -->
+        <svg viewBox="0 0 43.5 24" aria-hidden="true">
+          <path d="M9 12H13M31 12H43.400"/>
+          <path class="n" d="M.1 4H6.600L9 6.400V20H.1Z"/><path class="q" d="M1.900 9H7.200M1.900 12H7.200M1.900 15H7.200"/>
+          <path class="n" d="M13 4H18.600A.900 .900 0 0 0 20.400 4H31V20H20.400A.900 .900 0 0 0 18.600 20H13Z"/>
+          <path class="d" d="M19.500 5.500V18.500"/><path class="q" d="M14.800 9H17.700M14.800 12H17.700M14.800 15H17.700"/>
+          <path d="M22.200 8.500H24.700V11H22.200ZM26.800 8.500H29.300V11H26.800ZM22.200 13H24.700V15.500H22.200Z"/><path class="f" d="M26.800 13H27.600V13.800H26.800ZM28.500 14.700H29.300V15.500H28.500ZM23.100 9.400H23.800V10.100H23.100ZM27.700 9.400H28.400V10.100H27.700ZM23.100 13.900H23.800V14.600H23.100Z"/>
+          <path d="M36.500 6.500V4H39M41 4H43.400V6.500M43.400 17.500V20H41M39 20H36.500V17.500"/>
+          <rect class="f" x="39.200" y="11.200" width="1.600" height="1.600"/>
+        </svg>
+        <p class="cap">One form, one pass, one scan</p>
+      </div>
+      <p class="c1">The paper was at the border and the status was in the office. It took a phone call to connect them.</p>
+      <p class="c2">The importer fills in one form. The system creates a pass, and the border scans it.</p>
+      <p class="st ok cap"><i></i>5 procedures, now digital.</p>
+    </article>
+  </section>
+
+  <section class="sec g sk">
+    <h2 class="a"><span>4</span>Skills</h2>
+    <div class="b"><h3>AI product design</h3><p>Conversational AI, agentic interfaces, multi-agent orchestration, prompt design. I keep my own agent roles and skills in GitHub.</p></div>
+    <div class="c1"><h3>Product design</h3><p>UX strategy, journey mapping, prototyping, usability testing, design systems and tokens, design leadership.</p></div>
+    <div class="c2"><h3>Behavioral analytics</h3><p>Event tracking, instrumentation, funnel analysis, session replay, segmentation, surveys.</p></div>
+  </section>
+
+  <section class="sec g sk">
+    <h2 class="a"><span>5</span>Tools</h2>
+    <div class="b"><h3>AI and code</h3><p>Claude Code, daily. Codex, Cursor, Figma Make, v0, Bolt, Replit, Factory.ai, MCP. Git, GitHub, HTML, CSS, JavaScript.</p></div>
+    <div class="c1"><h3>Design and 3D</h3><p>Figma, Miro, Ant Design, PrimeNG. Spline and Unity. Three.js, in my portfolio.</p></div>
+    <div class="c2"><h3>Data and research</h3><p>Pendo, Google Analytics, Qualtrics, Maze, Useberry, Microsoft Dynamics.</p></div>
+  </section>
+
+  <section class="sec g sk" style="padding-bottom:0">
+    <h2 class="a"><span>6</span>Education</h2>
+    <div class="b"><h3>Industrial Design</h3><p>Bachelor’s degree, National University of Córdoba, 2020.</p></div>
+    <div class="c1"><h3>Courses</h3><p>Interaction Design Foundation, HAZ! Product Design, Uxcel UX/UI, Design Labs Advanced UX.</p></div>
+    <div class="c2"><h3>Languages</h3><p>Spanish, native.<br>English, C2.</p></div>
+  </section>
+
+  <footer class="foot g cap"><span class="a">Federico Monroy</span><span class="b">December 2026</span><span class="c1">fedemon16i@gmail.com</span><span class="c2">2 / 2</span></footer>
+</section>
+</body>
+</html>
