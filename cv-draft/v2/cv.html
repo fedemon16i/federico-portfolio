@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federico Monroy, Senior Product Designer</title>
+<meta name="author" content="Federico Monroy">
+<style>
+/* Inter, in the fonts folder (SIL Open Font License). TrueType outlines, so the PDF embeds real fonts. */
+@font-face{font-family:"CV Inter";font-weight:400;src:url(fonts/Inter-Regular.woff2) format("woff2")}
+@font-face{font-family:"CV Inter";font-weight:500;src:url(fonts/Inter-Medium.woff2) format("woff2")}
+@font-face{font-family:"CV Inter";font-weight:600;src:url(fonts/Inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"CV Inter Display";font-weight:500;src:url(fonts/InterDisplay-Medium.woff2) format("woff2")}
+@font-face{font-family:"CV Inter Display";font-weight:600;src:url(fonts/InterDisplay-SemiBold.woff2) format("woff2")}
+/* One grid for both sheets: 12 columns, 4 mm gutter, 12 mm margin.
+   Every block sits on columns 1, 4, 7 or 10. */
+@page{size:A4;margin:0}
+:root{--bg:#F4F2ED;--ink:#171A1C;--pet:#17313F;--line:#A6A7A2;--ok:#257F6A;--hair:.75px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--bg)}
+body{width:210mm;margin:0 auto;background:var(--bg);color:var(--ink);font:400 8.5pt/12pt "CV Inter",Inter,"Helvetica Neue",Arial,sans-serif}
+.sheet{position:relative;width:210mm;height:297mm;padding:11mm 12mm 0;overflow:hidden;break-after:page}
+.sheet:last-child{break-after:auto}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:4mm}
+.a{grid-column:1/4}.b{grid-column:4/7}.c{grid-column:7/13}.c1{grid-column:7/10}.c2{grid-column:10/13}.bc{grid-column:4/13}
+h1,h2,h3,h4{font-weight:600}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+.cap{font-size:7.6pt;line-height:11pt;color:var(--pet)}
+.nw{white-space:nowrap}
+
+/* Header */
+.ticks{display:block;width:186mm;height:2mm}
+.ticks path,.draw path,.draw rect{fill:none;stroke:var(--ink);stroke-width:.75px;vector-effect:non-scaling-stroke}
+h1{font:600 67pt/1 "CV Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;word-spacing:.06em;margin:6mm 0 7mm -1.2mm;white-space:nowrap}
+.id{padding-bottom:8mm}
+.id dt{font-size:7.6pt;line-height:11pt;color:var(--pet)}
+.id dd{font-weight:500}
+.id .c dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4mm}
+
+/* Section head: number, name, one accent */
+.sec{border-top:var(--hair) solid var(--ink);padding-top:2.6mm}
+.sec h2{align-self:start;font-size:8.5pt;line-height:12pt;display:flex;align-items:center;gap:2mm}
+.sec h2 i{width:5mm;height:2mm;background:var(--k);border:var(--hair) solid var(--ink)}
+.lead{font:500 13.4pt/18pt "CV Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;text-wrap:pretty}
+.lead + p{margin-top:2.4mm}
+
+/* 02 Experience: a table on the grid */
+.job{border-top:var(--hair) solid var(--line);padding:2.8mm 0 4.6mm}
+.job.open{border-top-color:var(--ink)}
+.job.sub{border:0;padding-top:0}
+.job.sub>*{border-top:var(--hair) solid var(--line);padding-top:2.8mm}
+.job.sub>.a{border-color:transparent}
+.job.top{padding-bottom:2.4mm}
+.job h3,.job h4{font-size:8.5pt;line-height:12pt}
+.job li{padding-left:4mm;text-wrap:pretty}
+.job li+li{margin-top:.8mm}
+.job li::before{content:"";display:inline-block;vertical-align:.31em;width:2.2mm;margin:0 1.8mm 0 -4mm;border-top:var(--hair) solid var(--pet)}
+.job b{font-weight:600}
+
+/* 03 Cases */
+.case{border-top:var(--hair) solid var(--line);padding:2.6mm 0 0;height:43.5mm;grid-template-rows:auto 1fr auto}
+.case.first{border-top-color:var(--ink)}
+.case .a{grid-row:1/4}
+.case h3{display:flex;align-items:center;gap:2mm;font-size:11pt;line-height:14pt;letter-spacing:-.01em}
+.case h3 i{width:5mm;height:2mm;background:var(--k);border:var(--hair) solid var(--ink)}
+.case .a .cap{margin-top:1.2mm}
+.fig{grid-row:1/4}
+.num{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:2.6mm;font-size:8.5pt;line-height:10.6pt}
+.num em{grid-area:1/2;font-style:normal;margin-top:.1mm}
+.num strong{grid-area:1/1/3/2;font:600 58pt/42pt "CV Inter Display",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;margin:1mm -.03em 0 -.8mm}
+.num span{grid-area:2/2;align-self:end;font-weight:500}
+.draw{display:block;width:43.5mm;height:7mm;margin:2.6mm 0 1mm;overflow:visible}
+.draw .q{stroke:var(--line)}
+.draw .d{stroke-dasharray:2.4 1.8}
+.case p{text-wrap:pretty}
+.st{grid-column:7/13;grid-row:3;padding-bottom:3mm;display:flex;gap:2mm;align-items:center}
+.st i{flex:none;width:2.2mm;height:2.2mm;border:var(--hair) solid var(--ink)}
+.st.ok i{background:var(--ok);border-color:var(--ok)}
+
+/* 04, 05 */
+.sk{padding-bottom:7mm}
+.sk h3{font-size:8.5pt;line-height:12pt;margin-bottom:.6mm}
+.sk p+h3{margin-top:2.6mm}
+
+.foot{position:absolute;left:12mm;right:12mm;bottom:8mm}
+@media screen{.sheet + .sheet{border-top:var(--hair) solid var(--line)}}
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <svg class="ticks" viewBox="0 0 186 2" aria-hidden="true"><path d="M0 .1H186M0.10 0V2M15.83 0V2M31.67 0V2M47.50 0V2M63.33 0V2M79.17 0V2M95.00 0V2M110.83 0V2M126.67 0V2M142.50 0V2M158.33 0V2M174.17 0V2M185.90 0V2"/></svg>
+  <header>
+    <h1>Federico Monroy</h1>
+    <div class="g id">
+      <dl class="a"><dt>Role</dt><dd>Senior Product Designer</dd><dd>UX strategy, behavioral analytics, design systems</dd></dl>
+      <dl class="b"><dt>Location</dt><dd>Córdoba, Argentina</dd><dd>31.42° S, 64.19° W</dd><dd>Remote</dd></dl>
+      <div class="c"><dl>
+        <div><dt>Contact</dt><dd>fedemon16i@gmail.com</dd><dd><a href="https://github.com/fedemon16i">github.com/fedemon16i</a></dd></div>
+        <div><dt>Portfolio</dt><dd><a href="https://fedemon16i.github.io/federico-portfolio/">fedemon16i.github.io/<wbr>federico-portfolio</a></dd></div>
+        <div style="grid-column:1/3"><dt hidden>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/federico-monroy-1b6b2ba0/">linkedin.com/in/federico-monroy-1b6b2ba0</a></dd></div>
+      </dl></div>
+    </div>
+  </header>
+
+  <section class="sec g" style="--k:var(--pet);padding-bottom:8mm">
+    <h2 class="a"><i></i>01 Profile</h2>
+    <div class="bc">
+      <p class="lead">Six years shipping products in fintech, enterprise, retail and government. I find where people drop off, design the change, and measure again after the release.</p>
+      <p>I work in code with product and engineering. Open to remote and LATAM contractor roles.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec g" style="--k:#ffe600;padding-bottom:2.6mm">
+      <h2 class="a"><i></i>02 Experience</h2>
+      <p class="b cap">Company, role</p>
+      <p class="c cap">Work</p>
+    </div>
+
+    <article class="job g open">
+      <p class="a">Oct 2026 – Dec 31, 2026<br><span class="cap">Remote</span></p>
+      <div class="b"><h3>Darwoft</h3><p>Senior Product Designer</p><p class="cap">Fintech company, name withheld</p></div>
+      <ul class="c">
+        <li><b>Conversational AI / Second Brain, enterprise solution.</b> Led the UX audit of an internal assistant for employees.</li>
+        <li>Designed the integration model for internal tools: a WhatsApp chat and the company’s own app.</li>
+        <li>Worked on the tool for customer support cases, and planned credit products for a digital bank.</li>
+        <li>Drove the unification of the design systems in these tools.</li>
+      </ul>
+    </article>
+
+    <article class="job g top">
+      <p class="a">Sep 2023 – Oct 10, 2026</p>
+      <h3 class="b">Globant</h3>
+      <p class="c">Sr. UX / Product Strategist. Hybrid.</p>
+    </article>
+    <article class="job g sub">
+      <p class="a">Oct 2024 – Oct 2026</p>
+      <div class="b"><h4>EY</h4><p>EY Fabric, internal software marketplace</p></div>
+      <ul class="c">
+        <li>Only Pendo practitioner on the XDA team. Instrumented the shared catalog, and linked usage to product priorities.</li>
+        <li>Shipped changes from the findings, and measured again. The exit rate at Configure fell by about 45 percentage points.</li>
+        <li>Set up Qualtrics and Pendo during a platform migration.</li>
+        <li><b>Tax platform.</b> Owned the design system and the requirements of EY’s new AI-powered platform for Tax.</li>
+      </ul>
+    </article>
+    <article class="job g sub">
+      <p class="a">Sep 2023 – Sep 2024</p>
+      <div class="b"><h4>Blockchains Inc.</h4><p>3D immersive map</p></div>
+      <ul class="c">
+        <li>Prototyped the step from a 3D map to a 3D world, and adapted mobile screens to desktop. The client led the tests.</li>
+        <li>Designed how people place a point and publish media.</li>
+      </ul>
+    </article>
+
+    <article class="job g">
+      <p class="a">Sep 2021 – Jul 2025<br><span class="cap">Remote, external consultant</span></p>
+      <div class="b"><h3>Applaudo Studios</h3><p>Product Designer</p></div>
+      <ul class="c">
+        <li><b>DollarCity.</b> Back office for store monitoring and claims.</li>
+        <li><b>Chek.</b> Led the design team on the digital credit card.</li>
+        <li><b>Customs, El Salvador.</b> Led the design of 5 procedures.</li>
+        <li><b>Forecast.</b> Workforce modules on an existing design system.</li>
+      </ul>
+    </article>
+
+    <article class="job g">
+      <p class="a">Mar 2021 – Oct 2022<br><span class="cap">Remote</span></p>
+      <div class="b"><h3>Taxsynapse</h3><p>Product Designer</p></div>
+      <ul class="c">
+        <li>Led the design of government SaaS for Buenos Aires, Jujuy and Misiones, with a design system and usability tests.</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer class="foot g cap"><span class="a">Federico Monroy</span><span class="b">December 2026</span><span class="c1">Curriculum vitae</span><span class="c2">1 / 2</span></footer>
+</section>
+
+<section class="sheet">
+  <svg class="ticks" viewBox="0 0 186 2" aria-hidden="true"><path d="M0 .1H186M0.10 0V2M15.83 0V2M31.67 0V2M47.50 0V2M63.33 0V2M79.17 0V2M95.00 0V2M110.83 0V2M126.67 0V2M142.50 0V2M158.33 0V2M174.17 0V2M185.90 0V2"/></svg>
+
+  <section>
+    <div class="sec g" style="--k:var(--pet);border:0;padding:3mm 0 2.6mm">
+      <h2 class="a"><i></i>03 Selected cases</h2>
+      <p class="b cap">Figure</p><p class="c1 cap">Problem</p><p class="c2 cap">Decision</p>
+    </div>
+
+    <article class="case g first" style="--k:#ffe600">
+      <div class="a"><h3><i></i>EY Fabric</h3><p class="cap">3.1 Software marketplace<br>Globant, for EY</p></div>
+      <div class="fig b">
+        <div class="num"><em>About</em><strong>45</strong><span>points lower<br>exit rate</span></div>
+        <svg class="draw" viewBox="0 0 43.5 7" aria-hidden="true"><path class="q" d="M0.000 4V7M2.175 5V7M4.350 5V7M6.525 5V7M8.700 5V7M10.875 4V7M13.050 5V7M15.225 5V7M17.400 5V7M19.575 5V7M21.750 4V7M23.925 5V7M26.100 5V7M28.275 5V7M30.450 5V7M32.625 4V7M34.800 5V7M36.975 5V7M39.150 5V7M41.325 5V7M43.500 4V7"/><path d="M0 7H43.5M0 0V3M19.575 0V7M0 1.5H19.575"/></svg>
+        <p class="cap">Percentage points, at the Configure step</p>
+      </div>
+      <p class="c1">Teams filled in manual forms, more than 200 by my own count. Nobody could see where they gave up.</p>
+      <p class="c2">Pendo showed the step, and the replays confirmed it. I put a short checklist before the form.</p>
+      <p class="st ok cap"><i></i>Confirmed. Measured in Pendo after the release.</p>
+    </article>
+
+    <article class="case g" style="--k:#9b6cff">
+      <div class="a"><h3><i></i>Chek</h3><p class="cap">3.2 Digital credit card<br>Applaudo Studios, Banco Ripley</p></div>
+      <div class="fig b">
+        <div class="num"><em>About</em><strong>20</strong><span>% better<br>onboarding</span></div>
+        <svg class="draw" viewBox="0 0 43.5 7" aria-hidden="true"><path class="q" d="M0.000 4V7M2.175 5V7M4.350 5V7M6.525 5V7M8.700 5V7M10.875 4V7M13.050 5V7M15.225 5V7M17.400 5V7M19.575 5V7M21.750 4V7M23.925 5V7M26.100 5V7M28.275 5V7M30.450 5V7M32.625 4V7M34.800 5V7M36.975 5V7M39.150 5V7M41.325 5V7M43.500 4V7"/><path d="M0 7H43.5M0 0V3M8.7 0V7"/><path class="d" d="M0 1.5H8.7"/></svg>
+        <p class="cap">Credit card onboarding</p>
+      </div>
+      <p class="c1">People left at the identity check, because it sent them to another website.</p>
+      <p class="c2">The same check, inside the app. We defined the Pendo events before the launch.</p>
+      <p class="st cap"><i></i>My own approximate figure.</p>
+    </article>
+
+    <article class="case g" style="--k:#00a650">
+      <div class="a"><h3><i></i>DollarCity</h3><p class="cap">3.3 Store investigations<br>Applaudo Studios</p></div>
+      <div class="fig b">
+        <div class="num"><strong>4</strong><span>agent tasks,<br>one back office</span></div>
+        <svg class="draw" viewBox="0 0 43.5 7" aria-hidden="true"><path d="M.1 1H43.4V7H.1ZM10.875 1V7M21.75 1V7M32.625 1V7"/></svg>
+        <p class="cap">Monitor, pick up, investigate, claim</p>
+      </div>
+      <p class="c1">For one case, agents jumped between tabs and set the filters again in every session.</p>
+      <p class="c2">One case, one screen. Video, sale and status are in the same place.</p>
+      <p class="st ok cap"><i></i>Scope confirmed. Time saved: to be confirmed.</p>
+    </article>
+
+    <article class="case g" style="--k:#e05c4a">
+      <div class="a"><h3><i></i>Customs</h3><p class="cap">3.4 Border procedures<br>Applaudo Studios, El Salvador</p></div>
+      <div class="fig b">
+        <div class="num"><strong>5</strong><span>procedures,<br>now digital</span></div>
+        <svg class="draw" viewBox="0 0 43.5 7" aria-hidden="true"><path d="M0.05 0H4.90L6.85 2V7H0.05ZM1.40 4.6H5.50M9.20 0H14.05L16.00 2V7H9.20ZM10.55 4.6H14.65M18.35 0H23.20L25.15 2V7H18.35ZM19.70 4.6H23.80M27.50 0H32.35L34.30 2V7H27.50ZM28.85 4.6H32.95M36.65 0H41.50L43.45 2V7H36.65ZM38.00 4.6H42.10"/></svg>
+        <p class="cap">From the form to the scan</p>
+      </div>
+      <p class="c1">The paper was at the border and the status was in the office. It took a phone call to connect them.</p>
+      <p class="c2">The importer fills in one form. The system creates a pass, and the border scans it.</p>
+      <p class="st ok cap"><i></i>Count confirmed. Time saved: to be confirmed.</p>
+    </article>
+  </section>
+
+  <section class="sec g sk" style="--k:#22d4c8">
+    <h2 class="a"><i></i>04 Skills</h2>
+    <div class="b"><h3>Product design</h3><p>UX strategy, journey mapping, prototyping, usability testing, Figma, design systems and tokens, design leadership.</p></div>
+    <div class="c1"><h3>Behavioral analytics</h3><p>Pendo instrumentation, Qualtrics, funnel analysis.</p><h3>3D and spatial</h3><p>Spline, Unity, Three.js.</p></div>
+    <div class="c2"><h3>Code and AI tools</h3><p>Claude Code, daily. Codex, Cursor, Git and GitHub, HTML, CSS, JavaScript, Figma Make, Replit, Factory.ai, v0, Bolt. AI agents for multi-step work.</p></div>
+  </section>
+
+  <section class="sec g sk" style="--k:#ffc4d5">
+    <h2 class="a"><i></i>05 Education</h2>
+    <div class="b"><h3>Industrial Design</h3><p>Bachelor’s degree, National University of Córdoba, 2020.</p></div>
+    <div class="c1"><h3>Certifications</h3><p>Interaction Design Foundation: UX Design, Design Thinking, HCI, User Research Methods.<br>HAZ! Product Design Program.<br>Uxcel UX/UI Foundations.<br>Design Labs Advanced UX.</p></div>
+    <div class="c2"><h3>Languages</h3><p>Spanish, native.<br>English, C2.</p></div>
+  </section>
+
+  <footer class="foot g cap"><span class="a">Federico Monroy</span><span class="b">December 2026</span><span class="c1">fedemon16i@gmail.com</span><span class="c2">2 / 2</span></footer>
+</section>
+</body>
+</html>
