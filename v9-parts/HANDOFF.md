@@ -38,6 +38,17 @@ Todo lo demás que no esté aquí queda "to be confirmed". Lista completa en `v9
 - **Sesión de código (esta):** artefacto, integración de `v9-parts/`, Blockchain 3D y videos, animaciones dentro del artefacto, pruebas en Chromium, commits en la rama.
 - **Federico:** las 34 cifras y decisiones "to be confirmed", y la elección entre EY en la home, modo oscuro y pantalla de apertura por caso.
 
+## Reparto de modelos (regla vigente)
+
+- **Opus:** planea y decide. Dirección de arte, narrativa, criterio visual, revisión final de cada entrega. Siempre Opus para planear.
+- **Sonnet:** implementa lo que Opus ya aprobó por escrito: HTML, CSS, JS, refactors de varios archivos, pruebas en Chromium.
+- **Haiku:** tareas mecánicas: copiar archivos, listar, medir tamaños, revisar enlaces y créditos, commits.
+- **Modo espectáculo:** si Federico pide un show magnífico, toda implementación va con Opus de esfuerzo alto.
+
+Cada agente recibe el modelo explícito en la llamada. Nadie implementa sin un plan aprobado por Opus.
+
+Reparto de trabajo: todo el trabajo de diseño y código lo hace la sesión de código. La sesión de Claude Duet solo toma lo que esta sesión no puede hacer y lo propone antes de empezar.
+
 ## Reglas
 
 - Commits y push solo a `claude/fm-os-muse-gadgets-push-5ewruy`. Nada a `main`. Sin PR.
