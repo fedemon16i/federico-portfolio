@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio — prueba de estilo</title>
+<meta name="claude:search" content="Prueba de estilo del portfolio de Federico Monroy, diseñador de producto. Una sola página en estilo suizo editorial: retícula de 12 columnas, tipografía grande, líneas finas y seis casos (EY Fabric, Chek, DollarCity, Customs ES, Blockchain 3D y Second Brain), cada uno con una animación que explica. Incluye marcos de teléfono y navegador con capturas reales. También: style frame, muestra tipográfica, dirección de arte.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>try{const t=localStorage.getItem('prueba-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="salto" href="#main">Ir al contenido</a>
+
+<header class="barra">
+  <a class="barra__nombre" href="#inicio">Federico Monroy</a>
+  <p class="barra__donde" id="donde"><span>0</span> Tipografía</p>
+  <div class="barra__mandos">
+    <button type="button" class="ico" id="reticula" aria-pressed="false" aria-label="Mostrar la retícula de 12 columnas" title="Retícula"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 2.5h15v15h-15zM7.5 2.5v15M12.5 2.5v15"/></svg></button>
+    <button type="button" class="ico" id="tema" aria-label="Cambiar entre claro y oscuro" title="Claro u oscuro"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path class="lleno" d="M10 2.500a7.500 7.500 0 0 1 0 15z"/></svg></button>
+  </div>
+  <div class="barra__avance" aria-hidden="true"><i id="avance"></i></div>
+</header>
+<div class="columnas" id="columnas" aria-hidden="true" hidden></div>
+
+<main id="main">
+
+<section class="hero" id="inicio" data-n="0" data-nombre="Tipografía">
+  <div class="hero__cols" id="heroCols" aria-hidden="true"></div>
+  <div class="ancho hero__cuerpo">
+    <div class="hero__plano" id="plano">
+      <h1 id="nombre"><span>Federico </span><span>Monroy</span></h1>
+      <svg id="medidas" aria-hidden="true"></svg>
+    </div>
+    <nav class="fila hero__casos" id="heroCasos" aria-label="Los seis casos">
+      <a href="#ey" style="--a:#ffe600"><i></i>EY Fabric</a><a href="#chek" style="--a:#7a3be0"><i></i>Chek</a><a href="#dollarcity" style="--a:#00a650"><i></i>DollarCity</a><a href="#customs" style="--a:#e05c4a"><i></i>Customs ES</a><a href="#blockchain" style="--a:#22d4c8"><i></i>Blockchain 3D</a><a href="#brain" style="--a:#ffc4d5"><i></i>Second Brain</a>
+    </nav>
+    <div class="fila hero__pie">
+      <p class="hero__linea">Diseñador de producto. Hago pantallas para trabajar, pagar y cruzar una frontera.</p>
+      <p class="mono hero__nota">Prueba de estilo<br>Seis casos, una muestra de cada uno</p>
+    </div>
+  </div>
+</section>
+
+<section class="ancho tipo" id="tipografia" data-n="0" data-nombre="Tipografía" aria-labelledby="t-tipo">
+  <h2 class="oculto" id="t-tipo">Muestra tipográfica</h2>
+  <div class="fila tipo__porque">
+    <p class="t28">Archivo para todo, IBM Plex Mono para las leyendas.</p>
+    <p>Archivo es una grotesca con eje de ancho: la misma familia sirve para un titular de 144 px y para una columna angosta en un teléfono.</p>
+  </div>
+  <ol class="escala" aria-label="Escala tipográfica">
+    <li><span class="mono">144 px / 600</span><b class="t144">Título</b><span class="mono">Nombre</span></li>
+    <li><span class="mono">84 px / 600</span><b class="t84">Un caso</b><span class="mono">Título de caso</span></li>
+    <li><span class="mono">48 px / 600</span><b class="t48">Una idea por vez</b><span class="mono">Título de pieza</span></li>
+    <li><span class="mono">28 px / 500</span><b class="t28">El dato cruza antes que la persona</b><span class="mono">Resumen</span></li>
+    <li><span class="mono">16 px / 400</span><span>El texto corrido va a 16 píxeles, en frases cortas y con una sola idea en cada una.</span><span class="mono">Cuerpo</span></li>
+    <li><span class="mono">13 px / 400</span><span class="mono">1.1 / Leyenda técnica, 1280 × 800</span><span class="mono">Leyenda</span></li>
+  </ol>
+  <div class="fila eje">
+    <p class="eje__muestra" id="ejeMuestra">Aduana</p>
+    <div class="eje__mando">
+      <label class="mono" for="ancho">Eje de ancho <output id="ejeValor" for="ancho">100</output></label>
+      <input type="range" id="ancho" min="62" max="125" value="100">
+      <p>De un paso al siguiente, el tamaño se multiplica por √3. En un teléfono, los títulos bajan un paso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ancho caso" id="ey" data-n="1" data-nombre="EY Fabric" aria-labelledby="t-ey">
+  <header class="fila caso__cab"><p class="mono caso__n">1</p><h2 id="t-ey"><span>EY Fabric</span></h2><p>La gente abandonaba el pedido en el paso Configure. Puse una lista corta antes de abrir el formulario.</p></header>
+  <div class="lamina" id="p-ey" data-ley="1.1 / Salida en Configure">
+    <div class="escena" role="img" aria-label="Gráfico de línea. La salida en el paso Configure baja unos 45 puntos porcentuales después de la lista corta."></div>
+    <ol class="notas">
+      <li data-t="0">El formulario se abría sin avisar qué datos iba a pedir.</li>
+      <li data-t="2.6">Una lista corta dice qué hay que tener a mano.</li>
+      <li data-t="4.8">La salida baja unos 45 puntos porcentuales. El período medido está por confirmar.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="ancho caso" id="chek" data-n="2" data-nombre="Chek" aria-labelledby="t-chek">
+  <header class="fila caso__cab"><p class="mono caso__n">2</p><h2 id="t-chek"><span>Chek</span></h2><p>El alta de la tarjeta mandaba a la gente a otro sitio para verificar su identidad. La verificación pasó adentro de la app.</p></header>
+  <div class="lamina" id="p-chek" data-ley="2.1 / Activación de la tarjeta">
+    <div class="escena" role="img" aria-label="Dibujo de una tarjeta que se activa en cuatro pasos, sin salir de Chek."></div>
+    <ol class="notas notas--pasos" aria-label="Pasos. Tocá uno para verlo">
+      <li><button type="button">Encender la tarjeta nueva</button></li>
+      <li><button type="button">Verificar la identidad, sin salir de Chek</button></li>
+      <li><button type="button">Activar la tarjeta</button></li>
+      <li><button type="button">Pagar acercando el teléfono, en tiendas Ripley</button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ancho caso" id="dollarcity" data-n="3" data-nombre="DollarCity" aria-labelledby="t-dc">
+  <header class="fila caso__cab"><p class="mono caso__n">3</p><h2 id="t-dc"><span>DollarCity</span></h2><p>Para investigar un caso, cada agente saltaba entre varias pestañas. El video, la venta y el estado pasaron a una sola pantalla.</p></header>
+  <div class="lamina" id="p-tabla" data-ley="3.1 / Problemas, por gravedad">
+    <div class="escena">
+      <table class="grav">
+        <thead><tr><th scope="col">Gravedad</th><th scope="col">Problema en la herramienta vieja</th><th scope="col">Respuesta en el diseño</th></tr></thead>
+        <tbody id="grav"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="lamina" id="p-video" data-ley="3.2 / Cámara y recibo">
+    <div class="marco"><div class="escena" role="img" aria-label="Plano de una tienda visto desde arriba. La cámara se acerca a una caja. Cuatro productos cruzan el lector y uno no aparece en el recibo."><canvas></canvas></div></div>
+    <ol class="notas">
+      <li data-t="0">La cámara mira la tienda desde arriba.</li>
+      <li data-t="4.2">Cada producto que cruza el lector escribe una línea en el recibo.</li>
+      <li data-t="8.9">Uno cruza y no escribe nada. Ese momento queda marcado en el video.</li>
+    </ol>
+    <p class="mono aviso">Dibujo de ejemplo. No es una grabación.</p>
+  </div>
+</section>
+
+<section class="ancho caso" id="customs" data-n="4" data-nombre="Customs ES" aria-labelledby="t-cu">
+  <header class="fila caso__cab"><p class="mono caso__n">4</p><h2 id="t-cu"><span>Customs ES</span></h2><p>Los datos se escriben una sola vez. Un pase los lleva hasta la frontera, y ahí se escanea.</p></header>
+  <div class="lamina" id="p-customs" data-ley="4.1 / El hilo del código">
+    <div class="escena" role="img" aria-label="Un pase con código QR se conecta con el lector del puesto de aduanas. Los datos viajan por una línea. Si la documentación es correcta aparece una marca verde y la barrera se abre. Si hay una observación, un oficial la revisa."></div>
+    <fieldset class="opcion"><legend class="oculto">Resultado de la lectura</legend>
+      <label><input type="radio" name="lectura" id="lec-ok" value="ok" checked><span>Documentación correcta</span></label>
+      <label><input type="radio" name="lectura" id="lec-obs" value="obs"><span>Con una observación</span></label>
+    </fieldset>
+    <ol class="notas">
+      <li data-t="0">Los campos del formulario arman el pase y su código.</li>
+      <li data-t="7">El código no se mueve. Sus módulos viajan por la línea hasta el lector.</li>
+      <li data-t="10.8">Cuatro datos se leen y se cruzan.</li>
+      <li data-t="14" id="nota-fin">El verde aparece solo cuando todo está validado.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="ancho caso" id="blockchain" data-n="5" data-nombre="Blockchain 3D" aria-labelledby="t-bc">
+  <header class="fila caso__cab"><p class="mono caso__n">5</p><h2 id="t-bc"><span>Blockchain 3D</span></h2><p>En un mapa plano, un lugar era apenas un pin. Acá cada punto guarda una foto o un video. Tocá uno.</p></header>
+  <div class="lamina" id="p-mapa" data-ley="5.1 / Seis puntos de interés">
+    <div class="escena"></div>
+    <p class="mono aviso">Plano inventado para la prueba. El caso final lleva el mundo en 3D.</p>
+  </div>
+</section>
+
+<section class="ancho caso" id="brain" data-n="6" data-nombre="Second Brain" aria-labelledby="t-sb">
+  <header class="fila caso__cab"><p class="mono caso__n">6</p><h2 id="t-sb"><span>Second Brain</span></h2><p>Un asistente interno con IA hacía adivinar por dónde empezar. Propuse empezar con una pregunta.</p></header>
+  <div class="lamina" id="p-chat" data-ley="6.1 / Una conversación de ejemplo">
+    <div class="marco"><div class="marco__barra"><span>Asistente</span></div><div class="escena charla" id="charla"></div></div>
+    <ol class="notas">
+      <li data-t="0">Se empieza con una pregunta, no con un menú de sugerencias.</li>
+      <li data-t="1.8">Antes de responder, muestra qué miró.</li>
+      <li data-t="4.2">Responde en frases cortas.</li>
+      <li data-t="8.6">Antes de escribirle a alguien, pide permiso.</li>
+    </ol>
+    <p class="mono aviso">Auditoría cualitativa. Es una propuesta y todavía no tiene resultados.</p>
+  </div>
+</section>
+
+<section class="ancho caso" id="marcos" data-n="7" data-nombre="Marcos" aria-labelledby="t-ma">
+  <header class="fila caso__cab"><p class="mono caso__n">7</p><h2 id="t-ma"><span>Marcos</span></h2><p>Un marco quiere decir que adentro hay una pantalla. Teléfono, navegador, video y chat usan el mismo. Los dibujos van sin marco.</p></header>
+  <div class="fila marcos">
+    <div class="lamina" id="p-tel" data-ley="7.1 / Tarjeta de crédito Chek" data-dim="537 × 1061">
+      <div class="marco"><div class="marco__barra marco__barra--tel"></div><div class="escena"><img src="img/chek-tarjeta.webp" width="537" height="1061" alt="Pantalla de la tarjeta de crédito Chek: tarjeta, accesos, monto disponible, monto utilizado y fechas de pago."></div></div>
+      <ol class="notas">
+        <li data-t="0.8">Lo disponible y lo utilizado van juntos.</li>
+        <li data-t="5.2">Las fechas de pago están siempre a la vista.</li>
+      </ol>
+    </div>
+    <div class="lamina" id="p-nav" data-ley="7.2 / Resultados de DollarCity" data-dim="1440 × 1024">
+      <div class="marco"><div class="marco__barra"><span>POS Search &amp; Results</span></div><div class="escena"><img src="img/dollarcity-pos.webp" width="1440" height="1024" alt="Tabla de excepciones de venta en DollarCity, con un botón de video en cada fila y un panel de video a la derecha."></div></div>
+      <ol class="notas">
+        <li data-t="0.8">El color del botón dice si el video de esa venta ya se puede ver.</li>
+        <li data-t="5.2">El video se descarga desde la misma pantalla.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="mono aviso">Capturas reales de los proyectos. Los datos que muestran son de ejemplo.</p>
+</section>
+</main>
+
+<footer class="ancho pie" id="creditos" data-n="8" data-nombre="Créditos">
+  <div class="fila caso__cab"><p class="mono caso__n">8</p><h2><span>Créditos</span></h2><p>Los únicos videos y fotos reales de la página están en el visor de Blockchain 3D. Son de estas personas.</p></div>
+  <ol class="creditos" id="listaCreditos"></ol>
+  <p class="pie__fin t28">Prueba de estilo. Sin contenido confirmado nuevo.</p>
+</footer>
+
+<dialog class="visor" id="visor" aria-labelledby="v-titulo">
+  <div class="visor__caja">
+    <div class="visor__media">
+      <p class="leyenda"><span id="v-ley"></span><span id="v-dim"></span></p>
+      <div class="marco"><div id="v-media"></div></div>
+      <div class="mando" id="v-mando"></div>
+    </div>
+    <div class="visor__texto">
+      <button type="button" class="ico" id="v-cerrar" aria-label="Cerrar el visor"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <h3 class="t48" id="v-titulo"></h3>
+      <dl id="v-datos"></dl>
+      <div class="visor__nav">
+        <button type="button" class="boton" id="v-ant">Anterior</button>
+        <button type="button" class="boton" id="v-sig">Siguiente</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/motor.js"></script>
+<script src="js/customs-dibujo.js"></script>
+<script src="js/casos.js"></script>
+<script src="js/customs.js"></script>
+<script src="js/camara.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/pagina.js"></script>
+</body>
+</html>
