@@ -9,18 +9,29 @@ let live = [], cur = null, path = 'story';
 {
   const d = CASES.find(c => c.id === 'darwoft'), a = APPS.darwoft, up = t => t[0].toUpperCase() + t.slice(1);
   const feats = a.feats.filter(f => f.id.startsWith('tool-')).map(f => ({ ...f, main: f.side === 'after', t: up(f.t.replace(/^Internal tool(, before)?: /, '')), does: f.does.map(t => t.replace('A separate project, for', 'For')) }));
-  APPS.tool = { ...a, name: 'Internal tool', url: 'Internal tool', start: { ...a.start, screen: 'desk' }, feats };
-  DRAW.tool = DRAW.darwoft; FLOWS.tool = feats.map((f, i) => ({ ...f, feat: i }));
+  APPS.tool = { ...a, name: 'Customer Experience Internal Tools', url: 'Customer Experience', start: { ...a.start, screen: 'desk' }, feats };
+/* three drawings that only this story has, with the kit of js/app-customs.js */
+  const { R, C, L, P, T, card, win, tick, mv, arm, man, S } = CB, G = R(0, 238, 400, 8, 'i');
+  const PART = ['Orders', 'Transactions', 'Compliance', 'Follow-ups'], bars = (x, y, w, t) => [1, .6].map((k, i) => R(x, y + i * 10, w * k, 4, 'm', t + i * .08, 'gx')).join('');
+  const goes = (x, y, t) => L(`M${x} ${y}h18`, t, .4) + P(`M${x + 15} ${y - 7}l11 7-11 7z`, 'i', t + .3);
+  DRAW.tool = { ...DRAW.darwoft,
+    't-parts': S('A support agent, and above, the four things of the work: orders, transactions, compliance tickets and follow-ups.', ...PART.map((t, k) => { const x = 6 + k * 97, d = .4 + k * .6; return card(x, 24, 92, 82, d, k === 2 ? 'a' : 'w', 5) + T(x + 46, 48, t, d + .15, (k === 2 ? 'oa' : 'tp') + ' xs b mid') + bars(x + 12, 64, 66, d + .25) + L(`M${x + 46} 114V136`, d + .3, .3); }), L('M52 136H343', 2.8, .6), G, man(200, 232, { s: 1.15, c: 'w', d: .1 }), arm('M181 196L158 186 146 162', 'w', .3), arm('M219 196L242 186 254 162', 'w', .3), T(16, 274, 'All of it, for one customer', 3, 'b')),
+    't-prop': S('A designer proposes one window. The orders, the transactions, the compliance tickets and the follow-ups move next to the chat.', G, man(56, 232, { s: 1.25, c: 'a', d: .1 }), arm('M76 194L102 180 118 156', 'a', .3), win(136, 20, 246, 196, .3, 'Proposal'), R(148, 50, 100, 152, 'g', .5), T(160, 70, 'Chat', .6, 'tp s b'), R(160, 82, 66, 20, 'w', .8), R(174, 110, 66, 20, 'a', 1), R(160, 138, 54, 20, 'w', 1.2), ...PART.map((t, k) => mv(-190, 30 - k * 20, 1.6 + k * .5, .9, card(260, 50 + k * 39, 108, 30, 1.6 + k * .5, 'w', 3) + R(260, 50 + k * 39, 6, 30, k === 2 ? 'a' : 'i', 1.6 + k * .5) + T(276, 69 + k * 39, t, 1.6 + k * .5, 'tp xs b'), 'fi2')), T(16, 274, 'A proposal: next to the chat', 3.8, 'b')),
+    't-comp': S('Three steps in one line. A transaction in doubt becomes a compliance ticket, and the ticket becomes a follow-up. The customer reads the answer in the chat.', ...[['Transaction', 'In doubt'], ['Compliance', 'A ticket'], ['Follow-up', 'With an owner']].map(([t, x], k) => { const X = 14 + k * 130, d = .3 + k * 1.2; return card(X, 40, 100, 96, d, k === 1 ? 'a' : 'w', 5) + T(X + 50, 64, t, d + .15, (k === 1 ? 'oa' : 'tp') + ' xs b mid') + bars(X + 14, 78, 72, d + .25) + T(X + 50, 122, x, d + .4, (k === 1 ? 'oa' : 'tp') + ' xs mid') + (k < 2 ? goes(X + 104, 88, d + .7) : ''); }), L('M324 144V196H262', 3.6, .6), P('M266 189l-11 7 11 7z', 'i', 4), card(44, 176, 206, 40, 4.1, 'w', 5), C(66, 196, 8, 'a', 4.3), T(84, 201, 'The answer, in the chat', 4.4, 'tp xs b'), G, T(16, 274, 'The customer knows what happens', 4.8, 'b')) };
+  FLOWS.tool = feats.map((f, i) => ({ ...f, feat: i }));
   CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Customer Experience Internal Tools', kind: 'Customer support', role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Oct to Dec, year to be confirmed'], plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
     story: [
       { d: 'd-two', ms: 6000, h: 'Two tools, *one customer*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*.' },
-      { d: 'd-one', ms: 6000, h: 'Now, *one place*.', p: 'The inbox, the customer, the tickets and the bot, *side by side*.' }],
+      { d: 't-parts', ms: 6000, h: 'The work was *more than a chat*.', p: 'Orders, transactions, *compliance tickets* and follow-ups.' },
+      { d: 't-prop', ms: 6400, h: 'I helped to *propose solutions*.', p: 'The proposal: all of that work, *integrated with the chat*.' },
+      { d: 'd-one', ms: 6000, h: 'So, *one place*.', p: 'The order, the transaction and the ticket, *beside the conversation*.' },
+      { d: 't-comp', ms: 7000, h: 'A doubt goes *to compliance*.', p: 'The ticket begins in the transaction. Then it is *a follow-up*, until the customer has an answer.' }],
     /* the card: the problem, then the screen that answers it */
     card: { d: 'd-two', then: { seed: [14, 24, 372, 128], screen: 'desk' } },
     research: d.research.filter(x => x.d === 'd-two').map(x => ({ ...x, h: 'A person *in between*.' })),
     decisions: d.decisions.filter(x => x.now.screen === 'desk').map(x => ({ ...x, h: '*One place* for two tools' })),
-    flow: { p: 'From the first message to *a closed case*.', lanes: ['Bot', 'Person', 'Case'], n: [[0, 'Answers first'], [0, 'Passes the chat, with the reason'], [1, 'Continues, with the whole conversation'], [1, 'Opens a ticket from the same chat'], [2, 'Has an owner and a state'], [2, 'Closes when its ticket is solved']] },
-    measured: { p: '*No results to show* for this project.', rows: [] } });
+    flow: { p: 'From the first message to *the answer*.', lanes: ['Chat', 'Person', 'Compliance', 'Follow-up'], n: [[0, 'The customer writes'], [1, 'Sees the order and the transaction'], [1, 'Answers, or opens a ticket'], [2, 'Receives the ticket, with the data'], [3, 'Has an owner and a state'], [0, 'The customer reads the answer']] },
+    measured: { p: '*A proposal.* No results to show for this project.', rows: [] } });
 }
 /* the order of the cases: the last work first */
 const LIST = ['darwoft', 'tool', 'chek', 'dollarcity', 'customs', 'ey', 'blockchain'].map(id => CASES.find(c => c.id === id)).filter(Boolean);
