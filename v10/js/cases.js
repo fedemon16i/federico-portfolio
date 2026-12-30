@@ -18,8 +18,8 @@ const PENDO = ['pendo', 'Pendo'], FIGMA = ['figma', 'Figma'], CCODE = ['anthropi
 
 window.CASES = [
 { id: 'ey', name: 'EY Fabric', kind: 'Technology catalog', plate: '#ffe600', on: '#171A1C', ink2: ['#7A6000', '#FFE600'], field: ['#17313F', '#0B1D27', '#F4F2ED'], film: ['#3E5F6B', '#0B1D27', '#A6A7A2'],
-  sum: ['People started a form *without knowing its requirements*, and called Service Desk.', '*Senior UX and product strategist.* Globant, for Ernst & Young, 2024 to 2026.', '*About 45 percentage points* lower exit rate at the Configure step.'],
-  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', '2024 to 2026'],
+  sum: ['People started a form *without knowing its requirements*, and called Service Desk.', '*Senior UX and product strategist.* Globant, for Ernst & Young, since October 2023.', '*About 45 percentage points* lower exit rate at the Configure step.'],
+  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'Since October 2023'],
   res: ['About 45 points', 'lower exit rate', 'Percentage points, at the Configure step. Measured in Pendo before and after the release.'],
   story: [
     { d: 'shelf', h: 'A catalog of *internal technology*.', p: 'UI, licenses, artifacts and code packages. Consultants and employees use it to build solutions.' },
@@ -130,8 +130,8 @@ window.CASES = [
     ['Prototype on real phones', 'Unity', 'Complete', 1], ['Test with the client', 'Led by the client', 'Validated', 1], ['Use by real people', 'It was never released', 0, 'Not measured']] } },
 
 { id: 'darwoft', go: 'brain', name: 'Second Brain', kind: 'AI assistant, UX audit', plate: '#ffc4d5', on: '#33071a', ink2: ['#A32F58', '#FFC4D5'], field: ['#DDD6C6', '#BDB39C', '#171A1C'], film: ['#F4F2ED', '#BDB39C', '#8D8570'],
-  sum: ['The home, the names and the lists *were not clear.*', '*Senior product designer.* Darwoft, for a fintech company, name withheld, 2026.', '*A proposal*, and a plan to measure it. No results yet.'],
-  role: ['Senior product designer', 'Darwoft, for a fintech company, name withheld', '2026'],
+  sum: ['The home, the names and the lists *were not clear.*', '*Senior product designer.* Darwoft, for a fast-growing fintech, name withheld. Joined in October, year to be confirmed.', '*A proposal*, and a plan to measure it. No results yet.'],
+  role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Joined October, year to be confirmed'],
   res: ['A proposal', 'and a plan. No results yet'],
   story: [
     { d: 'ask', h: 'An internal *AI assistant*.', p: 'For employees, connected to the tools of the company. I led the *UX audit*.' },
