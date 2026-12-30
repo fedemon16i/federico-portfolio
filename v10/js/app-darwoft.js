@@ -1,6 +1,6 @@
-/* Darwoft. Two separate projects for the same client, a fintech. The client and its product are never named.
-   1. The audit of a conversational AI, the Second Brain, that the employees use for work and tickets. The proposal comes from the audit.
-   2. The internal tool of customer support: the inbox, the customer, the tickets, the cases and the bot in one place.
+/* Two separate projects for the same client, a fintech. The client and its product are never named.
+   1. Darwoft: the audit of a conversational AI, the Second Brain, that the employees use for work and tickets. The proposal comes from the audit.
+   2. The internal tool of customer support, with its own page (#tool): the inbox, the customer, the tickets, the cases and the bot in one place.
    No real captures exist. Everything is reconstructed. The severity of the findings waits for Federico. */
 {
 const { btn, row, opt, kv, tag, tabs } = U, L = window.logo;
@@ -81,6 +81,22 @@ const DS = (() => {
   };
 })();
 
+/* ---------- the internal tool has its own page (#tool). Its flows and its details are here, and the Darwoft page does not show them ---------- */
+const TOOL = {
+  feats: [
+    { id: 'tool-answer', main: 1, side: 'after', g: 'Internal tool', t: 'Internal tool: answer a customer', does: ['A separate project, for customer support.', 'All the chats in one inbox.', 'The customer, the tickets and the cases are beside the chat.'], show: [
+      { st: { screen: 'desk' }, say: 'All the customers, in *one inbox*.', tap: 'set cu 0;set pv chat' }, { say: 'The bot passed the chat, with *the reason*.', tap: 'set rep0 1' }, { say: 'Answered. Now, *a ticket*, from the same chat.', tap: 'set nt 1;set ct Tickets;set pv cust' }, { say: 'The customer is *already filled*. The reason is needed.', tap: 'set rs pay' }, { say: 'And it is *created*.', tap: 'set tk 1;set nt ;set ct Tickets' }, { say: 'The chat, the customer and the ticket, *together*.', d: 3000 }] },
+    { id: 'tool-case', main: 1, side: 'after', g: 'Internal tool', t: 'Internal tool: manage a case', does: ['A case has an owner and a state.', 'It cannot be closed with an open ticket.', 'The customer reads the answer in the same chat.'], show: [
+      { st: { screen: 'casem', tk: '1', rs: 'pay' }, say: 'A case, with *its ticket*.', tap: 'set cs 1' }, { say: 'Another team has it. It *cannot be closed* yet.', tap: 'set sv 1;set cs 2' }, { say: 'The ticket is solved. *Now it can*.', tap: 'set cs 3' }, { say: '*Closed*, and the customer knows it.', d: 2600 }] },
+    { id: 'tool-bot', side: 'after', g: 'Internal tool', t: 'Internal tool: connect the bot', does: ['The bot is in the same tool.', 'It says when a person continues.', 'If it does not understand, nobody is lost.'], show: [
+      { st: { screen: 'bot' }, say: 'The steps of *the bot*.', tap: 'set nd lost' }, { say: 'It does not understand? *A person continues*.', tap: 'set nd hand' }, { say: 'With *the whole conversation*.', tap: 'set cu 0;set pv chat;go desk' }, { say: 'And it arrives *in the inbox*.', d: 2600 }] },
+    { id: 'tool-before', side: 'before', pair: 'tool-answer', g: 'Internal tool', t: 'Internal tool, before: two tools', does: ['The chat was in the bot maker.', 'The customer was in the support tool.', 'The agent copied from one to the other.'], show: [
+      { st: { screen: 'apart' }, say: 'The chat is in one tool. *The customer*, in another one.', tap: 'set cy 1' }, { say: 'The agent *copies the name*.', tap: 'set cy 2' }, { say: 'And *the reason*. For every customer.', tap: 'go desk' }, { say: 'The proposal: *one place*.', d: 2600 }]}],
+  research: [{ d: 'd-two', h: 'Internal tool: *a person in between*.', p: 'The agent copied the data *from one tool to the other*.' }],
+  decisions: [{ h: 'Internal tool: *one place*', saw: 'The chat in the bot maker, the customer in another tool.', chose: 'The inbox, the customer, the tickets and the cases *on one screen*.', was: { screen: 'apart' }, now: { screen: 'desk' } }] };
+/* js/site.js builds #tool with a filter over the lists of this app. The lists show only the audit; a filter also finds the part of the tool. */
+const beside = (own, tool) => Object.defineProperty(own, 'filter', { value: f => [...own, ...tool].filter(f) });
+
 APPS.darwoft = {
   name: 'Darwoft', dev: 'web', url: 'Second Brain', start: { screen: 'home', q: 'slack', cu: 0, pv: 'list', ct: 'Profile', nd: 'start', f: '0', au: 'Concepts' },
   screens: {
@@ -113,7 +129,7 @@ APPS.darwoft = {
     stats: { t: 'What to measure', g: 'The plan', v: s => chat('', `<h3>Three questions to measure</h3>${[['Do people find where to begin?', 'The first thing they press', 'compass'], ['Do they understand the names?', 'If they open one and go back', 'tag'], ['Do they come back?', 'Requests that become a routine', 'repeat']].map(([t, d, i], n) => row({ i, t, s: s.m === String(n) ? d : 'What we will look at', c: s.m === String(n) ? 'on' : '', a: 'set m ' + n })).join('')}<p class="mut">It is a plan. There are no results yet.</p>`) }
   },
   mini: [{ st: { screen: 'home' }, d: 1900, tap: 'set q slack;go work' }, { d: 3900 }, { st: { screen: 'appr' }, d: 3600, tap: 'go done' }, { d: 2200 }],
-  feats: [
+  feats: beside([
     { id: 'the-audit', main: 1, side: 'after', g: 'The audit', t: 'The audit, area by area', does: ['Concepts, perceptions and usability.', 'Each finding says what we saw and why it matters.', 'The severity is to be confirmed.'], show: [
       { st: { screen: 'audit', au: 'Concepts' }, say: '*Concepts*: does each word say what it is?', tap: 'set au Perceptions;go audit' }, { say: '*Perceptions*: what people believe it does.', tap: 'set au Usability;go audit' }, { say: '*Usability*: where a task stops.', tap: 'set au Severity;go severity' }, { say: 'All the *findings*, in one list.', tap: 'set f 0;go finding' }, { say: 'What we saw, why it matters, and *the input*.', d: 3000 }] },
     { id: 'inputs', main: 1, side: 'after', g: 'The audit', t: 'From findings to rules', does: ['Each finding becomes a rule.', 'The rule is for the whole product.', 'This is the input for consistency.'], show: [
@@ -127,35 +143,23 @@ APPS.darwoft = {
     { id: 'plan-to-measure', side: 'after', g: 'What is next', t: 'The plan to measure', does: ['Three questions, chosen before the change.', 'Each one has something to look at.', 'There are no results yet.'], show: [
       { st: { screen: 'stats' }, say: '*Three questions* for the proposal.', tap: 'set m 0' }, { say: 'We look at the *first thing* people press.', tap: 'set m 1' }, { say: 'If they open something and *go back*.', tap: 'set m 2' }, { say: 'And if they *come back* tomorrow.', d: 2400 }] },
     { id: 'what-people-saw', side: 'before', pair: 'the-audit', g: 'The audit', t: 'Second Brain, before', does: ['A home full of suggestions.', 'Three lists that looked different.', 'Names that made people guess.'], show: [
-      { st: { screen: 'oldhome' }, say: 'The home before: *eight groups* of suggestions.', tap: 'go oldlib' }, { say: '*Skills* looked like this.', tap: 'set ol Routines' }, { say: '*Routines*, like this.', tap: 'set ol Connections' }, { say: 'And *connections*, like this.', tap: 'go names' }, { say: 'Two names that *do not state* the content.', d: 2600 }] },
-    { id: 'tool-answer', main: 1, side: 'after', g: 'Internal tool', t: 'Internal tool: answer a customer', does: ['A separate project, for customer support.', 'All the chats in one inbox.', 'The customer, the tickets and the cases are beside the chat.'], show: [
-      { st: { screen: 'desk' }, say: 'All the customers, in *one inbox*.', tap: 'set cu 0;set pv chat' }, { say: 'The bot passed the chat, with *the reason*.', tap: 'set rep0 1' }, { say: 'Answered. Now, *a ticket*, from the same chat.', tap: 'set nt 1;set ct Tickets;set pv cust' }, { say: 'The customer is *already filled*. The reason is needed.', tap: 'set rs pay' }, { say: 'And it is *created*.', tap: 'set tk 1;set nt ;set ct Tickets' }, { say: 'The chat, the customer and the ticket, *together*.', d: 3000 }] },
-    { id: 'tool-case', main: 1, side: 'after', g: 'Internal tool', t: 'Internal tool: manage a case', does: ['A case has an owner and a state.', 'It cannot be closed with an open ticket.', 'The customer reads the answer in the same chat.'], show: [
-      { st: { screen: 'casem', tk: '1', rs: 'pay' }, say: 'A case, with *its ticket*.', tap: 'set cs 1' }, { say: 'Another team has it. It *cannot be closed* yet.', tap: 'set sv 1;set cs 2' }, { say: 'The ticket is solved. *Now it can*.', tap: 'set cs 3' }, { say: '*Closed*, and the customer knows it.', d: 2600 }] },
-    { id: 'tool-bot', side: 'after', g: 'Internal tool', t: 'Internal tool: connect the bot', does: ['The bot is in the same tool.', 'It says when a person continues.', 'If it does not understand, nobody is lost.'], show: [
-      { st: { screen: 'bot' }, say: 'The steps of *the bot*.', tap: 'set nd lost' }, { say: 'It does not understand? *A person continues*.', tap: 'set nd hand' }, { say: 'With *the whole conversation*.', tap: 'set cu 0;set pv chat;go desk' }, { say: 'And it arrives *in the inbox*.', d: 2600 }] },
-    { id: 'tool-before', side: 'before', pair: 'tool-answer', g: 'Internal tool', t: 'Internal tool, before: two tools', does: ['The chat was in the bot maker.', 'The customer was in the support tool.', 'The agent copied from one to the other.'], show: [
-      { st: { screen: 'apart' }, say: 'The chat is in one tool. *The customer*, in another one.', tap: 'set cy 1' }, { say: 'The agent *copies the name*.', tap: 'set cy 2' }, { say: 'And *the reason*. For every customer.', tap: 'go desk' }, { say: 'The proposal: *one place*.', d: 2600 }] }],
+      { st: { screen: 'oldhome' }, say: 'The home before: *eight groups* of suggestions.', tap: 'go oldlib' }, { say: '*Skills* looked like this.', tap: 'set ol Routines' }, { say: '*Routines*, like this.', tap: 'set ol Connections' }, { say: 'And *connections*, like this.', tap: 'go names' }, { say: 'Two names that *do not state* the content.', d: 2600 }] }], TOOL.feats),
   scenes: DS,
   story: [
     { d: 'd-work', ms: 5600, h: 'An assistant *for the work*.', p: 'The employees of a fintech ask a *Second Brain* about their work and their tickets.' },
     { d: 'd-lost', ms: 5400, h: 'But *where do I begin?*', p: 'Many suggestions with the same weight, and *names that do not explain themselves*.' },
     { d: 'd-look', ms: 6000, h: 'I led *the audit*.', p: 'Concepts, perceptions and usability, *one screen at a time*.', then: { seed: [250, 40, 120, 180], screen: 'home', key: '*One question* to begin', say: 'The proposal' } },
     { d: 'd-rule', ms: 6200, h: 'Each finding, *a rule*.', p: 'The severity is *to be confirmed*. The rule is an *input for consistency*.', note: ['Qualitative', 'Qualitative findings, with no figures. The severity of each one is not confirmed yet.'] },
-    { d: 'd-new', ms: 5600, h: 'One question, *and it asks first*.', p: 'The proposal starts from one input, and it *asks before it writes*. No results yet.' },
-    { d: 'd-two', ms: 6000, h: 'Another project: *two tools*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*.' },
-    { d: 'd-one', ms: 6000, h: 'Now, *one place*.', p: 'The inbox, the customer, the tickets and the bot, *side by side*.' }],
+    { d: 'd-new', ms: 5600, h: 'One question, *and it asks first*.', p: 'The proposal starts from one input, and it *asks before it writes*. No results yet.' }],
   facts: {
-    research: [
+    research: beside([
       { d: 'd-lost', h: 'Too many suggestions *on the home*.', p: 'The starting point was *not clear*.', note: ['A redrawing', 'A redrawing of the idea, not the real screen.'] },
       { d: 'lists', h: 'Three lists, *three patterns*.', p: 'Similar content with different filters. It *does not scale*.' },
-      { d: 'compare', h: 'Comparison with *known patterns*.', p: 'Openclaw and Harness, public tools, follow *the same principles*. They are not the client’s product.' },
-      { d: 'd-two', h: 'Internal tool: *a person in between*.', p: 'The agent copied the data *from one tool to the other*.' }],
-    decisions: [
+      { d: 'compare', h: 'Comparison with *known patterns*.', p: 'Openclaw and Harness, public tools, follow *the same principles*. They are not the client’s product.' }], TOOL.research),
+    decisions: beside([
       { h: 'Start from *one question*', saw: 'Many suggestions, no clear start.', chose: '*One input.* It shows its steps, and it asks before it writes.', was: { screen: 'oldhome' }, now: { screen: 'home' } },
       { h: '*One library* for three lists', saw: 'Three lists, three ways to filter.', chose: '*One list*, one filter.', was: { screen: 'oldlib' }, now: { screen: 'lib' } },
-      { h: 'Names that *state the content*', saw: 'Two names did not explain themselves.', chose: '*Conversations*, and *helpers in Slack*.', was: { screen: 'names' }, now: { screen: 'names', n1: 1, n2: 1 } },
-      { h: 'Internal tool: *one place*', saw: 'The chat in the bot maker, the customer in another tool.', chose: 'The inbox, the customer, the tickets and the cases *on one screen*.', was: { screen: 'apart' }, now: { screen: 'desk' } }],
+      { h: 'Names that *state the content*', saw: 'Two names did not explain themselves.', chose: '*Conversations*, and *helpers in Slack*.', was: { screen: 'names' }, now: { screen: 'names', n1: 1, n2: 1 } }], TOOL.decisions),
     flow: { h: 'From a screen to *a rule*', p: 'Each finding ends in *one rule for the whole product*.', lanes: ['Audit', 'Finding', 'Input'], n: [[0, 'Looks at a screen'], [0, 'Concepts, perceptions, usability'], [1, 'What we saw, and why it matters'], [1, 'Severity, to be confirmed'], [2, 'A rule for consistency']] } }
 };
 CB.css(`.kf .cbx2{font-size:calc(11.5px*var(--ts));font-weight:500}.kf .fi2{animation-fill-mode:backwards}.kf .cblk{animation:cblk var(--w) var(--d) var(--recorrido) backwards}@keyframes cblk{0%{transform:translate(-110px,-110px)}25%,35%{transform:translate(-90px,-112px)}60%,70%{transform:translate(-96px,-62px)}}
