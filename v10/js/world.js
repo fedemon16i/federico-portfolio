@@ -1,6 +1,6 @@
 /* The only 3D of the page: the city and the places of Blockchain 3D. Three.js r128 (MIT). All geometry is made here.
    It is drawn like an architect's model: matte card, thin edges, one light, one accent. The points of the map come from js/app-blockchain.js (BCP): each one is a solid token with an icon.
-   There are no photos here. A real photo is only in the viewer of a story, and it never shows a person. A ".us" part in the screen says where the map goes,
+   There are no photos here. The real photos and clips are only in the viewer of a story. A ".us" part in the screen says where the map goes,
    so the map can live inside the interface and open from there. */
 window.WORLD = null;
 /* Three.js r128 (April 2021), from cdnjs, with a fixed version and its hash. It loads only when somebody opens the map.
