@@ -174,8 +174,7 @@ window.METHOD = [
 const $ = (q, r) => r.querySelector(q), $$ = (q, r) => [...r.querySelectorAll(q)];
 const OUT = '<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V96a8,8,0,0,1-16,0V67.310l-42.340,42.350a8,8,0,0,1-11.320-11.320L188.690,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.340,146.340,56,188.690V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.310l42.350-42.340a8,8,0,0,0-11.320-11.320Z"/></svg>';
 const LOOK = c => `--pf:${c.film[0]};--ps:${c.film[1]};--pl2:${c.film[2]};--kt:light-dark(${c.ink2});--fd:${c.field[0]};--fs:${c.field[1]};--fi:${c.field[2]};--pl:${c.plate};--on:${c.on}`;
-let three = null;
-const need3D = id => id !== 'blockchain' || window.WORLD ? Promise.resolve(false) : three ||= new Promise(r => { const s = document.createElement('script'); s.src = 'js/three.min.js'; s.onload = () => { try { window.WORLD = window.makeWorld(); } catch (e) { window.WORLD = null; } r(!!window.WORLD); }; s.onerror = () => r(false); document.head.append(s); });
+const need3D = id => id === 'blockchain' ? window.loadWorld() : Promise.resolve(false);
 const sized = z => { const f = () => $$('.dr', z).forEach(v => { const k = Math.min(v.clientWidth / 400, v.clientHeight / 300); if (!k) return; v.style.setProperty('--k', k); v.style.setProperty('--ts', Math.min(1.06, Math.max(.62, 1.3 / k))); }); const ro = new ResizeObserver(f); ro.observe(z); return { f, stop: () => ro.disconnect() }; };
 
 /* An animation with its scenes. It runs once when it is on the screen, and any press holds it. With reduced motion it is still from the start. */
