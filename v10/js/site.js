@@ -19,7 +19,7 @@ let live = [], cur = null, path = 'story';
     't-prop': S('A designer proposes one window. The orders, the transactions, the compliance tickets and the follow-ups move next to the chat.', G, man(56, 232, { s: 1.25, c: 'a', d: .1 }), arm('M76 194L102 180 118 156', 'a', .3), win(136, 20, 246, 196, .3, 'Proposal'), R(148, 50, 100, 152, 'g', .5), T(160, 70, 'Chat', .6, 'tp s b'), R(160, 82, 66, 20, 'w', .8), R(174, 110, 66, 20, 'a', 1), R(160, 138, 54, 20, 'w', 1.2), ...PART.map((t, k) => mv(-190, 30 - k * 20, 1.6 + k * .5, .9, card(260, 50 + k * 39, 108, 30, 1.6 + k * .5, 'w', 3) + R(260, 50 + k * 39, 6, 30, k === 2 ? 'a' : 'i', 1.6 + k * .5) + T(276, 69 + k * 39, t, 1.6 + k * .5, 'tp xs b'), 'fi2')), T(16, 274, 'A proposal: next to the chat', 3.8, 'b')),
     't-comp': S('Three steps in one line. A transaction in doubt becomes a compliance ticket, and the ticket becomes a follow-up. The customer reads the answer in the chat.', ...[['Transaction', 'In doubt'], ['Compliance', 'A ticket'], ['Follow-up', 'With an owner']].map(([t, x], k) => { const X = 14 + k * 130, d = .3 + k * 1.2; return card(X, 40, 100, 96, d, k === 1 ? 'a' : 'w', 5) + T(X + 50, 64, t, d + .15, (k === 1 ? 'oa' : 'tp') + ' xs b mid') + bars(X + 14, 78, 72, d + .25) + T(X + 50, 122, x, d + .4, (k === 1 ? 'oa' : 'tp') + ' xs mid') + (k < 2 ? goes(X + 104, 88, d + .7) : ''); }), L('M324 144V196H262', 3.6, .6), P('M266 189l-11 7 11 7z', 'i', 4), card(44, 176, 206, 40, 4.1, 'w', 5), C(66, 196, 8, 'a', 4.3), T(84, 201, 'The answer, in the chat', 4.4, 'tp xs b'), G, T(16, 274, 'The customer knows what happens', 4.8, 'b')) };
   FLOWS.tool = feats.map((f, i) => ({ ...f, feat: i }));
-  CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Customer Experience Internal Tools', kind: 'Customer support', role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Oct to Dec, year to be confirmed'], plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
+  CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Customer Experience Internal Tools', kind: 'Customer support', role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Early October 2026, three months'], plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
     story: [
       { d: 'd-two', ms: 6000, h: 'Two tools, *one customer*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*.' },
       { d: 't-parts', ms: 6000, h: 'The work was *more than a chat*.', p: 'Orders, transactions, *compliance tickets* and follow-ups.' },
@@ -134,7 +134,7 @@ const USE = [
   ['AI engineering', 'I use Claude Code *every day*, and I direct agents for work with many steps. My prototypes are in code.', [['anthropic', 'Claude Code'], ['openai', 'Codex'], ['cursor', 'Cursor']]],
   ['Handing over', 'I ship design work *as branches* that engineers can compare with the current version, and I hand over the Figma files.', [['github', 'GitHub'], ['figma', 'Figma']]]];
 function about() {
-  const X = [['Senior Product Designer', 'Darwoft, for a fast-growing fintech client: conversational AI audit (Second Brain) and internal tools', 'FinTech', 'Year to be confirmed'], ['Senior UX and Product Strategist', 'Globant: Ernst & Young, Blockchains Inc.', 'Enterprise, 3D maps', '2023 to 2026'], ['Lead Product Designer', 'Applaudo Studios: DollarCity, Chek, Customs El Salvador, Forecast', 'Retail, FinTech, government, workforce', '2021 to 2025'], ['Product Designer', 'Taxsynapse', 'Government', '2021 to 2022']];
+  const X = [['Senior Product Designer', 'Darwoft, for a fast-growing fintech client: conversational AI audit (Second Brain) and internal tools', 'FinTech', 'Oct 2026, three months'], ['Senior UX and Product Strategist', 'Globant: Ernst & Young, Blockchains Inc.', 'Enterprise, 3D maps', '2023 to 2026'], ['Lead Product Designer', 'Applaudo Studios: DollarCity, Chek, Customs El Salvador, Forecast', 'Retail, FinTech, government, workforce', '2021 to 2025'], ['Product Designer', 'Taxsynapse', 'Government', '2021 to 2022']];
   main.innerHTML = `<div class="pg ab">${HD('About', 'I find where people stop, and I work on that step.', `<p class="lead">I use product analytics and user research to locate the drop-off, I design the step again, and I measure it after the release.</p>${FACTS}<div class="mail">${CVB('pr')}${MAIL}${LINKS}</div>`)}
   ${SEC('What I use, and how', `<ul class="use">${USE.map(([t, p, L]) => `<li><h3>${t}</h3><p>${KEY(p)}</p><div class="tools">${L.map(([l, n]) => `<span>${l ? logo(l) : ''}${n}</span>`).join('')}</div></li>`).join('')}</ul><p class="lk2"><a href="#work">How I work${I('arrow-right')}</a></p>`)}
   ${SEC('CV, in short', `<ul class="xs">${X.map(([a, b, s, d]) => `<li><b>${a}</b><span>${b}</span><span>${s}</span><small>${d.replace(/to be confirmed/, '<span class="tbc">to be confirmed</span>')}</small></li>`).join('')}</ul><p class="lk2"><a href="#cv">Read the CV${I('arrow-right')}</a><a href="#credits">Media credits${I('arrow-right')}</a></p>`)}</div>`;
@@ -144,7 +144,7 @@ function about() {
 /* ---------- CV: the published resume and the v3 CV. Only confirmed facts; a figure without a source says "to be confirmed" ---------- */
 /* [company, role, dates, context, projects]. A project: [name, dates, case, what I did] */
 const JOBS = [
-  ['Darwoft', 'Senior Product Designer', 'Oct to Dec, year to be confirmed', 'Remote. For a fast-growing fintech client, name withheld. Two projects.', [
+  ['Darwoft', 'Senior Product Designer', 'Early Oct 2026, three months', 'Remote. For a fast-growing fintech client, name withheld. Two projects.', [
     ['Second Brain audit', 'Conversational AI', 'brain', [
       'Led the UX audit of the conversational AI that employees use for their work and their tickets: concepts, perceptions and usability.',
       'Turned the findings into inputs for consistency, and proposed a step-by-step path to one design system.']],
@@ -153,7 +153,7 @@ const JOBS = [
       'Designed the integration model: a WhatsApp chat and the company’s own app.',
       'Worked on credit products for a digital bank.']]]],
   ['Globant', 'Senior UX and Product Strategist', 'Sep 2023 to Oct 2026', 'Hybrid. Two clients.', [
-    ['EY Fabric, for Ernst & Young', 'Oct 2024 to Oct 2026', 'ey', [
+    ['EY Fabric, for Ernst & Young', 'Oct 2023 to Oct 2026', 'ey', [
       'Began with end-to-end research on internal developer assets, and UI audits on key consumption journeys.',
       'Instrumented a shared catalog in Pendo, end to end, and linked its use to product and engineering priorities.',
       'Designed from measured findings, shipped UI with Figma Make, Replit and Factory.ai, and measured again: the exit rate at the Configure step fell by *about 45 percentage points*.',
