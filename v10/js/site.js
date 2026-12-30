@@ -5,8 +5,25 @@ const main = $('#main'), top = $('#top'), bar = $('#tabbar'), root = document.do
 const PATHS = [['story', 'Story', 'book-open'], ['product', 'Product', 'hand-tap'], ['detail', 'Detail', 'list-checks']];
 const OLD = { features: 'product', try: 'product', screens: 'product', ui: 'product', system: 'product', flow: 'product' }; // links to the previous versions still open
 let live = [], cur = null, path = 'story';
+/* The internal tool is its own project. Its screens, its flows and its drawings are the ones of js/app-darwoft.js; this only gives them a page. */
+{
+  const d = CASES.find(c => c.id === 'darwoft'), a = APPS.darwoft, up = t => t[0].toUpperCase() + t.slice(1);
+  const feats = a.feats.filter(f => f.id.startsWith('tool-')).map(f => ({ ...f, main: f.side === 'after', t: up(f.t.replace(/^Internal tool(, before)?: /, '')), does: f.does.map(t => t.replace('A separate project, for', 'For')) }));
+  APPS.tool = { ...a, name: 'Internal tool', url: 'Internal tool', start: { ...a.start, screen: 'desk' }, feats };
+  DRAW.tool = DRAW.darwoft; FLOWS.tool = feats.map((f, i) => ({ ...f, feat: i }));
+  CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Internal tool', kind: 'Customer support', plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
+    story: [
+      { d: 'd-two', ms: 6000, h: 'Two tools, *one customer*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*.' },
+      { d: 'd-one', ms: 6000, h: 'Now, *one place*.', p: 'The inbox, the customer, the tickets and the bot, *side by side*.' }],
+    /* the card: the problem, then the screen that answers it */
+    card: { d: 'd-two', then: { seed: [14, 24, 372, 128], screen: 'desk' } },
+    research: d.research.filter(x => x.d === 'd-two').map(x => ({ ...x, h: 'A person *in between*.' })),
+    decisions: d.decisions.filter(x => x.now.screen === 'desk').map(x => ({ ...x, h: '*One place* for two tools' })),
+    flow: { p: 'From the first message to *a closed case*.', lanes: ['Bot', 'Person', 'Case'], n: [[0, 'Answers first'], [0, 'Passes the chat, with the reason'], [1, 'Continues, with the whole conversation'], [1, 'Opens a ticket from the same chat'], [2, 'Has an owner and a state'], [2, 'Closes when its ticket is solved']] },
+    measured: { p: '*No results to show* for this project.', rows: [] } });
+}
 /* the order of the cases: the last work first */
-const LIST = ['darwoft', 'chek', 'dollarcity', 'customs', 'ey', 'blockchain'].map(id => CASES.find(c => c.id === id)).filter(Boolean);
+const LIST = ['darwoft', 'tool', 'chek', 'dollarcity', 'customs', 'ey', 'blockchain'].map(id => CASES.find(c => c.id === id)).filter(Boolean);
 const keep = x => (live.push(x), x), wipe = () => { live.forEach(x => x.stop ? x.stop() : x()); live = []; };
 const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
 const to = (c, p) => '#' + c.go + (p && p !== 'story' ? '-' + p : ''), nextCase = c => LIST[(LIST.indexOf(c) + 1) % LIST.length];
@@ -62,17 +79,20 @@ function home() {
 /* [name, what it is, result, role]. Only what Federico confirmed. */
 const CARD = {
   darwoft: ['Second Brain', 'Conversational AI for employees', '*UX audit*, through Darwoft, for a fintech', 'Designer'],
+  tool: ['Internal tool', 'Customer support, for a fintech', '*One place* for the chat, the customer and the tickets', 'Designer'],
   chek: ['Chek', 'Digital credit card', '*About 20% better* over 3 months (product team result)', 'Lead'],
   dollarcity: ['DollarCity', 'Store investigations', '*One screen* per case, and less work time', 'Lead'],
   customs: ['Customs El Salvador', 'Import procedures', '*5 procedures*, from paper to digital', 'Lead'],
   ey: ['EY Fabric', 'Technology catalog', '*About 45 points* lower exit at Configure', 'Strategist'],
   blockchain: ['Blockchain 3D', '3D map prototype', '*Validated* by the client, never released', 'Designer']
 };
+/* the scene of a card: the first one of the story with a screen */
+const SHOW = c => c.card || c.story.find(s => s.then);
 /* is the screen of this card a phone? A capture says it with its size */
-const PHONE = c => { const t = c.story.find(s => s.then).then; if (t.cap) return CAPSIZE[t.cap][1] > CAPSIZE[t.cap][0]; const a = APPS[c.id], d = a.screens[t.screen].dev; return (d && d !== 'any' ? d : a.dev) === 'phone'; };
+const PHONE = c => { const t = SHOW(c).then; if (t.cap) return CAPSIZE[t.cap][1] > CAPSIZE[t.cap][0]; const a = APPS[c.id], d = a.screens[t.screen].dev; return (d && d !== 'any' ? d : a.dev) === 'phone'; };
 /* The film of a card: the drawing of the problem, then the screen that answers it grows from it. And again. */
 function film(c, h, wait) {
-  const x = c.story.find(s => s.then); let m = null, d = null, t = 0, on = false;
+  const x = SHOW(c); let m = null, d = null, t = 0, on = false;
   const clean = () => { clearTimeout(t); m?.stop(); m = null; d?.(); d = null; h.innerHTML = ''; h.classList.remove('film'); };
   const screen = delay => { const f = document.createElement('span'); f.className = 'fdl'; f.innerHTML = '<span class="host"></span>'; h.append(f); h.classList.remove('film'); m = x.then.cap ? Shot(f.firstChild, x.then.cap, { pad: 0, delay }) : Engine.mount(f.firstChild, c.id, { min: 500, quiet: 0, delay, state: { ...APPS[c.id].screens[x.then.screen].st, ...x.then } }); return f; };
   const go = () => { clean(); h.classList.add('film'); h.innerHTML = `<span class="z">${scene(DRAW[c.id][x.d])}</span>`; d = draws(h.firstChild); t = setTimeout(() => { const f = screen(780); Birth.grow(f, $('.dr', h), x.then.seed); t = setTimeout(go, 5600); }, 3500); };
