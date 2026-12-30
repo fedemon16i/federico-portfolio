@@ -7,7 +7,7 @@ window.makeWorld = () => {
   let host = null, mode = '', st = {}, act = null, raf = 0, last = 0, clock = 0, dirty = 2, playT = 0, area = null;
   try { R = new T.WebGLRenderer({ antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: !!window.SNAP }); } catch (e) { return null; }
   R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.NoToneMapping;
-  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.domElement.setAttribute('aria-hidden', 'true');
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.domElement.setAttribute('aria-hidden', 'true');
   const C = c => new T.Color(c).convertSRGBToLinear(), V = (x, y, z) => new T.Vector3(x, y, z);
   const M = (c, o) => new T.MeshStandardMaterial({ color: C(c), roughness: 1, metalness: 0, ...o });
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -15,8 +15,8 @@ window.makeWorld = () => {
   const rr = (w, h, r) => { const s = new T.Shape(), a = -w / 2, b = -h / 2; s.moveTo(a + r, b); s.lineTo(a + w - r, b); s.quadraticCurveTo(a + w, b, a + w, b + r); s.lineTo(a + w, b + h - r); s.quadraticCurveTo(a + w, b + h, a + w - r, b + h); s.lineTo(a + r, b + h); s.quadraticCurveTo(a, b + h, a, b + h - r); s.lineTo(a, b + r); s.quadraticCurveTo(a, b, a + r, b); return s; };
   const slab = (w, d, t, r) => { const g = new T.ExtrudeGeometry(rr(w, d, r), { depth: t, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2, curveSegments: 8 }); g.rotateX(-Math.PI / 2); return g; };
 
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(38, 1, .1, 120), hemi = new T.HemisphereLight(0xffffff, 0xd9d6ce, .6), sun = new T.DirectionalLight(0xffffff, .46);
-  sun.position.set(9, 15, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 45 }); sun.shadow.normalBias = .04; sun.shadow.radius = 3;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(38, 1, .1, 120), hemi = new T.HemisphereLight(0xffffff, 0xd9d6ce, .6), sun = new T.DirectionalLight(0xffffff, .7);
+  sun.position.set(9, 15, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 45 }); sun.shadow.normalBias = .04; sun.shadow.radius = 1;
   scene.add(hemi, sun);
 
   /* Buildings: instanced boxes. The windows are drawn in the shader, from world position. */
@@ -28,12 +28,12 @@ window.makeWorld = () => {
       .replace('#include <color_fragment>', '#include <color_fragment>\nfloat w=0.;vec2 q=vec2(0.);if(abs(vN2.y)<.5){q=vec2((abs(vN2.x)>.5?vP.z:vP.x)*5.,vP.y*4.4);vec2 f=fract(q);w=step(.26,f.x)*step(f.x,.82)*step(.3,f.y)*step(f.y,.8);diffuseColor.rgb*=mix(1.,.86,w);}')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.9,.74)*w*night*step(.74,hs(floor(q)))*.42;');
   };
-  /* every building has its 12 edges, as in a line drawing */
+  /* thin edges, only in the pavilions. The city has none: its volumes are read by light and shade */
   const edge = new T.LineBasicMaterial({ color: C('#171A1C'), transparent: true, opacity: .42 });
   const edges = (g, box) => { const v = []; box.forEach(([x, y, z, w, h, d]) => { const p = i => [x + (i & 1 ? w : -w) / 2, y + (i & 2 ? h : -h) / 2, z + (i & 4 ? d : -d) / 2]; [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => v.push(...p(a), ...p(b))); }); const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.add(new T.LineSegments(q, edge)); };
   /* a tree is a sphere on a rod, all of them the same color */
   const trees = (g, list) => {
-    const rod = new T.InstancedMesh(new T.CylinderGeometry(.012, .012, .5, 6), M('#5b6468'), list.length), ball = new T.InstancedMesh(new T.SphereGeometry(.26, 24, 16), M('#a9b8ad'), list.length), m = new T.Matrix4(), q = new T.Quaternion();
+    const rod = new T.InstancedMesh(new T.CylinderGeometry(.012, .012, .5, 6), M('#5b6468'), list.length), ball = new T.InstancedMesh(new T.SphereGeometry(.26, 24, 16), M('#6f9080'), list.length), m = new T.Matrix4(), q = new T.Quaternion();
     list.forEach(([x, y, z, s], i) => { m.compose(V(x, y + .25 * s, z), q, V(1, s, 1)); rod.setMatrixAt(i, m); m.compose(V(x, y + .62 * s, z), q, V(s, s, s)); ball.setMatrixAt(i, m); });
     ball.castShadow = ball.receiveShadow = rod.castShadow = true; g.add(rod, ball);
   };
@@ -41,11 +41,11 @@ window.makeWorld = () => {
   const city = new T.Group(); scene.add(city);
   const CELL = 2.3;
   (() => {
-    add(city, slab(23, 23, .3, .04), '#d8d4ca', 0, -.36, 0).castShadow = false;
+    add(city, slab(23, 23, .3, .04), '#8fa3aa', 0, -.36, 0).castShadow = false;
     const box = [], tr = [], N = 4;
     for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) {
       const x = i * CELL, z = j * CELL, park = (i === -2 && j >= -1 && j <= 1) || (i === 2 && j === 3), plaza = i === 0 && j === 1;
-      add(city, slab(1.8, 1.8, .05, .02), park ? '#d3dad0' : plaza ? '#f4f2ed' : '#eae7df', x, 0, z).castShadow = false;
+      add(city, slab(1.8, 1.8, .05, .02), park ? '#a9c0ac' : plaza ? '#f4f2ed' : '#d5d6d0', x, 0, z).castShadow = false;
       if (park) { for (let k = 0; k < 6; k++) tr.push([x - .55 + (k % 3) * .55, .05, z - .3 + (k > 2) * .6, .8 + rnd() * .3]); continue; }
       if (plaza) { tr.push([x - .6, .05, z - .6, .8], [x + .6, .05, z + .6, .8]); continue; }
       const near = 1 - Math.min(1, Math.hypot(i - .5, j + 1.5) / 5), low = j >= 0 && i > -2 ? .16 : j >= 0 ? .4 : 1, n = rnd() > (low < .3 ? 1 : .55) ? 1 : 2;
@@ -54,8 +54,8 @@ window.makeWorld = () => {
       if (rnd() > .5) tr.push([x + .84, .05, z + .84, .55]);
     }
     const im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), bmat, box.length), m = new T.Matrix4(), q = new T.Quaternion();
-    box.forEach(([x, y, z, w, h, d], i) => { m.compose(V(x, y + .05, z), q, V(w, h, d)); im.setMatrixAt(i, m); im.setColorAt(i, C(['#fbfaf7', '#efece5', '#e2ded4', '#f6f4ef', '#d3cfc5', '#efece5', '#9fb0b8'][(i * 5 + (i >> 2)) % 7])); });
-    im.castShadow = im.receiveShadow = true; city.add(im); edges(city, box.map(b => [b[0], b[1] + .05, ...b.slice(2)])); trees(city, tr);
+    box.forEach(([x, y, z, w, h, d], i) => { m.compose(V(x, y + .05, z), q, V(w, h, d)); im.setMatrixAt(i, m); im.setColorAt(i, C(['#f4f2ed', '#e3e0d7', '#c4d3d6', '#f4f2ed', '#a9bcc4', '#e3e0d7', '#5d7780'][(i * 5 + (i >> 2)) % 7])); });
+    im.castShadow = im.receiveShadow = true; city.add(im); trees(city, tr);
   })();
 
   /* The point of interest: a pin and the post that stands on it. */
@@ -135,8 +135,8 @@ window.makeWorld = () => {
   const dark = () => { const a = document.documentElement.dataset.theme; return a ? a === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
   function light() {
     const n = mode === 'unity' ? !!st.night !== dark() : dark(), bg = n ? '#171A1C' : '#F4F2ED'; night.value = n ? 1 : 0;
-    scene.background = C(bg); scene.fog = mode === 'unity' ? null : new T.Fog(C(bg), 20, 46); edge.color = C(n ? '#F4F2ED' : '#171A1C'); edge.opacity = n ? .22 : .42;
-    hemi.intensity = n ? .2 : .62; hemi.color = C(n ? '#c9d6dc' : '#ffffff'); sun.intensity = n ? .2 : .44; rings.forEach(r => r.material.color = C(n ? '#F4F2ED' : '#17313F'));
+    scene.background = C(bg); scene.fog = mode === 'unity' ? null : new T.Fog(C(bg), 20, 46); edge.color = C(n ? '#F4F2ED' : '#171A1C'); edge.opacity = n ? .14 : .18;
+    hemi.intensity = n ? .24 : .46; hemi.color = C(n ? '#c9d6dc' : '#ffffff'); sun.intensity = n ? .3 : .74; rings.forEach(r => r.material.color = C(n ? '#F4F2ED' : '#17313F'));
   }
   function goal() {
     const v = VIEW[mode] || VIEW.city; let [t, r, phi, th] = v;
