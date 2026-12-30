@@ -1,0 +1,25 @@
+/* Real captures: name and size in pixels. Boxes in the flows use these pixels. Files: img/<name>.webp */
+UI.caps = {
+  "ck-block": [421, 888],
+  "ck-credit": [424, 888],
+  "ck-detail": [421, 888],
+  "ck-due": [422, 886],
+  "ck-help": [422, 888],
+  "ck-home": [533, 1120],
+  "ck-months": [419, 888],
+  "ck-moves": [420, 888],
+  "ck-near": [421, 887],
+  "ck-nfc": [422, 887],
+  "dc-filters-item": [983, 682],
+  "dc-filters": [983, 682],
+  "dc-mine": [1439, 1023],
+  "dc-new": [908, 602],
+  "dc-product-results": [979, 678],
+  "dc-product": [983, 682],
+  "dc-queue": [1440, 1024],
+  "dc-queued": [1440, 1024],
+  "dc-ready": [1440, 1024],
+  "dc-results": [1440, 1024],
+  "dc-review": [1203, 972],
+  "dc-select": [1440, 1024]
+};

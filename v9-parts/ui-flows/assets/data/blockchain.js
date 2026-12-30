@@ -1,0 +1,51 @@
+/* Blockchain 3D. The map is the live 3D world (assets/world.js), with paper interface in front and real media in the story viewer.
+   Reconstructed: the first design files were wireframes, and they are not used here. Media authors: assets/media/CREDITS.md. */
+{
+const { hd, hs, p, foot, btn, r, l, t, msg, kv, chk, seg, f, I } = K;
+const M = UI.base + 'media/', ST = { dive: ['A dive', 'The water was clear all day.', 'VisitUSVI', 'CC BY 3.0', 1], party: ['A party', 'We danced until late.', 'Sdkb', 'CC BY-SA 4.0', 2], dinner: ['A dinner', 'The whole table, together again.', 'Victorgrigas', 'CC BY-SA 3.0', 3] };
+const ov = (...x) => `<div class="k-ov">${x.join('')}</div>`, pill = (x, i = 'arrow-left', e = '') => `<div class="k-pill">${I(i)}<span>${x}</span>${e}</div>`, sheet = (...x) => `<div class="k-sheet">${x.join('')}</div>`, hud = x => `<p class="k-hud">${x}</p>`;
+const media = (on, hot) => `<div class="k-med">${['dive', 'party', 'dinner', 'm1', 'm2', 'm4'].map((k, i) => { const x = `<img src="${M + k}.webp" alt="">${i < 3 ? `<i>${I('play')}</i>` : ''}`; return k === hot ? `<button type="button" data-next aria-label="Choose this video">${x}</button>` : `<span class="${k === on ? 'on' : ''}">${x}</span>`; }).join('')}</div>`;
+const story = (k, next) => `<div class="k-story"><video poster="${M + k}.webp" autoplay muted loop playsinline aria-label="${ST[k][0]}"><source src="${M + k}.webm" type="video/webm"><source src="${M + k}.mp4" type="video/mp4"></video><header><div class="bars">${[1, 2, 3].map(n => `<i class="${n <= ST[k][4] ? 'on' : ''}"></i>`).join('')}</div><div class="by"><i>ME</i><span><b>My place</b><small>1847 Oak Ave</small></span></div></header><footer><p>${ST[k][1]}</p><div><button type="button" data-play aria-label="Pause the video" class="k-btn pl">${I('pause')}</button>${next ? btn(next, 'p', 1) : btn('Back to the map', 'p')}</div><small>Clip: ${ST[k][2]}, ${ST[k][3]}</small></footer></div>`;
+const flat = `<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#E9E6DE" d="M0 0h390v844H0z"/><path fill="#C9D6C6" d="M96 250h110v190H96zM232 500h150v130H232z"/><path fill="#B9CBD3" d="M0 720c90-40 200 30 390-20v144H0z"/><path stroke="#fff" stroke-width="16" fill="none" d="M0 232h390M0 468h390M218 0v720M80 0v700M356 0v690M0 100h390M0 650h390"/><circle cx="150" cy="340" r="12" fill="#17313F"/><circle cx="292" cy="560" r="12" fill="#17313F"/><circle cx="290" cy="160" r="12" fill="#17313F"/></svg>`;
+UI.case('blockchain', { name: 'Blockchain 3D', kind: 'A 3D map where people leave moments', note: 'A validated prototype. Never released.' });
+
+UI.flow('blockchain', 'enter-the-city', { g: 'The map', t: 'Enter the city', does: 'From a pin on a flat map to a street you can walk.', dev: 'phone', steps: [
+  { n: 'A flat map', was: 1, say: 'On a flat map, a place is *only a pin*.', v: () => flat + ov(pill('Search the city', 'magnifying-glass'), `<div style="margin-top:auto">${btn('See it in 3D', 'p', 1).replace('k-btn p', 'k-btn p" style="width:100%')}</div>`) },
+  { n: 'The city', bg: 'city', say: 'In 3D it has *streets and neighbors*.', v: () => ov(pill('Search the city', 'magnifying-glass'), `<div style="margin-top:auto">${btn('Go to a corner', 'p', 1).replace('k-btn p', 'k-btn p" style="width:100%')}</div>`), note: 'Drag the city to turn it.', vals: [['Stories on the street', '3']] },
+  { n: 'A corner', bg: 'post', st: { ph: 7 }, say: 'Somebody left *a moment* on this corner.', v: () => ov(pill('Oak Ave', 'arrow-left'), hud('Left here by My place')) }] });
+
+UI.flow('blockchain', 'search-a-place', { g: 'The map', t: 'Search a place', does: 'The map stays behind, all the time.', dev: 'phone', steps: [
+  { n: 'Results', bg: 'city', say: 'Each result says *where it is*.', v: () => ov(pill('Central Park', 'magnifying-glass'), sheet(hs('3 places'), l(r('map-pin', 'Workout circuit: Yoga', 'Huntington Central Park East', '', '', 1), r('map-pin', 'Meg’s favorite museum', 'Grammy Museum L.A. Live'), r('map-pin', 'My place', '1847 Oak Ave')))), vals: [['Places', '3']] },
+  { n: 'Before you go', bg: 'pin', say: 'You see it on the city *before you enter*.', v: () => ov(pill('Central Park'), sheet(hd('Workout circuit: Yoga', 'A meeting point for the community.'), kv({ Where: 'Central Park East', Inside: '6 screens' }), btn('Enter', 'p', 1))) },
+  { n: 'Inside', bg: 'place', st: { place: 'yoga' }, say: 'And you are *inside*.', v: () => ov(pill('Workout circuit: Yoga'), hud('Drag to look around')) }] });
+
+UI.flow('blockchain', 'leave-a-moment', { g: 'Leave a moment', t: 'Leave a moment', does: 'A place, a video and a name. It stays there.', dev: 'phone', steps: [
+  { n: 'Hold the corner', bg: 'pin', say: '*Hold the corner* where it happened.', v: () => ov(pill('New moment'), hud('Hold the street for a second'), `<div style="margin-top:auto">${btn('Hold here', 'p', 1).replace('k-btn p', 'k-btn p" style="width:100%')}</div>`), note: '[[Hold|Press for one second. It is slower than a tap, so nobody leaves a moment by accident.]] is slower than a tap, on purpose.' },
+  { n: 'Confirm', bg: 'pin', say: 'It confirms *the address*.', v: () => ov(pill('New moment'), sheet(hd('Is it here?', 'Corner of Market St'), kv({ Address: '1847 Oak Ave' }), btn('Yes, here', 'p', 1), btn('Move the pin'))) },
+  { n: 'Choose', say: 'You choose *a video or a photo*.', v: () => K.top('Choose a moment') + K.m(p('From your phone. Three videos, three photos.'), media('', 'dive')) },
+  { n: 'How it stands', bg: 'post', st: { ph: 7, look: 'photo' }, shot: 'photo', say: 'You see how it *stands on the street*.', v: () => ov(pill('New moment'), sheet(hs('How do you want it to look?'), seg(['Video', 'Post', 'Pin'], 1), btn('Use it like this', 'p', 1))) },
+  { n: 'Name it', say: 'A name, and *who can see it*.', v: () => K.top('Name it') + K.m(`<img src="${M}dive.webp" alt="" style="width:9em;border-radius:14px">`, f('Name', 'A dive', { icon: 'check' }), f('What happened', 'The water was clear all day.', { icon: 'check' }), l(chk(1, 'Everybody', '', 'on', 0, 'o'), chk(0, 'Only my friends', '', '', 0, 'o')), foot(btn('Leave it here', 'p', 1))) },
+  { n: 'On the street', bg: 'post', st: { ph: 7 }, say: 'Now it *lives on the corner*.', v: () => ov(hud('Your moment is live')), vals: [['State', 'Live', 'ok']] }] });
+
+UI.flow('blockchain', 'open-a-story', { g: 'Visit', t: 'Open a story', does: 'Real video, full screen, from the street.', dev: 'phone', steps: [
+  { n: 'From the street', bg: 'post', st: { ph: 7 }, say: 'You find it *while you walk*.', v: () => ov(pill('Oak Ave'), `<div style="margin-top:auto">${btn(I('play') + 'Open the story', 'p', 1).replace('k-btn p', 'k-btn p" style="width:100%')}</div>`) },
+  { n: 'A dive', say: 'It was *a dive*.', v: () => story('dive', 'Next story'), vals: [['Story', '1 of 3']], note: 'Real clips, made by other people. They are not from the project.' },
+  { n: 'A party', say: 'The next one, *a party*.', v: () => story('party', 'Next story'), vals: [['Story', '2 of 3']] },
+  { n: 'A dinner', say: 'And *a dinner*.', v: () => story('dinner'), vals: [['Story', '3 of 3']] }] });
+
+const inside = (on, hot) => seg(['Feed', 'Routine', 'About'], on, hot);
+UI.flow('blockchain', 'inside-a-place', { g: 'Visit', t: 'Inside a place', does: 'The screens stand around you.', dev: 'phone', steps: [
+  { n: 'You arrive', bg: 'place', st: { place: 'yoga' }, say: 'The place has *its own world*.', v: () => ov(pill('Workout circuit: Yoga'), sheet(hs('You are inside. Look around, or choose:'), inside(-1, 0))), vals: [['Screens around you', '6']] },
+  { n: 'Feed', bg: 'place', st: { place: 'yoga' }, say: 'What *people left* here.', v: () => ov(pill('Workout circuit: Yoga'), sheet(inside(0, 1), media(''))) },
+  { n: 'Routine', bg: 'place', st: { place: 'yoga' }, say: 'What *you can do* here.', v: () => ov(pill('Workout circuit: Yoga'), sheet(inside(1, 2), l(r('check', 'Warm up', '5 minutes', t('Done', 'ok')), r('play', 'Stretching', '10 minutes', t('Now', 'info')), r('clock', 'Cool down', '5 minutes')))), vals: [['Done', '1 of 3', 'ok']] },
+  { n: 'About', bg: 'place', st: { place: 'yoga' }, say: 'And *where it is*.', v: () => ov(pill('Workout circuit: Yoga'), sheet(inside(2), p('The first of three circuits. A meeting point for the community.'), kv({ Where: 'Central Park East', Open: 'Every day' }))) }] });
+
+UI.flow('blockchain', 'another-world', { g: 'Visit', t: 'Another world', does: 'A museum is not a park. The interface is the same.', dev: 'phone', steps: [
+  { n: 'The places', say: 'Every place, *one press away*.', v: () => K.top('Places') + K.m(l(r('buildings', 'Meg’s favorite museum', 'Grammy Museum L.A. Live', '', 'on', 1), r('flag', 'Workout circuit: Yoga', 'Huntington Central Park East'), r('map-pin', 'My place', '1847 Oak Ave'))) },
+  { n: 'The museum', bg: 'place', st: { place: 'museum' }, shot: 'museum', say: 'Another world, *the same three words*.', v: () => ov(pill('Meg’s favorite museum'), sheet(hs('If you love music, this place is yours.'), inside(-1))) }] });
+
+const ed = (sel, pos, hot) => `<div class="k-ed"><header>${I('cube')}Workout circuit: Yoga<span>${t('Same project, design and code', 'none')}</span></header><div><h4>In this world</h4>${['Terrain', 'Trees', 'Light', 'Feed', 'Reel', 'Routine', 'About'].map(x => x === hot ? `<button type="button" data-next class="tr">${I('squares-four')}${x}</button>` : `<div class="tr ${x === sel ? 'on' : ''}">${I(['Terrain', 'Trees', 'Light'].includes(x) ? 'cube' : 'squares-four')}${x}</div>`).join('')}</div><div class="us k-3d"></div><div><h4>Selected</h4>${K.h(sel)}${kv({ Position: pos, Scale: '1, 1, 1', Active: 'Yes' })}</div></div>`;
+UI.flow('blockchain', 'how-it-was-built', { g: 'How it was built', t: 'The world and its screens', does: 'Each object in the world has a flat screen.', dev: 'web', steps: [
+  { n: 'One world', bg: 'unity', st: { sel: 'Feed', place: 'yoga' }, say: 'The same place, as *a world* and as screens.', v: () => ed('Feed', '-4.2, 1.6, 0.9', 'About'), vals: [['Screens', '6']] },
+  { n: 'One screen', bg: 'unity', st: { sel: 'About', place: 'yoga' }, say: 'Choose a screen, and *the camera goes to it*.', v: () => ed('About', '4.2, 1.6, 0.9'), note: 'Design and development looked at the same thing.' }] });
+}
