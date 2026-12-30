@@ -11,7 +11,7 @@ let live = [], cur = null, path = 'story';
   const feats = a.feats.filter(f => f.id.startsWith('tool-')).map(f => ({ ...f, main: f.side === 'after', t: up(f.t.replace(/^Internal tool(, before)?: /, '')), does: f.does.map(t => t.replace('A separate project, for', 'For')) }));
   APPS.tool = { ...a, name: 'Internal tool', url: 'Internal tool', start: { ...a.start, screen: 'desk' }, feats };
   DRAW.tool = DRAW.darwoft; FLOWS.tool = feats.map((f, i) => ({ ...f, feat: i }));
-  CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Internal tool', kind: 'Customer support', plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
+  CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Customer Experience Internal Tools', kind: 'Customer support', role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Oct to Dec, year to be confirmed'], plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
     story: [
       { d: 'd-two', ms: 6000, h: 'Two tools, *one customer*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*.' },
       { d: 'd-one', ms: 6000, h: 'Now, *one place*.', p: 'The inbox, the customer, the tickets and the bot, *side by side*.' }],
@@ -28,7 +28,9 @@ const keep = x => (live.push(x), x), wipe = () => { live.forEach(x => x.stop ? x
 const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
 const to = (c, p) => '#' + c.go + (p && p !== 'story' ? '-' + p : ''), nextCase = c => LIST[(LIST.indexOf(c) + 1) % LIST.length];
 const DOWN = '<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>';
-const PDF = (f, t, c = '') => `<a class="btn ${c}" href="../cv-draft/v3/${f}.pdf" download="Federico-Monroy-${f === 'cv-ats' ? 'CV-ATS' : 'CV'}.pdf" aria-label="${t}, PDF">${DOWN}${t}</a>`;
+/* the CV opens as a page (#cv). The PDF is that page, printed: see "print" in css/site.css */
+const CVB = (c = '') => `<a class="btn ${c}" href="#cv">${DOWN}Download CV</a>`;
+const PDF = (href, name, t, c = '') => `<a class="btn ${c}" href="../cv-draft/${href}" download="${name}">${DOWN}${t}</a>`;
 const NEXT = t => t + I('arrow-right');
 
 /* The caption, the same one in every place: the name on the left, a measure on the right. No numbers. */
@@ -58,7 +60,7 @@ const LINE = a => a.map(l => `<span class="ln">${l.split(' ').map(w => { const k
 const WAS = [80, 72, 64, 22, 18], NOW = [80, 72, 64, 58, 52];
 const FIG5 = `<div class="fg" data-s="0" aria-hidden="true"><i class="lost"></i>${WAS.map((a, k) => `<i class="br" style="--x:${k};--a:${a};--b:${NOW[k]}"></i>`).join('')}<i class="neu"></i><span class="mz"><b>After</b><b>Before</b></span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 ${100 - NOW[0]}${NOW.map((h, k) => `L${k * 20 + 10} ${100 - h}`).join('')}L100 ${100 - 49}"/></svg>${NOW.map((h, k) => [0, 1, 2].map(j => `<i class="ev ${j ? 's' : ''}" style="--x:${k};--b:${h - j * (9 + (k * 5 + j * 3) % 8)};--n:${k}"></i>`).join('')).join('')}<i class="ball"></i><span class="fg-l"><i></i><b></b></span></div>`;
 function home() {
-  main.innerHTML = `<section class="hm" aria-label="Federico Monroy"><div class="hm-t"><h1><span class="vh">Finding problems. Finding and solutioning problems. Design, measuring. Behavioral analytics.</span><span class="wd" aria-hidden="true"></span></h1><ul class="sks">${DOES.map(t => `<li>${t}</li>`).join('')}</ul><nav class="go3" aria-label="Start"><a class="btn pr" href="#story">Story</a><a class="btn" href="#about">About</a>${PDF('cv-v3', 'Download CV')}</nav></div>${FIG5}</section>`;
+  main.innerHTML = `<section class="hm" aria-label="Federico Monroy"><div class="hm-t"><h1><span class="vh">Finding problems. Finding and solutioning problems. Design, measuring. Behavioral analytics.</span><span class="wd" aria-hidden="true"></span></h1><ul class="sks">${DOES.map(t => `<li>${t}</li>`).join('')}</ul><nav class="go3" aria-label="Start"><a class="btn pr" href="#story">Story</a><a class="btn" href="#about">About</a>${CVB()}</nav></div>${FIG5}</section>`;
   const W = $('.wd'), F = $('.fg'), ball = $('.ball'), lab = $('.fg-l b'); let at = -1, t = 0;
   const xy = (x, h) => `translate(calc(${x}cqw - 50%),${-h}cqh)`;
   const RUN = [[[-8, 80], [10, 80], [30, 72], [50, 64], [70, 64], [70, 22]], [[70, 22], [70, 58], [90, 52]], [[90, 52], [110, 52]], [[-8, 80], ...NOW.map((h, k) => [k * 20 + 10, h])]], MS = [2100, 1500, 700, 2600], WAIT = [700, 200, 0, 900];
@@ -78,8 +80,8 @@ function home() {
 /* ---------- the index: one grid. A card has a film of the case, one result, one word for the role, and two ways in ---------- */
 /* [name, what it is, result, role]. Only what Federico confirmed. */
 const CARD = {
-  darwoft: ['Second Brain', 'Conversational AI for employees', '*UX audit*, through Darwoft, for a fintech', 'Designer'],
-  tool: ['Internal tool', 'Customer support, for a fintech', '*One place* for the chat, the customer and the tickets', 'Designer'],
+  darwoft: ['Second Brain audit', 'Darwoft', 'A fast-growing fintech client: *conversational AI audit* and internal tools.', 'Designer'],
+  tool: ['Customer Experience Internal Tools', 'Darwoft', 'The same client: *solutions proposed* for orders, tickets and chat, together.', 'Designer'],
   chek: ['Chek', 'Digital credit card', '*About 20% better* over 3 months (product team result)', 'Lead'],
   dollarcity: ['DollarCity', 'Store investigations', '*One screen* per case, and less work time', 'Lead'],
   customs: ['Customs El Salvador', 'Import procedures', '*5 procedures*, from paper to digital', 'Lead'],
@@ -99,7 +101,7 @@ function film(c, h, wait) {
   return { start() { if (on) return; on = true; clean(); if (still.matches || held) screen(0); else t = setTimeout(go, wait); }, hold() { if (!on) return; clean(); screen(0); settle(h); }, play() { if (on) go(); }, stop() { on = false; clean(); } };
 }
 function cases() {
-  main.innerHTML = `<section class="ixg" aria-labelledby="ix-t"><h1 id="ix-t">Cases</h1><ul>${LIST.map(c => { const [n, k, r, o] = CARD[c.id]; return `<li class="cd ${PHONE(c) ? 'ph' : ''}" style="${FIELD(c)}"><span class="pv" aria-hidden="true" inert></span><header><h2>${n}</h2><span>${o}</span></header><p class="cd-k">${k}</p><p class="cd-r">${KEY(r)}</p><nav aria-label="${n}"><a href="${to(c)}" aria-label="${n}, Story">Story</a><a href="${to(c, 'product')}" aria-label="${n}, See the case">See the case${I('arrow-right')}</a></nav></li>`; }).join('')}</ul></section>`;
+  main.innerHTML = `<section class="ixg" aria-labelledby="ix-t"><h1 id="ix-t">Cases</h1><ul>${LIST.map(c => { const [n, k, r, o] = CARD[c.id]; return `<li class="cd ${PHONE(c) ? 'ph' : ''}" style="${FIELD(c)}"><span class="pv" aria-hidden="true" inert></span><header><h2>${n}</h2><span>${o}</span></header><p class="cd-k${k === 'Darwoft' ? ' co' : ''}">${k}</p><p class="cd-r">${KEY(r)}</p><nav aria-label="${n}"><a href="${to(c)}" aria-label="${n}, Story">Story</a><a href="${to(c, 'product')}" aria-label="${n}, See the case">See the case${I('arrow-right')}</a></nav></li>`; }).join('')}</ul></section>`;
   const V = $$('.pv').map((h, k) => mover(film(LIST[k], h, 300 + k * 650)));
   /* a film runs only while it is on the screen */
   const see = new IntersectionObserver(E => E.forEach(e => { const v = V[$$('.pv').indexOf(e.target)]; if (v) e.isIntersecting ? v.start() : v.stop(); }), { rootMargin: '40px' }); $$('.pv').forEach(h => see.observe(h)); keep(() => see.disconnect());
@@ -121,44 +123,50 @@ const USE = [
   ['AI engineering', 'I use Claude Code *every day*, and I direct agents for work with many steps. My prototypes are in code.', [['anthropic', 'Claude Code'], ['openai', 'Codex'], ['cursor', 'Cursor']]],
   ['Handing over', 'I ship design work *as branches* that engineers can compare with the current version, and I hand over the Figma files.', [['github', 'GitHub'], ['figma', 'Figma']]]];
 function about() {
-  const X = [['Senior Product Designer', 'Darwoft', 'FinTech', '2026'], ['Senior UX and Product Strategist', 'Globant: Ernst & Young, Blockchains Inc.', 'Enterprise, 3D maps', '2023 to 2026'], ['Lead Product Designer', 'Applaudo Studios: DollarCity, Chek, Customs El Salvador', 'Retail, FinTech, government', '2021 to 2025'], ['Product Designer', 'Taxsynapse', 'Government', '2021 to 2022']];
-  main.innerHTML = `<div class="pg ab">${HD('About', 'I find where people stop, and I work on that step.', `<p class="lead">I use product analytics and user research to locate the drop-off, I design the step again, and I measure it after the release.</p>${FACTS}<div class="mail">${PDF('cv-v3', 'Download CV', 'pr')}${MAIL}${LINKS}</div>`)}
+  const X = [['Senior Product Designer', 'Darwoft, for a fast-growing fintech client: conversational AI audit (Second Brain) and internal tools', 'FinTech', 'Year to be confirmed'], ['Senior UX and Product Strategist', 'Globant: Ernst & Young, Blockchains Inc.', 'Enterprise, 3D maps', '2023 to 2026'], ['Lead Product Designer', 'Applaudo Studios: DollarCity, Chek, Customs El Salvador, Forecast', 'Retail, FinTech, government, workforce', '2021 to 2025'], ['Product Designer', 'Taxsynapse', 'Government', '2021 to 2022']];
+  main.innerHTML = `<div class="pg ab">${HD('About', 'I find where people stop, and I work on that step.', `<p class="lead">I use product analytics and user research to locate the drop-off, I design the step again, and I measure it after the release.</p>${FACTS}<div class="mail">${CVB('pr')}${MAIL}${LINKS}</div>`)}
   ${SEC('What I use, and how', `<ul class="use">${USE.map(([t, p, L]) => `<li><h3>${t}</h3><p>${KEY(p)}</p><div class="tools">${L.map(([l, n]) => `<span>${l ? logo(l) : ''}${n}</span>`).join('')}</div></li>`).join('')}</ul><p class="lk2"><a href="#work">How I work${I('arrow-right')}</a></p>`)}
-  ${SEC('CV, in short', `<ul class="xs">${X.map(([a, b, s, d]) => `<li><b>${a}</b><span>${b}</span><span>${s}</span><small>${d}</small></li>`).join('')}</ul><p class="lk2"><a href="#cv">Read the CV${I('arrow-right')}</a><a href="#credits">Media credits${I('arrow-right')}</a></p>`)}</div>`;
+  ${SEC('CV, in short', `<ul class="xs">${X.map(([a, b, s, d]) => `<li><b>${a}</b><span>${b}</span><span>${s}</span><small>${d.replace(/to be confirmed/, '<span class="tbc">to be confirmed</span>')}</small></li>`).join('')}</ul><p class="lk2"><a href="#cv">Read the CV${I('arrow-right')}</a><a href="#credits">Media credits${I('arrow-right')}</a></p>`)}</div>`;
   copyOn();
 }
 
-/* ---------- CV: only facts that Federico confirmed. It says the same as the PDF. ---------- */
-/* One row per product: [title, company, sector, dates, case, what I did] */
+/* ---------- CV: the published resume and the v3 CV. Only confirmed facts; a figure without a source says "to be confirmed" ---------- */
+/* [company, role, dates, context, projects]. A project: [name, dates, case, what I did] */
 const JOBS = [
-  ['Senior Product Designer', 'Darwoft', 'FinTech', 'Oct to Dec 2026, remote', 'brain', [
-    'Contractor through Darwoft, a consultancy, for a fintech company. Its name is withheld.',
-    'Audited Second Brain, the conversational AI product that its employees use for work and tickets: concepts, perceptions, usability, severity, and inputs for consistency.',
-    'Designed the integration model for internal tools: a WhatsApp chat and the company’s own app.',
-    'Worked on the internal tool for customer support cases, and on credit products for a digital bank.',
-    'Proposed a step-by-step path to one design system.']],
-  ['Senior UX and Product Strategist', 'Globant, for Ernst & Young', 'Enterprise', 'Oct 2024 to Oct 2026, hybrid', 'ey', [
-    'Began with end-to-end research on internal developer assets, and UI audits on key consumption journeys.',
-    'Instrumented a shared catalog in Pendo, end to end.',
-    'Designed from measured findings, shipped UI with Figma Make, Replit and Factory.ai, and measured again: the exit rate at the Configure step fell by about 45 percentage points.',
-    'Tax platform: owned the design system and the requirements of a new AI platform, with a multidisciplinary team.',
-    'Set up Qualtrics and Pendo for funnels, usage and feedback during a platform migration.']],
-  ['Senior UX and Product Strategist', 'Globant, for Blockchains Inc.', '3D maps', 'Sep 2023 to Sep 2024, hybrid', 'blockchain', [
-    'Took mobile-first experiences to desktop, and prototyped a 2D and 3D map feature. The client tested it and validated it. It was never released.',
-    'Designed how to place a point of interest in a live 3D city, publish media, and connect the owner with the visitor. Figma, Spline and Unity.']],
-  ['Lead Product Designer', 'Applaudo Studios, for DollarCity and Dollarama', 'Retail', '2021 to 2025, remote', 'dollarcity', [
-    'Redesigned the work of telemarketers and fraud reviewers, with contextual inquiry and usability tests.',
-    'Defined 4 user roles: reviewer, senior, auditor and directive.',
-    'Put the video, the receipt and the status of a case on one screen. The work improved work time. Time saved: to be confirmed.']],
-  ['Lead Product Designer', 'Applaudo Studios, for Chek (Banco Ripley)', 'FinTech', '2021 to 2025, remote', 'chek', [
-    'Led the design of the virtual credit card launch, and extended the design system.',
-    'Built the event funnels, with 11 events instrumented before the launch.',
-    'Onboarding: about 20% better over 3 months (product team result).']],
-  ['Lead Product Designer', 'Applaudo Studios, for Customs El Salvador', 'Government', '2021 to 2025, remote', 'customs', [
-    'Took 5 manual procedures to digital: one form, one approval and one pass that the officer scans at the border.',
-    'Led the design team, and applied the PrimeNG design system in Figma.']],
-  ['Lead Product Designer', 'Applaudo Studios, for Forecast', 'Workforce', '2021 to 2025, remote', '', ['Designed workforce modules inside an established design system.']],
-  ['Product Designer', 'Taxsynapse', 'Government', 'Mar 2021 to Oct 2022, remote', '', ['Led the design of 3 government products, for Buenos Aires, Jujuy and Misiones, with one design system and usability tests against public-sector standards.']]
+  ['Darwoft', 'Senior Product Designer', 'Oct to Dec, year to be confirmed', 'Remote. For a fast-growing fintech client, name withheld. Two projects.', [
+    ['Second Brain audit', 'Conversational AI', 'brain', [
+      'Led the UX audit of the conversational AI that employees use for their work and their tickets: concepts, perceptions and usability.',
+      'Turned the findings into inputs for consistency, and proposed a step-by-step path to one design system.']],
+    ['Customer Experience Internal Tools', 'Customer support', 'tool', [
+      'Helped to propose solutions for the tools of the people who serve the customer: orders, transactions, compliance tickets and follow-ups, together with a chat.',
+      'Designed the integration model: a WhatsApp chat and the company’s own app.',
+      'Worked on credit products for a digital bank.']]]],
+  ['Globant', 'Senior UX and Product Strategist', 'Sep 2023 to Oct 2026', 'Hybrid. Two clients.', [
+    ['EY Fabric, for Ernst & Young', 'Oct 2024 to Oct 2026', 'ey', [
+      'Began with end-to-end research on internal developer assets, and UI audits on key consumption journeys.',
+      'Instrumented a shared catalog in Pendo, end to end, and linked its use to product and engineering priorities.',
+      'Designed from measured findings, shipped UI with Figma Make, Replit and Factory.ai, and measured again: the exit rate at the Configure step fell by *about 45 percentage points*.',
+      'Set up Qualtrics and Pendo for funnels, usage and feedback during a platform migration.',
+      'Tax platform: owned the design system and the requirements of a new AI platform.']],
+    ['3D map, for Blockchains Inc.', 'Sep 2023 to Sep 2024', 'blockchain', [
+      'Took mobile-first experiences to desktop, and prototyped a 2D and 3D map feature. The client tested it with users and validated it. It was never released.',
+      'Designed how to place a point of interest in a live 3D city, publish media, and connect the owner with the visitor. Figma, Spline and Unity.']]]],
+  ['Applaudo Studios', 'Lead Product Designer', 'Sep 2021 to Jul 2025', 'Remote, external consultant. Four products.', [
+    ['DollarCity and Dollarama', 'Retail', 'dollarcity', [
+      'Redesigned the work of telemarketers and fraud reviewers, with contextual inquiry and usability tests.',
+      'Defined *4 user roles*, and put the video, the receipt and the status of a case on one screen.',
+      'Time saved: to be confirmed.']],
+    ['Chek, for Banco Ripley', 'FinTech', 'chek', [
+      'Led the design team on the launch of the virtual credit card, and extended the design system.',
+      'Built the event funnels, with *11 events* defined before the launch.',
+      'Onboarding: *about 20% better* over 3 months (product team result).']],
+    ['Customs El Salvador', 'Government', 'customs', [
+      'Took *5 manual procedures* to digital: one form, one approval and one pass that the officer scans at the border.',
+      'Led the design team, and applied the PrimeNG design system in Figma.',
+      'Value of the expansion after the first version: to be confirmed.']],
+    ['Forecast', 'Workforce', '', ['Designed workforce modules inside an established design system.']]]],
+  ['Taxsynapse', 'Product Designer', 'Mar 2021 to Oct 2022', 'Remote.', [
+    ['Government software', 'Buenos Aires, Jujuy, Misiones', '', ['Led the design of the products, with one design system and usability tests against public-sector standards.']]]]
 ];
 const RES = [['About 45 points', 'lower exit rate at the Configure step, in Pendo', 'ey-detail', 'EY Fabric'], ['About 20%', 'better onboarding over 3 months (product team result)', 'chek-detail', 'Chek'], ['4 roles', 'in one tool: reviewer, auditor, senior, directive', 'dollarcity-detail', 'DollarCity'], ['5 procedures', 'of customs, from paper to digital', 'customs-detail', 'Customs']];
 /* [logo or nothing, name, tooltip] */
@@ -168,15 +176,16 @@ const SKILL = [
   ['Engineering and AI tools', 'code', [['anthropic', 'Claude Code every day'], ['openai', 'Codex'], ['cursor', 'Cursor'], ['github', 'Git and GitHub', 'Branches, commits and pull requests.'], ['', 'AI agents', 'And orchestration of agents for work with many steps.'], ['', 'HTML, CSS and JavaScript'], ['figma', 'Figma Make'], ['', 'Replit'], ['', 'Factory.ai'], ['vercel', 'v0'], ['bolt', 'Bolt']]],
   ['3D and spatial interfaces', 'cube', [['spline', 'Spline'], ['unity', 'Unity'], ['', 'Three.js']]]];
 const MAIL = `<div class="mail"><code>fedemon16i@gmail.com</code><button type="button" class="btn" data-copy>${I('copy')}<span>Copy</span></button></div>`;
-const copyOn = () => $('[data-copy]').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('fedemon16i@gmail.com'); b.lastChild.textContent = 'Copied'; } catch (x) { getSelection().selectAllChildren($('.mail code')); b.lastChild.textContent = 'Selected. Copy it.'; } });
+const copyOn = () => $('[data-copy]').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('fedemon16i@gmail.com'); b.lastChild.textContent = 'Copied'; } catch (x) { getSelection().selectAllChildren($('.mail code,.cti a')); b.lastChild.textContent = 'Selected. Copy it.'; } });
 function cv() {
   const hue = k => { const c = CASES.find(x => x.go === k); return c ? ` style="${FIELD(c)}"` : ''; };
-  main.innerHTML = `<article class="pg cv">${HD('CV', 'Senior Product Designer', `<div class="mail">${PDF('cv-v3', 'Download CV', 'pr')}${PDF('cv-ats', 'Download ATS version')}</div><p class="lead">I locate <b class="key">drop-off</b> with analytics and research, redesign the step, and measure it again after the release. I ship design work <b class="key">as branches</b> that engineers can compare, and I hand over the Figma files.</p><ul class="fcs">${[['map-pin', 'Córdoba, Argentina'], ['translate', 'Spanish: native. English: C2'], ['briefcase', 'Open to remote and LATAM contractor roles']].map(([i, t]) => `<li>${I(i)}<span>${t}</span></li>`).join('')}</ul><div class="mail">${MAIL}${LINKS}</div>`)}
-  ${SEC('Experience', `<ul class="xr">${JOBS.map(([r, co, s, d, k, B], n) => `<li><h3>${r}</h3><p>${co}</p><p>${s}</p><small>${d}</small><div class="xr-a"><button type="button" data-did aria-expanded="false" aria-controls="did-${n}" aria-label="What I did, ${co}">${I('plus')}What I did</button>${k ? `<a href="#${k}-product" aria-label="See the case, ${co}">See the case${I('arrow-right')}</a>` : ''}</div><ul class="xr-d" id="did-${n}" hidden>${B.map(x => `<li>${KEY(x)}</li>`).join('')}</ul></li>`).join('')}</ul>`)}
+  const did = t => KEY(t).replace('to be confirmed', '<span class="tbc">to be confirmed</span>');
+  main.innerHTML = `<article class="pg cv"><header class="hd1"><div class="cpt"><span><i class="sqr"></i>CV</span><span>Senior Product Designer</span></div><h1>Federico Monroy</h1><div class="mail np">${PDF('v4/Federico_Monroy_CV.pdf', 'Federico_Monroy_CV.pdf', 'Download PDF', 'pr')}${PDF('v3/cv-ats.pdf', 'Federico_Monroy_CV_ATS.pdf', 'Download ATS version')}<button type="button" class="btn" data-copy>${I('copy')}<span>Copy the email</span></button></div><p class="lead">I locate <b class="key">drop-off</b> with analytics and research, redesign the step, and measure it again after the release. I ship design work <b class="key">as branches</b> that engineers can compare, and I hand over the Figma files.</p><ul class="cti">${[['mailto:fedemon16i@gmail.com', 'fedemon16i@gmail.com'], ['https://fedemon16i.github.io/federico-portfolio/', 'fedemon16i.github.io/federico-portfolio'], ['https://www.linkedin.com/in/federico-monroy-1b6b2ba0/', 'linkedin.com/in/federico-monroy-1b6b2ba0'], ['https://github.com/fedemon16i', 'github.com/fedemon16i']].map(([h, t]) => `<li><a href="${h}"${h[0] === 'h' ? ' target="_blank" rel="noopener"' : ''}>${t}</a></li>`).join('')}</ul><ul class="fcs">${[['map-pin', 'Córdoba, Argentina'], ['translate', 'Spanish: native. English: C2'], ['briefcase', 'Open to remote and LATAM contractor roles']].map(([i, t]) => `<li>${I(i)}<span>${t}</span></li>`).join('')}</ul></header>
+  ${SEC('Experience', `<ol class="em">${JOBS.map(([co, r, d, x, P]) => `<li><header><h3>${co}</h3><p><b>${r}</b>${x}</p><small>${did(d)}</small></header><ul class="pj">${P.map(([n, w, k, B]) => `<li><div><h4>${n}</h4><small>${w}</small>${k ? `<a class="np" href="#${k}-product" aria-label="See the case, ${n}">See the case${I('arrow-right')}</a>` : ''}</div><ul class="xr-d">${B.map(t => `<li>${did(t)}</li>`).join('')}</ul></li>`).join('')}</ul></li>`).join('')}</ol>`)}
   ${SEC('Selected results', `<ul class="rs">${RES.map(([b, s, h, n]) => `<li${hue(h.split('-')[0])}><a href="#${h}"><small>${n}</small><span><b>${b}</b>${s}</span></a></li>`).join('')}</ul>`)}
   ${SEC('Skills', `<dl class="sk">${SKILL.map(([a, i, L]) => `<dt>${I(i)}${a}</dt><dd><ul class="chs">${L.map(([l, t, tip]) => `<li>${l ? logo(l) : ''}<span>${t}</span>${tip ? Read.info(tip) : ''}</li>`).join('')}</ul></dd>`).join('')}</dl>`)}
   ${SEC('Education', `<dl class="sk"><dt>${I('graduation-cap')}Bachelor’s Degree in Industrial Design</dt><dd>National University of Córdoba, 2020</dd><dt>${I('books')}Interaction Design Foundation</dt><dd><ul class="chs">${['UX Design', 'Design Thinking', 'HCI', 'User Research Methods'].map(t => `<li><span>${t}</span></li>`).join('')}</ul></dd><dt>${I('books')}Other programs</dt><dd><ul class="chs">${['HAZ! Product Design Program', 'Uxcel UX/UI Foundations', 'Design Labs Advanced UX'].map(t => `<li><span>${t}</span></li>`).join('')}</ul></dd></dl>`)}</article>`;
-  copyOn(); $('.xr').addEventListener('click', e => { const b = e.target.closest('[data-did]'); if (!b) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).hidden = !o; });
+  copyOn();
 }
 /* The only real photos and clips are inside the places of the Blockchain map. */
 function credits() {

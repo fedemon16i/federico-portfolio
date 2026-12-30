@@ -53,4 +53,19 @@ Ya no se muestran: `CAPS()` devuelve una lista vacía y todos los flujos usan la
 2. `css/read.css`: quedó sin uso lo de la home de v9 (`.home`, `.hero`, `.hilo`, `.ixh`, `.cxh`, `.cx*`, `.qv*`, `.jb`, `.all`).
 3. `js/read.js`: `Read.panel` ya no se usa.
 4. `css/site.css` (mío): faltan borrar los estilos de caso de v9 (`.case`, `.sum`, `.chap`, `.sch`, `.ix`, `.lanes`) cuando `CasePage` esté cerrada.
-5. Con Federico: el sitio dice «Chek», no «Check». El PDF del CV no menciona el 20 % en 3 meses ni la entrega en branches.
+5. Resuelto: se escribe «Chek», y el PDF v4 ya dice el 20 % en 3 meses y la entrega en branches.
+
+---
+
+# Cambios del 30 de diciembre (Darwoft y CV)
+
+## Hecho en el shell
+
+- El índice tiene dos tarjetas de Darwoft: «Second Brain audit» (`#brain`) y «Customer Experience Internal Tools» (`#tool`). Es la misma empresa y el mismo cliente. El año de ingreso queda `to be confirmed`: el CV v3 dice 2026.
+- «Download CV» abre `#cv`, que muestra el CV completo. El PDF, `cv-draft/v4/Federico_Monroy_CV.pdf`, es esa misma página impresa con los estilos `@media print` de `css/site.css`. Si cambia el texto del CV, hay que generarlo de nuevo.
+
+## Pedidos a los agentes de casos
+
+1. **`js/cases.js`, caso `darwoft`:** `name` pasa a `Second Brain audit`. En `role` y `sum`, la empresa pasa a `Darwoft, for a fast-growing fintech, name withheld` y la fecha a `Oct to Dec, year to be confirmed`. Sin nombrar al cliente.
+2. **`js/app-darwoft.js`, herramienta interna:** `#tool` toma los flujos con `id` que empieza en `tool-`, la investigación con `d: 'd-two'` y la decisión con `now.screen: 'desk'`. Mantener esos nombres.
+3. **Todos los casos:** no usar +15 %, 50 % ni 500K. DollarCity y Customs dicen `to be confirmed`; Chek usa `About 20% better over 3 months (product team result)`.
