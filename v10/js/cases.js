@@ -69,6 +69,8 @@ window.CASES = [
   sum: ['One case needed *around 50 open tabs.*', '*Lead product designer.* Applaudo Studios, for DollarCity and Dollarama, 2023.', '*Improved work time*, with one screen per case. Time saved: ' + TBC + '.'],
   role: ['Lead product designer', 'Applaudo Studios, for DollarCity and Dollarama', '2023'],
   res: ['Improved work time', 'one screen per case', 'The time it saves is ' + TBC + '.'],
+  /* the earlier screens, from the design file. They are never in the product stage */
+  gallery: ['dc-filters', 'dc-filters-item', 'dc-results', 'dc-select', 'dc-queued', 'dc-ready', 'dc-review', 'dc-product', 'dc-new', 'dc-queue'],
   story: [
     { d: 'shift', h: 'The day starts with *an alarm*.', p: 'An agent monitors the stores from a desk. Something happened in one of them, and the agent finds out what.' },
     { d: 'sea', h: 'Around *50 tabs* open.', p: 'Sales in one, video in another, notes in a third one. The filters start from zero in each session.', note: ['An approximate count', 'Around 50 is an approximate count.'], then: { seed: [14, 24, 364, 232], screen: 'case', v: 'play', say: 'The four sources, together' } },
@@ -235,10 +237,12 @@ const detail = c => `<dl class="cp-ro"><div><dt>Role</dt><dd>${c.role[0]}</dd></
 window.CasePage = (main, c, { path = '', next } = {}) => {
   const live = [], keep = x => (live.push(x), x), nx = next || CASES[(CASES.indexOf(c) + 1) % CASES.length], res = PLAIN(c.name);
   main.innerHTML = `<article class="cp" style="${LOOK(c)}" data-case="${c.id}"><h1 class="cp-n"><i class="sqr"></i>${res}<span>${c.kind}</span></h1><section class="cp-fm cp-st" aria-label="Story"></section><section class="cp-pr" id="product" aria-label="Product"></section>
+  ${c.gallery ? `<details class="cp-dt cp-ga"><summary><h2>Explorations · Wireframes · Figma</h2><span>${c.gallery.length} earlier screens</span>${I('plus')}</summary><ul>${c.gallery.map(k => `<li><button type="button" data-k="${k}" aria-label="${CAPNAME[k]}, open larger"><img src="img/ui/${k}.webp" width="${CAPSIZE[k][0]}" height="${CAPSIZE[k][1]}" loading="lazy" alt="Earlier design: ${CAPNAME[k]}"></button><span>${CAPNAME[k]}</span></li>`).join('')}</ul><dialog class="cp-full cp-big" aria-label="Earlier design"></dialog></details>` : ''}
   <details class="cp-dt" id="detail"><summary><h2>Detail</h2><span>Research, decisions and measures</span>${I('plus')}</summary><div class="cp-db"></div></details><nav class="cp-nx" aria-label="Next case"><a href="#${nx.go}"><small>Next case</small><b>${nx.name}</b>${I('arrow-right')}</a></nav></article>`;
-  const P = $('.cp-pr', main), T = $('.cp-dt', main), to = e => e.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+  const P = $('.cp-pr', main), T = $('#detail', main), G = $('.cp-ga', main), to = e => e.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
   const fill = () => { const b = $('.cp-db', T); if (b.firstChild) return; b.innerHTML = detail(c); if (c.research?.length) keep(film($('.cp-fm', b), c, c.research, { label: 'Detail', unit: 'Note', end: ['Decisions', () => to($('.cp-de', b).parentNode)] })); $$('.cp-p,.cp-de dd', b).forEach(e => Read.terms(e)); };
   const more = () => { T.open = true; fill(); to(T); };
+  if (G) { const D = $('dialog', G); G.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { D.innerHTML = `<div class="cpt"><span>${CAPNAME[b.dataset.k]}</span><button type="button" class="cp-f" data-x>${I('x')}Close</button></div><div class="cp-im">${b.innerHTML}</div>`; D.showModal(); } else if (e.target === D || e.target.closest('[data-x]')) D.close(); }); keep({ stop: () => D.open && D.close() }); }
   T.addEventListener('toggle', () => T.open && fill());
   keep(film($('.cp-st', main), c, c.story, { label: 'Story', unit: 'Scene', end: ['The product', () => to(P)] })); keep(product(P, c, more));
   if (/^(product|try|ui)$/.test(path)) P.scrollIntoView({ block: 'start' }); if (path === 'detail') { T.open = true; fill(); T.scrollIntoView({ block: 'start' }); }

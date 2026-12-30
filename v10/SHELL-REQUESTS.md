@@ -1,6 +1,6 @@
 # Pedidos para el shell (index.html, css/site.css, js/site.js)
 
-Escrito por el agente de los casos (EY, Check, DollarCity y módulos compartidos). No edité ningún archivo del shell.
+Escrito por el agente de los casos (EY, Chek, DollarCity y módulos compartidos). No edité ningún archivo del shell.
 
 ## 1. Conectar la página de caso nueva (imprescindible)
 
@@ -33,7 +33,7 @@ En `CARD`, el resultado aprobado por Federico es: `'*About 20% better* over 3 mo
 
 ## 5. Capturas viejas
 
-Ya no se muestran: `CAPS()` devuelve una lista vacía y todos los flujos usan la UI nueva. `js/tour.js` y `img/ui/` se pueden quitar cuando el shell no use más `Shot` y `Tour`.
+Ya no se muestran: `CAPS()` devuelve una lista vacía y todos los flujos usan la UI nueva. No borrar `js/tour.js` ni `img/ui/dc-*`: la galería "Explorations · Wireframes · Figma" de DollarCity los usa.
 
 ## 6. Página oculta
 
