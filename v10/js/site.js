@@ -72,6 +72,7 @@ const WAS = [80, 72, 64, 22, 18], NOW = [80, 72, 64, 58, 52];
 const FIG5 = `<div class="fg" data-s="0" aria-hidden="true"><i class="lost"></i>${WAS.map((a, k) => `<i class="br" style="--x:${k};--a:${a};--b:${NOW[k]}"></i>`).join('')}<i class="neu"></i><i class="guide"></i><span class="mz"><b>After</b><b>Before</b></span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 ${100 - NOW[0]}${NOW.map((h, k) => `L${k * 20 + 10} ${100 - h}`).join('')}L100 ${100 - 49}"/></svg>${NOW.map((h, k) => [0, 1, 2].map(j => `<i class="ev ${j ? 's' : ''}" style="--x:${k};--b:${h - j * (9 + (k * 5 + j * 3) % 8)};--n:${k}"></i>`).join('')).join('')}<i class="ball"></i><span class="fg-l"><i></i><b></b></span></div>`;
 function home() {
   main.innerHTML = `<section class="hm" aria-label="Federico Monroy"><div class="hm-t"><h1><span class="vh">Finding problems. Finding and solutioning problems. Design, measuring. Behavioral analytics.</span><span class="wd" aria-hidden="true"></span></h1><ul class="sks">${DOES.map(t => `<li>${t}</li>`).join('')}</ul><nav class="go3" aria-label="Start"><a class="btn pr" href="#story">Story</a><a class="btn" href="#about">About</a>${CVB()}</nav></div>${FIG5}</section>`;
+  cases(true, 'h2');
   const W = $('.wd'), F = $('.fg'), ball = $('.ball'), lab = $('.fg-l b'); let at = -1, t = 0;
   const xy = (x, h) => `translate(calc(${x}cqw - 50%),${-h}cqh)`;
   const RUN = [[[-8, 80], [10, 80], [30, 72], [50, 64], [70, 64], [70, 22]], [[70, 22], [70, 58], [90, 52]], [[90, 52], [110, 52]], [[-8, 80], ...NOW.map((h, k) => [k * 20 + 10, h])]], MS = [2100, 1500, 700, 2600], WAIT = [700, 200, 0, 900];
@@ -111,9 +112,10 @@ function film(c, h, wait) {
   const go = () => { clean(); h.classList.add('film'); h.innerHTML = `<span class="z">${scene(DRAW[c.id][x.d])}</span>`; d = draws(h.firstChild); t = setTimeout(() => { const f = screen(780); Birth.grow(f, $('.dr', h), x.then.seed); t = setTimeout(go, 5600); }, 3500); };
   return { start() { if (on) return; on = true; clean(); if (still.matches || held) screen(0); else t = setTimeout(go, wait); }, hold() { if (!on) return; clean(); screen(0); settle(h); }, play() { if (on) go(); }, stop() { on = false; clean(); } };
 }
-function cases() {
-  main.innerHTML = `<section class="ixg" aria-labelledby="ix-t"><h1 id="ix-t">Cases</h1><ul>${LIST.map(c => { const [n, k, r, o] = CARD[c.id]; return `<li class="cd ${PHONE(c) ? 'ph' : ''}" style="${FIELD(c)}"><span class="pv" aria-hidden="true" inert></span><header><h2>${n}</h2><span>${o}</span></header><p class="cd-k${k === 'Darwoft' ? ' co' : ''}">${k}</p><p class="cd-r">${KEY(r)}</p><nav aria-label="${n}"><a href="${to(c)}" aria-label="${n}, Story">Story</a><a href="${to(c, 'product')}" aria-label="${n}, See the case">See the case${I('arrow-right')}</a></nav></li>`; }).join('')}</ul></section>`;
-  const V = $$('.pv').map((h, k) => mover(film(LIST[k], h, 300 + k * 650)));
+function cases(after = false, h = 'h1') {
+  const html = `<section class="ixg" aria-labelledby="ix-t"><${h} id="ix-t">Cases</${h}><ul>${LIST.map(c => { const [n, k, r, o] = CARD[c.id]; return `<li class="cd ${PHONE(c) ? 'ph' : ''}" style="${FIELD(c)}"><span class="pv" aria-hidden="true" inert></span><header><h2>${n}</h2><span>${o}</span></header><p class="cd-k${k === 'Darwoft' ? ' co' : ''}">${k}</p><p class="cd-r">${KEY(r)}</p><nav aria-label="${n}"><a href="${to(c)}" aria-label="${n}, Story">Story</a><a href="${to(c, 'product')}" aria-label="${n}, See the case">See the case${I('arrow-right')}</a></nav></li>`; }).join('')}</ul></section>`;
+  if (after) main.insertAdjacentHTML('beforeend', html); else main.innerHTML = html;
+  const V =$$('.pv').map((h, k) => mover(film(LIST[k], h, 300 + k * 650)));
   /* a film runs only while it is on the screen */
   const see = new IntersectionObserver(E => E.forEach(e => { const v = V[$$('.pv').indexOf(e.target)]; if (v) e.isIntersecting ? v.start() : v.stop(); }), { rootMargin: '40px' }); $$('.pv').forEach(h => see.observe(h)); keep(() => see.disconnect());
 }
