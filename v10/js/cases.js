@@ -22,11 +22,11 @@ window.CASES = [
   role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'October 2023 to October 2026'],
   res: ['About 45 points', 'lower exit rate', 'Percentage points, at the Configure step. Measured in Pendo before and after the release.'],
   story: [
-    { d: 'shelf', h: 'A catalog of *internal technology*.', p: 'UI, licenses, artifacts and code packages. Consultants and employees use it to build solutions.' },
-    { d: 'chain', h: 'Where is *the piece of code*?', p: 'A person starts to build and needs one. They write to somebody, who writes to somebody else.' },
-    { d: 'blank', h: 'A form with *no requirements*.', p: 'First they must create a workspace. They start the form, and they do not know what it will ask.', then: { seed: [150, 22, 224, 226], screen: 'check', say: 'The requirements, first' } },
-    { d: 'desk', h: 'It ends in a call to *Service Desk*.', p: 'Clear requirements were missing, and help at each step.' },
-    { d: 'clear', h: 'Requirements first, *then the form*.', p: 'I redesigned Configure instance. The exit rate at that step went down by about 45 percentage points.', hi: 1, note: ['How to read it', 'Measured in Pendo, before and after the release. The exact figures belong to EY.'] }],
+    { d: 'shelf', h: 'Where do users *have problems*?', p: 'EY asked for a Voice of the Customer study. Users tell us where the problems are, and CSAT shows where they sit.' },
+    { d: 'named', h: 'Tagging *every form*, with Pendo.', p: 'After a change in leadership we brought in Pendo. The forms look alike, so each shared part got a tag.' },
+    { d: 'blank', h: 'A form with *no requirements*.', p: 'A publisher published the items but did not say what was needed first. Consultants asked for budget approval for licenses, services and bots, and one person often did that paperwork.', then: { seed: [150, 22, 224, 226], screen: 'check', say: 'The requirements, first' } },
+    { d: 'desk', h: 'The fix starts *at the publisher*.', p: 'My proposal: say what is needed, and who to contact, before the form starts. An AI check can review a draft. The publisher solutions were not finished.' },
+    { d: 'clear', h: 'About 45 points *less exit at Configure*.', p: 'The Configure step was redesigned, and measured in Pendo before and after the release.', hi: 1, note: ['How to read it', 'Measured in Pendo, before and after the release. The exact figures belong to EY.'] }],
   research: [
     { d: 'named', h: 'Tagging *first*.', p: 'Each part of the screen gets a name, and the name goes to the report.', tools: [PENDO, CCODE] },
     { d: 'many', h: 'Where are the problems, in *so many forms*?', p: 'We needed to detect them without opening each form. The count, more than 200, is ' + TBC + '.' },
