@@ -115,10 +115,10 @@ window.CASES = [
   role: ['Lead product designer', 'Applaudo Studios, with a team of designers', '2021 to 2023'],
   res: ['Vehicle entry', 'from paper to digital'],
   story: [
-    { d: 'paper', h: 'Procedures *on paper*.', p: 'Stamps, signatures and folders, until the *digitization under the Bukele government*.' },
+    { d: 'paper', h: 'Everything *by hand*.', p: 'The vehicle form was requested on paper, filled in at a customs office before leaving the country or on arrival, and checked by hand.' },
     { d: 'gap', h: 'Paper at the border, *status in the office*.', p: 'Checking an approval *took a phone call*.' },
-    { d: 'path', h: 'One form, *one record*.', p: 'The person signs up on the web and completes the profile. The importer fills the form, and the officer approves it. *APIs carry the data.*', tools: [FIGMA, ['miro', 'Miro']], then: { seed: [222, 92, 54, 96], screen: 'pass', at: '.pass footer', key: '*One code* at the border', say: 'The pass that the system makes' } },
-    { d: 'gate', h: 'A machine *scans the pass*.', p: '*The vehicle entry procedure*, from paper to digital. Expansion: ' + TBC + '.' }],
+    { d: 'path', h: 'One form, *one record*.', p: 'Before arriving, the person registers and loads the data. If everything is right, a *boarding pass* is made. *APIs carry the data.*', tools: [FIGMA, ['miro', 'Miro']], then: { seed: [222, 92, 54, 96], screen: 'pass', at: '.pass footer', key: '*One code* at the border', say: 'The pass that the system makes' } },
+    { d: 'gate', h: 'A machine *scans the pass*.', p: 'On arrival, cars, trucks and other vehicles are scanned. If something does not match, it is corrected on the spot, on the phone, together with the officer.' }],
   research: [
     { d: 'actors', h: 'Three user types, *one record*.', p: 'The one who approves and delegates. The one who attends and approves, with someone above. And the end user. *Mapped on one request.*', tools: [FIGMA, ['miro', 'Miro']] },
     { d: 'states', h: 'Three states, *each with a next step*.', p: 'Approved, observed or rejected, *and why*.' },
