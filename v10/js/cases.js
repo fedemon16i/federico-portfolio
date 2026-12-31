@@ -18,8 +18,8 @@ const PENDO = ['pendo', 'Pendo'], FIGMA = ['figma', 'Figma'], CCODE = ['anthropi
 
 window.CASES = [
 { id: 'ey', name: 'EY Fabric', kind: 'Technology catalog', plate: '#ffe600', on: '#171A1C', ink2: ['#7A6000', '#FFE600'], field: ['#17313F', '#0B1D27', '#F4F2ED'], film: ['#3E5F6B', '#0B1D27', '#A6A7A2'],
-  sum: ['People started a form *without knowing its requirements*, and called Service Desk.', '*Senior UX and product strategist.* Globant, for Ernst & Young, October 2023 to October 2026.', '*About 45 percentage points* lower exit rate at the Configure step.'],
-  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'October 2023 to October 2026'],
+  sum: ['People started a form *without knowing its requirements*, and called Service Desk.', '*Senior UX and product strategist.* Globant, for Ernst & Young, October 2023 to July 2026.', '*About 45 percentage points* lower exit rate at the Configure step.'],
+  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'October 2023 to July 2026'],
   res: ['About 45 points', 'lower exit rate', 'Percentage points, at the Configure step. Measured in Pendo before and after the release.'],
   story: [
     { d: 'shelf', h: 'Where do users *have problems*?', p: 'EY was moving its people from about five portals into one tool, EY Fabric: licenses, users and more. Each person requested a workspace, a team and a billing account, all tied to an engagement code. EY asked for a Voice of the Customer study, to hear where users had problems.' },
@@ -44,8 +44,8 @@ window.CASES = [
     ['Exit rate at Configure', 'Pendo, before and after the release', 'About 45 points lower', 1], ['Average quality of an item', 'After the changes for publishers', 0], ['Period and number of sessions', 'Pendo', 0], ['More than 200 manual forms', 'Federico’s count', 0]] } },
 
 { id: 'taxes', name: 'EY Taxes', kind: 'Tax forms, hypothetical', plate: '#ffe600', on: '#171A1C', ink2: ['#7A6000', '#FFE600'], field: ['#17313F', '#0B1D27', '#F4F2ED'], film: ['#3E5F6B', '#0B1D27', '#A6A7A2'],
-  sum: ['Tax forms were checked *by hand, one coordinate at a time*.', '*Senior UX and product strategist.* Globant, for Ernst & Young. August to October, ' + TBC + '.', '*One editor* for K1, K2 and KYC. Results: ' + TBC + '.'],
-  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'August to October, ' + TBC],
+  sum: ['Tax forms were checked *by hand, one coordinate at a time*.', '*Senior UX and product strategist.* Globant, for Ernst & Young. August to October 2026.', '*One editor* for K1, K2 and KYC. Results: ' + TBC + '.'],
+  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'August to October 2026'],
   res: ['One editor', 'for K1, K2 and KYC', 'Hypothetical reconstruction. Results ' + TBC + '.'],
   story: [
     { d: 'tx-stack', h: 'Forms, *one above the other*.', p: 'K1, K2 and KYC were long sheets. Each one was checked by hand.' },
