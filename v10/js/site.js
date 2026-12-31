@@ -34,7 +34,7 @@ let live = [], cur = null, path = 'story';
     measured: { p: '*A proposal.* No results to show for this project.', rows: [] } });
 }
 /* the order of the cases: the last work first */
-const LIST = ['darwoft', 'tool', 'chek', 'dollarcity', 'customs', 'ey', 'taxes', 'blockchain'].map(id => CASES.find(c => c.id === id)).filter(Boolean);
+const LIST = ['ey', 'taxes', 'darwoft', 'tool', 'chek', 'dollarcity', 'customs', 'blockchain'].map(id => CASES.find(c => c.id === id)).filter(Boolean);
 const keep = x => (live.push(x), x), wipe = () => { live.forEach(x => x.stop ? x.stop() : x()); live = []; };
 const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
 const to = (c, p) => '#' + c.go + (p && p !== 'story' ? '-' + p : ''), nextCase = c => LIST[(LIST.indexOf(c) + 1) % LIST.length];
