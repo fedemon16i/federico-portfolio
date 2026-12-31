@@ -44,8 +44,8 @@ window.CASES = [
     ['Exit rate at Configure', 'Pendo, before and after the release', 'About 45 points lower', 1], ['Average quality of an item', 'After the changes for publishers', 0], ['Period and number of sessions', 'Pendo', 0], ['More than 200 manual forms', 'Federico’s count', 0]] } },
 
 { id: 'taxes', name: 'EY Taxes', kind: 'Tax forms, hypothetical', plate: '#ffe600', on: '#171A1C', ink2: ['#7A6000', '#FFE600'], field: ['#17313F', '#0B1D27', '#F4F2ED'], film: ['#3E5F6B', '#0B1D27', '#A6A7A2'],
-  sum: ['Tax forms were checked *by hand, one coordinate at a time*.', '*Senior UX and product strategist.* Globant, for Ernst & Young. August to October 2026.', '*One editor* for K1, K2 and KYC. Results: ' + TBC + '.'],
-  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'August to October 2026'],
+  sum: ['Tax forms were checked *by hand, one coordinate at a time*.', '*Senior UX and product strategist.* Globant, for Ernst & Young. August to September 2026.', '*One editor* for K1, K2 and KYC. Results: ' + TBC + '.'],
+  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'August to September 2026'],
   res: ['One editor', 'for K1, K2 and KYC', 'Hypothetical reconstruction. Results ' + TBC + '.'],
   story: [
     { d: 'tx-stack', h: 'Forms, *one above the other*.', p: 'K1, K2 and KYC were long sheets. Each one was checked by hand.' },
