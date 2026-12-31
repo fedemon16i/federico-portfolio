@@ -120,7 +120,7 @@ window.CASES = [
     { d: 'tested', h: '*Validated* by the client.', p: 'Never released, so there is *no usage data*.', hi: 1 }],
   research: [
     { d: 'sides', h: 'Two user types: *owner and visitor*.', p: 'One publishes on the map. The other one *opens it*.' },
-    { d: 'build', h: 'Figma, Spline, *Unity*.', p: 'Flat, then volume, then running *on real phones*.', tools: [FIGMA, ['spline', 'Spline'], ['unity', 'Unity']] }],
+    { d: 'build', h: 'Figma, Spline, *Unity*.', p: 'Flat, then volume, then running *on real phones*. The experience was mainly mobile, and the task was taking it to the web too.', tools: [FIGMA, ['spline', 'Spline'], ['unity', 'Unity']] }],
   decisions: [
     { h: 'The map *stays visible*', saw: 'Text *competed* with the streets.', chose: 'The controls *float* over the map.', now: { cap: 'bc-spot', box: [318, 186, 48, 160] } },
     { h: '*No menu* while choosing', saw: 'The menu could take the next tap *by mistake*.', chose: 'The panel *covers it* until the task ends.', now: { cap: 'bc-place', box: [30, 712, 314, 62] } },
