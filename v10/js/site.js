@@ -108,7 +108,8 @@ function film(c, h, wait) {
   const x = SHOW(c); let m = null, d = null, t = 0, on = false;
   const clean = () => { clearTimeout(t); m?.stop(); m = null; d?.(); d = null; h.innerHTML = ''; h.classList.remove('film'); };
   const screen = delay => { const f = document.createElement('span'); f.className = 'fdl'; f.innerHTML = '<span class="host"></span>'; h.append(f); h.classList.remove('film'); m = x.then.cap ? Shot(f.firstChild, x.then.cap, { pad: 0, delay }) : Engine.mount(f.firstChild, c.id, { min: 500, quiet: 0, delay, state: { ...APPS[c.id].screens[x.then.screen].st, ...x.then } }); return f; };
-  const go = () => { clean(); h.classList.add('film'); h.innerHTML = `<span class="z">${scene(DRAW[c.id][x.d])}</span>`; d = draws(h.firstChild); t = setTimeout(() => { const f = screen(780); Birth.grow(f, $('.dr', h), x.then.seed); t = setTimeout(go, 5600); }, 3500); };
+  const TZ = DRAW[c.id].teaser, hold = TZ ? 13000 : 3500; /* a teaser tells the story first, about 13 seconds */
+  const go = () => { clean(); h.classList.add('film'); h.innerHTML = `<span class="z">${scene(TZ || DRAW[c.id][x.d])}</span>`; d = draws(h.firstChild); t = setTimeout(() => { const f = screen(780); Birth.grow(f, $('.dr', h), x.then.seed); t = setTimeout(go, 5600); }, hold); };
   return { start() { if (on) return; on = true; clean(); if (still.matches || held) screen(0); else t = setTimeout(go, wait); }, hold() { if (!on) return; clean(); screen(0); settle(h); }, play() { if (on) go(); }, stop() { on = false; clean(); } };
 }
 function cases(after = false, h = 'h1') {

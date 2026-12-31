@@ -152,4 +152,22 @@ Object.assign(N.dollarcity, {
   hours: S('A large clock. Most of the time goes into searching. A person sits in front of the screen with the head on the hand.', floor(262), C(288, 128, 100, 's', 0), C(278, 118, 100, 'w', 0), `<path class="k-a wedge2" ${D(.7, 2.2)} pathLength="1" d="M278 68a50 50 0 1 1-47.600 65.400"/>`, ...Array.from({ length: 12 }, (_, k) => `<path class="k-lp" style="stroke-width:3px" transform="rotate(${k * 30} 278 118)" d="M278 24v8"/>`), pth('i', 'M275 40h6v78h-6z'), `<path class="k-i" transform="rotate(-72 278 118)" d="M274.500 62h7v56h-7z"/>`, C(278, 118, 7, 'i', 0), table(128, 188, 92), g1(.2, pth('i', 'M176 134h40v46h-40zM192 180h8v8h-8z') + chair(66, 262, 26) + sit(66, 262, 26, { coat: 'ok1', legs: 'p', tilt: 16, sh: [82, 150], head: [98, 128], armN: [[112, 182], [106, 146]], armF: [[108, 178], [136, 184]] })), T(16, 34, 'Search,', 1, 'b'), T(16, 56, 'go back,', 1.4, 'b'), T(16, 78, 'start again', 1.8, 'b') + T(384, 286, 'A drawing, not a measure', 2.4, 's end')),
   calm: S('The four windows of a case come together in one screen: video, sale, notes and product.', card(60, 22, 280, 238, 0), R(60, 22, 280, 24, 'a', .1), mv(-46, -20, .7, 1, `<rect class="k-i" x="74" y="60" width="122" height="88"/><path class="k-w" d="M124 86l28 18-28 18z"/>`), mv(46, -20, .9, 1, `<rect class="k-g" x="206" y="60" width="120" height="88"/><text class="k-t tp b" x="218" y="84">Sale</text><path class="k-m" d="M218 98h96v5h-96zM218 112h96v5h-96zM218 126h62v5h-62z"/>`), mv(-46, 20, 1.1, 1, `<rect class="k-g" x="74" y="158" width="122" height="88"/><text class="k-t tp b" x="86" y="182">Notes</text><path class="k-m" d="M86 196h96v5h-96zM86 210h70v5h-70z"/>`), mv(46, 20, 1.3, 1, `<rect class="k-g" x="206" y="158" width="120" height="88"/><text class="k-t tp b" x="218" y="182">Product</text><path class="k-i" d="M246 196h40v36h-40z"/>`), T(200, 288, 'One case, one screen', 2.3, 'b mid')),
   beside: S('A designer stands with a notebook and watches how the agent works at the desk.', floor(262), table(196, 188, 176), g1(0, pth('i', 'M292 120h64v58h-64zM318 178h12v10h-12z') + pth('w', 'M299 127h50v44h-50z') + pth('m', 'M304 133h40v6h-40zM304 145h28v6h-28z')), g1(.2, chair(180, 262, 26) + sit(180, 262, 26, { coat: 'ok1', legs: 'p' })), g1(.8, stand(72, 268, 27, { coat: 'w', legs: 'i', hair: 'crop', skin: 'skin3', armN: [[84, 150], [112, 140]], armF: [[92, 152], [118, 146]], held: '<path class="k-i" d="M104 122l26 6-7 26-26-6z"/><path class="k-w" d="M108 128l17 4-5 17-17-4z"/>' })), T(24, 34, 'Live shifts', 1.2, 'b'), T(24, 56, 'Watched, not only asked', 1.4)) });
+
+/* ---------- the teaser of EY Fabric, on the home card: about 13 seconds, one loop. A consultant from behind, a request, a form in EY Fabric, and the point where it stops. No faces. ---------- */
+const back = (x, y, s, d) => `<g class="up" ${D(d)}><g transform="translate(${x} ${y}) scale(${s})"><rect class="k-id" x="-11" y="-46" width="10" height="46"/><rect class="k-id" x="1" y="-46" width="10" height="46"/><rect class="k-shoe" x="-13" y="-4" width="13" height="4"/><rect class="k-shoe" x="0" y="-4" width="13" height="4"/><path class="k-i" d="M-21 -100Q-21 -106 -12 -108L12 -108Q21 -106 21 -100L23 -50Q23 -46 18 -46L-18 -46Q-23 -46 -23 -50Z"/><rect class="k-skin" x="-5" y="-119" width="10" height="12"/><circle class="k-hair" cx="0" cy="-127" r="12"/><path class="k-i" d="M16 -101L36 -84L32 -80L13 -96Z"/><circle class="k-skin" cx="35" cy="-82" r="4.5"/></g></g>`;
+N.ey.teaser = S('A consultant looks at a request. The form opens in EY Fabric, and it stops at the third field.',
+  floor(262),
+  back(96, 262, 1.25, .2),
+  T(24, 44, 'A big client', .5, 'b'),
+  T(24, 68, 'needs a new tool.', .9),
+  win(170, 56, 206, 200, 1.4),
+  R(184, 86, 178, 14, 'g', 2.0), R(184, 118, 70, 10, 'g', 2.2),
+  T(184, 150, 'Request a workspace', 2.3, 'tp b'),
+  R(184, 160, 96, 22, 'a', 2.5), T(194, 176, 'Start', 2.6, 'tp'),
+  mv(-120, 40, 3.5, 1.1, cur(262, 180)),
+  R(184, 190, 178, 14, 'g', 4.6), R(184, 210, 178, 14, 'g', 4.7), R(184, 230, 178, 14, 'g', 4.8),
+  `<rect class="k-i gx" x="190" y="194" width="90" height="6" ${D(5.2)}/>`,
+  `<rect class="k-i gx" x="190" y="214" width="120" height="6" ${D(6.0)}/>`,
+  `<rect class="k-i gx" x="190" y="234" width="30" height="6" ${D(6.8)}/>`,
+  C(352, 237, 7, 'bad', 7.6), T(186, 286, 'It stops here', 8.0, 'b'));
 })();
