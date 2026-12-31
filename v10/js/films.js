@@ -164,10 +164,10 @@ N.ey.teaser = S('A consultant looks at a request. The form opens in EY Fabric, a
   R(184, 86, 178, 14, 'g', 2.0), R(184, 118, 70, 10, 'g', 2.2),
   T(184, 150, 'Request a workspace', 2.3, 'tp b'),
   R(184, 160, 96, 22, 'a', 2.5), T(194, 176, 'Start', 2.6, 'tp'),
-  mv(-120, 40, 3.5, 1.1, cur(262, 180)),
   R(184, 190, 178, 14, 'g', 4.6), R(184, 210, 178, 14, 'g', 4.7), R(184, 230, 178, 14, 'g', 4.8),
   `<rect class="k-i gx" x="190" y="194" width="90" height="6" ${D(5.2)}/>`,
   `<rect class="k-i gx" x="190" y="214" width="120" height="6" ${D(6.0)}/>`,
   `<rect class="k-i gx" x="190" y="234" width="30" height="6" ${D(6.8)}/>`,
-  C(352, 237, 7, 'bad', 7.6), T(186, 286, 'It stops here', 8.0, 'b'));
+  C(352, 237, 7, 'bad', 7.6), T(186, 286, 'It stops here', 8.0, 'b'),
+  mv(-120, 40, 3.5, 1.1, cur(262, 180)));
 })();
