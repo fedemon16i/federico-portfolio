@@ -22,7 +22,7 @@ window.CASES = [
   role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'October 2023 to October 2026'],
   res: ['About 45 points', 'lower exit rate', 'Percentage points, at the Configure step. Measured in Pendo before and after the release.'],
   story: [
-    { d: 'shelf', h: 'Where do users *have problems*?', p: 'EY asked for a Voice of the Customer study. Users tell us where the problems are, and CSAT shows where they sit.' },
+    { d: 'shelf', h: 'Where do users *have problems*?', p: 'EY was moving its people from about five portals into one tool, EY Fabric: licenses, users and more. Each person requested a workspace, a team and a billing account, all tied to an engagement code. EY asked for a Voice of the Customer study, to hear where users had problems.' },
     { d: 'named', h: 'Tagging *every form*, with Pendo.', p: 'After a change in leadership we brought in Pendo. The forms look alike, so each shared part got a tag.' },
     { d: 'blank', h: 'A form with *no requirements*.', p: 'A publisher published the items but did not say what was needed first. Consultants asked for budget approval for licenses, services and bots, and one person often did that paperwork.', then: { seed: [150, 22, 224, 226], screen: 'check', say: 'The requirements, first' } },
     { d: 'desk', h: 'The fix starts *at the publisher*.', p: 'My proposal: say what is needed, and who to contact, before the form starts. An AI check can review a draft. The publisher solutions were not finished.' },
