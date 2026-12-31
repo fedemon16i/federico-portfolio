@@ -70,7 +70,7 @@ window.CASES = [
   role: ['Lead product designer', 'Applaudo Studios, with a team of designers', '2021 to 2023'],
   res: ['About 20% better', 'over 3 months, product team result', 'A result of the product team, for the first version of the onboarding.'],
   story: [
-    { d: 'card', h: 'Chek, *now part of Ripley*.', p: 'An emerging Chilean fintech, very close to Banco Ripley, which later absorbed it. They asked for a digital credit card, built from scratch.' },
+    { d: 'card', h: 'In Chile, *a card is needed*.', p: 'The goal: the first 100% digital credit card in Chile. Chek was an emerging fintech, very close to Banco Ripley, which later absorbed it, so it is now part of Ripley.' },
     { d: 'debit', h: 'Not from *the debit onboarding*.', p: 'The debit card onboarding was confusing: it sent people to another page, and the steps were not clear. We did not start there. We started with the credit card itself.' },
     { d: 'outside', h: 'The identity check opened *another website*.', p: 'People left at that step. Now it happens inside the app, and a photo that is not clear is repeated there.', then: { seed: [28, 30, 116, 226], screen: 'match', say: 'The check, inside Chek' } },
     { d: 'debt', h: 'Financial education, *as its own product*.', p: 'A credit card must pay, show past and upcoming statements, block, answer doubts and security issues, offer credit and advance payments. Financial education runs through all of it. Paying the minimum keeps you current, but barely lowers the debt, which keeps growing.', note: ['Example amounts', 'Example amounts from the prototype.'] },
@@ -95,8 +95,8 @@ window.CASES = [
   gallery: ['dc-filters', 'dc-filters-item', 'dc-results', 'dc-select', 'dc-queued', 'dc-ready', 'dc-review', 'dc-product', 'dc-new', 'dc-queue'],
   story: [
     { d: 'shift', h: 'The day starts with *an alarm*.', p: 'An agent monitors the stores from a desk. Something happened in one of them, and the agent finds out what.' },
-    { d: 'sea', h: 'Around *50 tabs* open.', p: 'Sales in one, video in another, notes in a third one. The filters start from zero in each session.', note: ['An approximate count', 'Around 50 is an approximate count.'], then: { seed: [14, 24, 364, 232], screen: 'case', v: 'play', say: 'The four sources, together' } },
-    { d: 'locate', h: 'The product search is *in the tool*.', p: 'The sale shows a number. The search is inside the tool and connected to Google: for example, a red Skittles, searched without leaving.' },
+    { d: 'sea', h: 'Around *50 tabs* open.', p: 'One tab per video. Another tab to find the product that appears in it, and another to document the evidence.', note: ['An approximate count', 'Around 50 is an approximate count.'], then: { seed: [14, 24, 364, 232], screen: 'case', v: 'play', say: 'The four sources, together' } },
+    { d: 'locate', h: 'Everything *in one place*.', p: 'The video, the product search connected to Google, and the evidence, in the same view. For example, a red Skittles, searched without leaving.' },
     { d: 'hours', h: 'The time goes into *looking for things*.', p: 'Videos opened in a separate window each. Now they are saved in one place, and the company AI checks them for theft or accidents. Search, go back, start again.' },
     { d: 'calm', h: 'One case, *one screen*.', p: 'Improved work time: less searching, and each problem has a next step. Time saved: ' + TBC + '.' }],
   research: [

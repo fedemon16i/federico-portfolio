@@ -9,7 +9,7 @@ let live = [], cur = null, path = 'story';
 {
   const d = CASES.find(c => c.id === 'darwoft'), a = APPS.darwoft, up = t => t[0].toUpperCase() + t.slice(1);
   const feats = a.feats.filter(f => f.id.startsWith('tool-')).map(f => ({ ...f, main: f.side === 'after', t: up(f.t.replace(/^Internal tool(, before)?: /, '')), does: f.does.map(t => t.replace('A separate project, for', 'For')) }));
-  APPS.tool = { ...a, name: 'Customer Experience Internal Tools', url: 'Customer Experience', start: { ...a.start, screen: 'desk' }, feats };
+  APPS.tool = { ...a, name: 'Customer Intelligence', url: 'Customer Experience', start: { ...a.start, screen: 'desk' }, feats };
 /* three drawings that only this story has, with the kit of js/app-customs.js */
   const { R, C, L, P, T, card, win, tick, mv, arm, man, S } = CB, G = R(0, 238, 400, 8, 'i');
   const PART = ['Orders', 'Transactions', 'Compliance', 'Follow-ups'], bars = (x, y, w, t) => [1, .6].map((k, i) => R(x, y + i * 10, w * k, 4, 'm', t + i * .08, 'gx')).join('');
@@ -19,11 +19,11 @@ let live = [], cur = null, path = 'story';
     't-prop': S('A designer proposes one window. The orders, the transactions, the compliance tickets and the follow-ups move next to the chat.', G, man(56, 232, { s: 1.25, c: 'a', d: .1 }), arm('M76 194L102 180 118 156', 'a', .3), win(136, 20, 246, 196, .3, 'Proposal'), R(148, 50, 100, 152, 'g', .5), T(160, 70, 'Chat', .6, 'tp s b'), R(160, 82, 66, 20, 'w', .8), R(174, 110, 66, 20, 'a', 1), R(160, 138, 54, 20, 'w', 1.2), ...PART.map((t, k) => mv(-190, 30 - k * 20, 1.6 + k * .5, .9, card(260, 50 + k * 39, 108, 30, 1.6 + k * .5, 'w', 3) + R(260, 50 + k * 39, 6, 30, k === 2 ? 'a' : 'i', 1.6 + k * .5) + T(276, 69 + k * 39, t, 1.6 + k * .5, 'tp xs b'), 'fi2')), T(16, 274, 'A proposal: next to the chat', 3.8, 'b')),
     't-comp': S('Three steps in one line. A transaction in doubt becomes a compliance ticket, and the ticket becomes a follow-up. The customer reads the answer in the chat.', ...[['Transaction', 'In doubt'], ['Compliance', 'A ticket'], ['Follow-up', 'With an owner']].map(([t, x], k) => { const X = 14 + k * 130, d = .3 + k * 1.2; return card(X, 40, 100, 96, d, k === 1 ? 'a' : 'w', 5) + T(X + 50, 64, t, d + .15, (k === 1 ? 'oa' : 'tp') + ' xs b mid') + bars(X + 14, 78, 72, d + .25) + T(X + 50, 122, x, d + .4, (k === 1 ? 'oa' : 'tp') + ' xs mid') + (k < 2 ? goes(X + 104, 88, d + .7) : ''); }), L('M324 144V196H262', 3.6, .6), P('M266 189l-11 7 11 7z', 'i', 4), card(44, 176, 206, 40, 4.1, 'w', 5), C(66, 196, 8, 'a', 4.3), T(84, 201, 'The answer, in the chat', 4.4, 'tp xs b'), G, T(16, 274, 'The customer knows what happens', 4.8, 'b')) };
   FLOWS.tool = feats.map((f, i) => ({ ...f, feat: i }));
-  CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Customer Experience Internal Tools', kind: 'Customer support', role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Early October 2026, three months'], plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
+  CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Customer Intelligence', kind: 'Customer support', role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Early October 2026, three months'], plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
     story: [
-      { d: 'd-two', ms: 6000, h: 'Several tools, *one customer*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*. They built a tool of their own, copying the best of each, and it was still confusing.' },
+      { d: 'd-two', ms: 6000, h: 'Several tools, *one customer*.', p: 'Agents worked in three programs: *BotMaker* for the WhatsApp chat, *Retool*, and an internal tool that began to replace both. It was still confusing.' },
       { d: 't-parts', ms: 6000, h: 'The work was *more than a chat*.', p: 'Orders, transactions, *compliance tickets* and follow-ups.' },
-      { d: 't-prop', ms: 6400, h: 'I helped to *propose solutions*.', p: 'I joined for a short time: benchmarking, back and forth with the client, and interviews with the internal users. The proposal: all of that work, *integrated with the chat*.' },
+      { d: 't-prop', ms: 6400, h: 'I helped to *propose solutions*.', p: 'I joined for a short time: benchmarking, back and forth with the client, and interviews with the internal users. The proposal: one place for the chat and the solutions of each customer, *with the conversational AI inside*.' },
       { d: 'd-one', ms: 6000, h: 'So, *one place*.', p: 'The order, the transaction and the ticket, *beside the conversation*.' },
       { d: 't-comp', ms: 7000, h: 'A doubt goes *to compliance*.', p: 'The ticket begins in the transaction. Then it is *a follow-up*, until the customer has an answer.' }],
     /* the card: the problem, then the screen that answers it */
@@ -91,7 +91,7 @@ function home() {
 /* [name, what it is, result, role]. Only what Federico confirmed. */
 const CARD = {
   darwoft: ['Second Brain audit', 'Darwoft', 'A fast-growing fintech client: *conversational AI audit* and internal tools.', 'Designer'],
-  tool: ['Customer Experience Internal Tools', 'Darwoft', 'The same client: *solutions proposed* for orders, tickets and chat, together.', 'Designer'],
+  tool: ['Customer Intelligence', 'Darwoft', 'The same client: *solutions proposed* for orders, tickets and chat, together.', 'Designer'],
   chek: ['Chek', 'Digital credit card', '*About 20% better* over 3 months (product team result)', 'Lead'],
   dollarcity: ['DollarCity', 'Store investigations', '*One screen* per case, and less work time', 'Lead'],
   customs: ['Customs El Salvador', 'Import procedures', '*5 procedures*, from paper to digital', 'Lead'],
@@ -149,7 +149,7 @@ const JOBS = [
     ['Second Brain audit', 'Conversational AI', 'brain', [
       'Led the UX audit of the conversational AI that employees use for their work and their tickets: concepts, perceptions and usability.',
       'Turned the findings into inputs for consistency, and proposed a step-by-step path to one design system.']],
-    ['Customer Experience Internal Tools', 'Customer support', 'tool', [
+    ['Customer Intelligence', 'Customer support', 'tool', [
       'Helped to propose solutions for the tools of the people who serve the customer: orders, transactions, compliance tickets and follow-ups, together with a chat.',
       'Designed the integration model: a WhatsApp chat and the company’s own app.',
       'Worked on credit products for a digital bank.']]]],
