@@ -48,13 +48,13 @@ window.CASES = [
   role: ['Lead product designer', 'Applaudo Studios, with a team of designers', '2021 to 2023'],
   res: ['About 20% better', 'over 3 months, product team result', 'A result of the product team, for the first version of the onboarding.'],
   story: [
-    { d: 'card', h: 'A *fully digital* credit card.', p: 'The goal: everything that a credit card does, inside a digital wallet.' },
-    { d: 'debit', h: 'People start with *a debit card*.', p: 'It is the card they have today. To get the credit card there are new steps, and people struggled there.' },
+    { d: 'card', h: 'Chek, *now part of Ripley*.', p: 'An emerging Chilean fintech, very close to Banco Ripley, which later absorbed it. They asked for a digital credit card, built from scratch.' },
+    { d: 'debit', h: 'Not from *the debit onboarding*.', p: 'The debit card onboarding was confusing: it sent people to another page, and the steps were not clear. We did not start there. We started with the credit card itself.' },
     { d: 'outside', h: 'The identity check opened *another website*.', p: 'People left at that step. Now it happens inside the app, and a photo that is not clear is repeated there.', then: { seed: [28, 30, 116, 226], screen: 'match', say: 'The check, inside Chek' } },
-    { d: 'debt', h: 'Financial education, *as its own product*.', p: 'Paying the minimum: with this you stay current, but your balance drops very little.', note: ['Example amounts', 'Example amounts from the prototype.'] },
-    { d: 'next', h: 'Onboarding, *about 20% better*.', p: 'About 20% better over 3 months (product team result).', hi: 1 }],
+    { d: 'debt', h: 'Financial education, *as its own product*.', p: 'A credit card must pay, show past and upcoming statements, block, answer doubts and security issues, offer credit and advance payments. Financial education runs through all of it. Paying the minimum keeps you current, but barely lowers the debt, which keeps growing.', note: ['Example amounts', 'Example amounts from the prototype.'] },
+    { d: 'next', h: 'Onboarding, *about 20% better*.', p: 'About 20% better over 3 months (product team result). The same model then moved to the whole Digital Wallet.', hi: 1 }],
   research: [
-    { d: 'events', h: 'Each step has a name, *and a measure*.', p: 'Starting point, drop-off and completion. 11 events, defined before the launch.', tools: [PENDO] },
+    { d: 'events', h: 'Each step has a name, *and a measure*.', p: 'Starting point, drop-off and completion. 11 events, defined before the launch. Tagging was set up to measure the onboarding and the card use.', tools: [PENDO] },
     { d: 'inside', h: 'The identity check moved *inside the app*.', p: 'The funnel and the tests matched: that was the step to fix.', tools: [['maze', 'Maze'], PENDO] },
     { d: 'tasks', h: 'Nine tasks, *one set of parts*.', p: 'The same parts and the same words in each one.', tools: [FIGMA, ['qualtrics', 'Qualtrics']] }],
   decisions: [
@@ -74,11 +74,11 @@ window.CASES = [
   story: [
     { d: 'shift', h: 'The day starts with *an alarm*.', p: 'An agent monitors the stores from a desk. Something happened in one of them, and the agent finds out what.' },
     { d: 'sea', h: 'Around *50 tabs* open.', p: 'Sales in one, video in another, notes in a third one. The filters start from zero in each session.', note: ['An approximate count', 'Around 50 is an approximate count.'], then: { seed: [14, 24, 364, 232], screen: 'case', v: 'play', say: 'The four sources, together' } },
-    { d: 'locate', h: 'The product is *on another page*.', p: 'The sale shows a number. To know which item it is, the agent looks for it on a different page.' },
-    { d: 'hours', h: 'The time goes into *looking for things*.', p: 'Search, go back, start again. If a video does not arrive, nothing says so.' },
+    { d: 'locate', h: 'The product search is *in the tool*.', p: 'The sale shows a number. The search is inside the tool and connected to Google: for example, a red Skittles, searched without leaving.' },
+    { d: 'hours', h: 'The time goes into *looking for things*.', p: 'Videos opened in a separate window each. Now they are saved in one place, and the company AI checks them for theft or accidents. Search, go back, start again.' },
     { d: 'calm', h: 'One case, *one screen*.', p: 'Improved work time: less searching, and each problem has a next step. Time saved: ' + TBC + '.' }],
   research: [
-    { d: 'beside', h: 'I watched *live shifts*.', p: 'Interviews and observation, at the desk where the work happens.', tools: [['useberry', 'Useberry'], FIGMA] },
+    { d: 'beside', h: 'I watched *live shifts*.', p: 'Context inquiry: interviews, and watching how they used the tool at the desk.', tools: [['useberry', 'Useberry'], FIGMA] },
     { d: 'issues', h: 'The old tool, *reviewed by severity*.', p: 'The severity set the order of the work.' }],
   decisions: [
     { h: 'One case, *one screen*', saw: '*Several tabs* open for each case.', chose: 'Video, receipt and notes *in the same view*.', was: { screen: 'old' }, now: { screen: 'case', v: 'play' } },
@@ -89,25 +89,25 @@ window.CASES = [
     ['Problems in the old tool', 'Review, before the redesign', 'Listed by severity', 1], ['Tasks with the new screen', 'Useberry, with a clock', 'Tested', 1], ['Time saved per case', 'Old tool against new tool', 0]] } },
 
 { id: 'customs', name: 'Customs El Salvador', kind: 'Import procedures', plate: '#e05c4a', on: '#171A1C', ink2: ['#B03A28', '#F29384'], field: ['#AE5038', '#843727', '#F4F2ED'], film: ['#843727', '#5A2418', '#D9A08C'],
-  sum: ['To bring a car into the country, people *filled papers by hand.*', '*Lead product designer*, with a team of designers. Applaudo Studios, 2021 to 2023.', '*5 manual procedures* became digital.'],
+  sum: ['To bring a car into the country, people *filled papers by hand.*', '*Lead product designer*, with a team of designers. Applaudo Studios, 2021 to 2023.', '*The vehicle entry procedure* became digital.'],
   role: ['Lead product designer', 'Applaudo Studios, with a team of designers', '2021 to 2023'],
-  res: ['5 procedures', 'from paper to digital'],
+  res: ['Vehicle entry', 'from paper to digital'],
   story: [
     { d: 'paper', h: 'Procedures *on paper*.', p: 'Stamps, signatures and folders, until the *digitization under the Bukele government*.' },
     { d: 'gap', h: 'Paper at the border, *status in the office*.', p: 'Checking an approval *took a phone call*.' },
-    { d: 'path', h: 'One form, *one record*.', p: 'The importer fills it on the web and the officer approves it. *APIs carry the data.*', tools: [FIGMA, ['miro', 'Miro']], then: { seed: [222, 92, 54, 96], screen: 'pass', at: '.pass footer', key: '*One code* at the border', say: 'The pass that the system makes' } },
-    { d: 'gate', h: 'A machine *scans the pass*.', p: '*5 procedures*, from paper to digital. Expansion: ' + TBC + '.' }],
+    { d: 'path', h: 'One form, *one record*.', p: 'The person signs up on the web and completes the profile. The importer fills the form, and the officer approves it. *APIs carry the data.*', tools: [FIGMA, ['miro', 'Miro']], then: { seed: [222, 92, 54, 96], screen: 'pass', at: '.pass footer', key: '*One code* at the border', say: 'The pass that the system makes' } },
+    { d: 'gate', h: 'A machine *scans the pass*.', p: '*The vehicle entry procedure*, from paper to digital. Expansion: ' + TBC + '.' }],
   research: [
-    { d: 'actors', h: 'Four people, *one record*.', p: 'Importer, broker, driver and officer, *mapped on one request*.', tools: [FIGMA, ['miro', 'Miro']] },
+    { d: 'actors', h: 'Three user types, *one record*.', p: 'The one who approves and delegates. The one who attends and approves, with someone above. And the end user. *Mapped on one request.*', tools: [FIGMA, ['miro', 'Miro']] },
     { d: 'states', h: 'Three states, *each with a next step*.', p: 'Approved, observed or rejected, *and why*.' },
     { d: 'scan', h: 'The pass *opens the record*.', p: 'The officer scans it *at the border*.' }],
   decisions: [
     { h: 'Data entered *once*', saw: 'The paper at the border, *the status in the office*.', chose: '*One form.* Everybody else reads it.', was: { screen: 'paper' }, now: { screen: 'review' } },
     { h: 'Rejections *with a reason*', saw: 'Finding the error *took a phone call*.', chose: 'The officer marks the field. *Only that* is corrected.', now: { screen: 'back', why: '1' } },
     { h: 'One pass *at the border*', saw: '*Stamps*, signed forms and folders.', chose: '*One code* on the phone. Driver and officer read the same state.', was: { screen: 'paper' }, now: { screen: 'pass' } }],
-  flow: { h: '*One path* for 5 procedures', p: 'A rejection returns *with a reason*.', lanes: ['Importer', 'Officer', 'System'], n: [[0, 'Fills the form'], [1, 'Approves or rejects'], [2, 'Makes the pass'], [0, 'Shows it at the border'], [1, 'Scans it']], back: [1, 0] },
+  flow: { h: '*One path* for the vehicle entry', p: 'A rejection returns *with a reason*.', lanes: ['Importer', 'Officer', 'System'], n: [[0, 'Fills the form'], [1, 'Approves or rejects'], [2, 'Makes the pass'], [0, 'Shows it at the border'], [1, 'Scans it']], back: [1, 0] },
   measured: { h: 'Digital. Time saved, *not measured*', p: 'There is *no waiting time* from before and after to compare.', rows: [
-    ['5 procedures became digital', 'First version', 'Done', 1], ['Expansion of the project', 'After the first version', 0], ['Time saved for the importer', 'Paper against digital', 0]] } },
+    ['Vehicle entry became digital', 'First version', 'Done', 1], ['Expansion of the project', 'After the first version', 0], ['Time saved for the importer', 'Paper against digital', 0]] } },
 
 { id: 'blockchain', name: 'Blockchain 3D', kind: '3D map prototype', plate: '#22d4c8', on: '#171A1C', ink2: ['#08746C', '#22D4C8'], field: ['#3E5F6B', '#17313F', '#F4F2ED'], film: ['#17313F', '#0B1D27', '#A6A7A2'],
   sum: ['On a flat map, a place is *only a pin.*', '*Product designer.* Globant, for Blockchains Inc., 2023 to 2024.', '*Validated* by the client. Never released.'],

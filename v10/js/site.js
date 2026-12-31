@@ -21,9 +21,9 @@ let live = [], cur = null, path = 'story';
   FLOWS.tool = feats.map((f, i) => ({ ...f, feat: i }));
   CASES.push({ ...d, id: 'tool', go: 'tool', name: 'Customer Experience Internal Tools', kind: 'Customer support', role: ['Senior product designer', 'Darwoft, for a fast-growing fintech, name withheld', 'Early October 2026, three months'], plate: '#3a4fc4', on: '#ffffff', ink2: ['#3345ad', '#aab7ff'], field: ['#8C97BE', '#5F6A94', '#171A1C'], film: ['#F4F2ED', '#5F6A94', '#4A5478'],
     story: [
-      { d: 'd-two', ms: 6000, h: 'Two tools, *one customer*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*.' },
+      { d: 'd-two', ms: 6000, h: 'Several tools, *one customer*.', p: 'Customer support had the chats in a *bot maker*, and the customers in *another tool*. They built a tool of their own, copying the best of each, and it was still confusing.' },
       { d: 't-parts', ms: 6000, h: 'The work was *more than a chat*.', p: 'Orders, transactions, *compliance tickets* and follow-ups.' },
-      { d: 't-prop', ms: 6400, h: 'I helped to *propose solutions*.', p: 'The proposal: all of that work, *integrated with the chat*.' },
+      { d: 't-prop', ms: 6400, h: 'I helped to *propose solutions*.', p: 'I joined for a short time: benchmarking, back and forth with the client, and interviews with the internal users. The proposal: all of that work, *integrated with the chat*.' },
       { d: 'd-one', ms: 6000, h: 'So, *one place*.', p: 'The order, the transaction and the ticket, *beside the conversation*.' },
       { d: 't-comp', ms: 7000, h: 'A doubt goes *to compliance*.', p: 'The ticket begins in the transaction. Then it is *a follow-up*, until the customer has an answer.' }],
     /* the card: the problem, then the screen that answers it */

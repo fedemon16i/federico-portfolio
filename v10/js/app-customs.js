@@ -181,7 +181,7 @@ APPS.customs = {
       { h: 'Fill *once*', saw: 'The same data, by hand, on each form. A call to ask for a slot.', chose: '*One form* on the web. It says what is missing before you send it.', was: { screen: 'paper' }, now: { screen: 'review' } },
       { h: 'Reject *with a reason*', saw: 'The papers were checked at the counter. To know the error, you had to call.', chose: 'The officer marks the field and writes the reason. *Only that field* is corrected.', was: { screen: 'check' }, now: { screen: 'back', why: '1' } },
       { h: 'One pass, *read by a machine*', saw: 'A folder at the border, and a call to the office.', chose: '*One code* on the phone. A machine reads it, and the barrier opens.', was: { screen: 'paper' }, now: { screen: 'pass' } }],
-    flow: { h: 'Five trámites, *one path*', p: 'A rejection returns to the file, *with the reason*.', lanes: ['Importer', 'Broker', 'Officer'], n: [[0, 'Request: opens the import request'], [1, 'File: fills the form'], [1, 'Appointment: chooses the office'], [2, 'Gate scan: scans the pass'], [2, 'Decision: approved, or rejected with the reason']], back: [4, 1] } },
+    flow: { h: 'The vehicle entry, *one path*', p: 'A rejection returns to the file, *with the reason*.', lanes: ['Importer', 'Broker', 'Officer'], n: [[0, 'Request: opens the import request'], [1, 'File: fills the form'], [1, 'Appointment: chooses the office'], [2, 'Gate scan: scans the pass'], [2, 'Decision: approved, or rejected with the reason']], back: [4, 1] } },
   /* The five trámites before, the happy path, and then the alternatives, already solved in the product. */
   story: [
     { d: 'b-deliver', ms: 5000, h: '1. *Request*', p: 'To bring a car in, the importer went to the office and *opened a request*.' },
