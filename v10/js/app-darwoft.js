@@ -110,7 +110,7 @@ const TOOL = {
 const beside = (own, tool) => Object.defineProperty(own, 'filter', { value: f => [...own, ...tool].filter(f) });
 
 APPS.darwoft = {
-  name: 'Darwoft', dev: 'web', url: 'Second Brain', start: { screen: 'home', q: 'slack', cu: 0, pv: 'list', ct: 'Profile', nd: 'start', f: '0', au: 'Concepts' },
+  name: 'Darwoft', dev: 'web', mobile: true, url: 'Second Brain', start: { screen: 'home', q: 'slack', cu: 0, pv: 'list', ct: 'Profile', nd: 'start', f: '0', au: 'Concepts' },
   screens: {
     home: { t: 'One question', g: 'Ask', v: () => chat('Ask', `<div class="hi1"><i class="spk">${SPARK}</i><h3>Hello.<br><span>What do you need?</span></h3></div>${box()}<div class="sg1">${['slack', 'meet', 'brief'].map(k => `<button type="button" data-a="set q ${k};go work">${ASK[k][0]}</button>`).join('')}</div>`) },
     work: { t: 'It shows its work', g: 'Ask', auto: [4300, 'go appr'], v: s => chat('Ask', `${me(s)}${say(`<p class="thk">Looking in your tools</p>${calls(s, 1)}`)}`, box('Ask something else')) },
