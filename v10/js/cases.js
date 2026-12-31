@@ -43,6 +43,28 @@ window.CASES = [
   measured: { h: 'Exit rate, *before and after*', p: 'The drop came after the change. *Other causes* are not ruled out.', rows: [
     ['Exit rate at Configure', 'Pendo, before and after the release', 'About 45 points lower', 1], ['Average quality of an item', 'After the changes for publishers', 0], ['Period and number of sessions', 'Pendo', 0], ['More than 200 manual forms', 'Federico’s count', 0]] } },
 
+{ id: 'taxes', name: 'EY Taxes', kind: 'Tax forms, hypothetical', plate: '#ffe600', on: '#171A1C', ink2: ['#7A6000', '#FFE600'], field: ['#17313F', '#0B1D27', '#F4F2ED'], film: ['#3E5F6B', '#0B1D27', '#A6A7A2'],
+  sum: ['Tax forms were checked *by hand, one coordinate at a time*.', '*Senior UX and product strategist.* Globant, for Ernst & Young. August to October, ' + TBC + '.', '*One editor* for K1, K2 and KYC. Results: ' + TBC + '.'],
+  role: ['Senior UX and product strategist', 'Globant, for Ernst & Young', 'August to October, ' + TBC],
+  res: ['One editor', 'for K1, K2 and KYC', 'Hypothetical reconstruction. Results ' + TBC + '.'],
+  story: [
+    { d: 'tx-stack', h: 'Forms, *one above the other*.', p: 'K1, K2 and KYC were long sheets. Each one was checked by hand.' },
+    { d: 'tx-coords', h: 'Coordinates, *moved by hand*.', p: 'Each field was moved by its coordinates. Nobody knew why, or in what order.' },
+    { d: 'tx-editor', h: 'One editor, *layers on the left*.', p: 'Fields are layers. The form is in the middle, and the properties are on the right, on one screen.', then: { seed: [120, 80, 160, 140], screen: 'editor', say: 'The editor, one screen' } },
+    { d: 'tx-approve', h: 'Approvals, *and delegation*.', p: 'Prepared, reviewed, approved. The approver can delegate to someone with the same role.' },
+    { d: 'tx-review', h: 'Design review, *without meetings*.', p: 'Comments sit on the prototype, each with its user story. The design is approved asynchronously.', hi: 1 }],
+  research: [
+    { d: 'tx-users', h: 'Two kinds of work, *two sides*.', p: 'The one who prepares forms, and the one who approves or delegates. Neither needed to be technical.' },
+    { d: 'tx-fields', h: 'Where it stalls: *coordinates and order*.', p: 'People did not know what to do, and asked other people for help.' },
+    { d: 'tx-async', h: 'Each change, *a comment with its story*.', p: 'Comments on prototypes, with user stories attached, so the design review runs without meetings.' }],
+  decisions: [
+    { h: '*The editor*, not coordinates', saw: 'Forms moved *by hand*, by coordinates.', chose: '*Layers and properties* in one editor.', now: { screen: 'editor' } },
+    { h: '*Delegation*, in steps', saw: 'A complex flow, with *no clear owner*.', chose: 'Approve, or *delegate to the same role*, shown at each step.', now: { screen: 'delegate' } },
+    { h: '*Return one field*', saw: 'A whole form came back for *one error*.', chose: '*Only that field* returns, with the reason.', now: { screen: 'apdet' } }],
+  flow: { h: 'From preparing to *approved*', p: 'Each step has *a name*. A return goes back to one field.', lanes: ['Preparer', 'Approver'], n: [[0, 'Opens the form in the editor'], [0, 'Fills and preapproves the fields'], [1, 'Reviews, field by field'], [1, 'Approves, or delegates'], [0, 'Corrects only the returned field']] },
+  measured: { h: 'Reconstruction. *Nothing measured*', p: 'No results are shown. The numbers belong to EY.', rows: [
+    ['Time to fill a form', 'Before and after', 'To be confirmed', 0, 'Not measured'], ['Forms returned for one field', 'Before and after', 'To be confirmed', 0, 'Not measured']] } },
+
 { id: 'chek', name: 'Chek', kind: 'Digital credit card', plate: '#7a3be0', on: '#ffffff', ink2: ['#6A2BD0', '#BFA3FF'], field: ['#C98D69', '#A2674A', '#171A1C'], film: ['#F4F2ED', '#A2674A', '#8A5A40'],
   sum: ['During onboarding, *people left at the identity check.*', '*Lead product designer*, with a team of designers. Applaudo Studios, 2021 to 2023.', '*About 20% better* over 3 months. A product team result.'],
   role: ['Lead product designer', 'Applaudo Studios, with a team of designers', '2021 to 2023'],

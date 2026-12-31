@@ -34,7 +34,7 @@ let live = [], cur = null, path = 'story';
     measured: { p: '*A proposal.* No results to show for this project.', rows: [] } });
 }
 /* the order of the cases: the last work first */
-const LIST = ['darwoft', 'tool', 'chek', 'dollarcity', 'customs', 'ey', 'blockchain'].map(id => CASES.find(c => c.id === id)).filter(Boolean);
+const LIST = ['darwoft', 'tool', 'chek', 'dollarcity', 'customs', 'ey', 'taxes', 'blockchain'].map(id => CASES.find(c => c.id === id)).filter(Boolean);
 const keep = x => (live.push(x), x), wipe = () => { live.forEach(x => x.stop ? x.stop() : x()); live = []; };
 const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
 const to = (c, p) => '#' + c.go + (p && p !== 'story' ? '-' + p : ''), nextCase = c => LIST[(LIST.indexOf(c) + 1) % LIST.length];
@@ -96,6 +96,7 @@ const CARD = {
   dollarcity: ['DollarCity', 'Store investigations', '*One screen* per case, and less work time', 'Lead'],
   customs: ['Customs El Salvador', 'Import procedures', '*5 procedures*, from paper to digital', 'Lead'],
   ey: ['EY Fabric', 'Technology catalog', '*About 45 points* lower exit at Configure', 'Strategist'],
+  taxes: ['EY Taxes', 'Tax forms, hypothetical', '*One editor* for K1, K2 and KYC, reconstructed', 'Strategist'],
   blockchain: ['Blockchain 3D', '3D map prototype', '*Validated* by the client, never released', 'Designer']
 };
 /* the scene of a card: the first one of the story with a screen */
